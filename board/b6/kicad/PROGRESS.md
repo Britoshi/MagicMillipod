@@ -10,3 +10,14 @@ Not yet: G5.link (PGND_UV Q5->NT1, PGND_FR Q8->NT2 links), the six wires, gate w
 ## Step 4 DONE in part (2026-12-19): check_board --power 0 FAIL (G1-G7, G10 pass; W 14 not confirmed = unrouted signal nets); drc_check on the finished board passes (42 explained, parity 0).
 Drawn: NT1 link, GND wire U7.3 -> GND fill (1.0, top), PGND_FR NT2.1 -> J3 sleeve (1.0, bottom, along the bottom edge), U7.7 -> R9 -> R10 and Q5 gate under the chip, Q3 gate under the chip to U9.6, Q4 gate stub, C24/C25 ground, C18/D4 vias.
 NOT drawn: V8_REG, UV_DRV, FR_DRV, FR_DRV_OUT wires from U7 (corridor puzzle, see BOARD_NOTES). Next = step 5 silkscreen.
+## Step 4b DRAFTED, NOT RUN (2026-12-19, cloud session without KiCad 10): PGND_FR link moved to Q8's source pins.
+The open point from step 4: the 1.0 mm PGND_FR wire from NT2 pin 1 ended on J3's sleeve (124.5, 94.5); brief G item 3 wants it from Q8's own source pins.
+`stage_wires()` now runs it along the bottom edge past J3 (y 98.95), up x 132.8 between J3's right lugs and FR_SW's bottom copper, and onto two vias at (134.4, 79.7) and (134.4, 80.5) inside the top PGND_FR copper that touches Q8's source pads. The two old end segments to J3's sleeve are gone, so the link meets PGND_FR only at Q8.
+Hand-measured from placement.json and make_power.py's rectangles (no KiCad): 0.50 mm to FR_SW, 0.55 mm to J3's lugs (same net, kept apart on purpose), 0.55 mm to the board edge, vias 1.37 mm from D3 pad 1. drc_explained.json's track_width reason now says Q8 instead of J3.
+magicmillipod_b6.kicad_pcb has NOT been regenerated: it still has the old wire. To check, from b6/kicad/ with KiCad 10's Python as KPY:
+  sh build.sh && $KPY make_power.py
+  $KPY ../tests/kicad/check_board.py magicmillipod_b6.kicad_pcb --power     (G5.link.width:PGND_FR must pass, G4 unchanged)
+  kicad-cli pcb drc --format json --severity-all --refill-zones -o build/drc_final.json magicmillipod_b6.kicad_pcb && $KPY drc_check.py build/drc_final.json
+Watch: the link now runs 11 mm beside FR_SW (the switched node) at 0.5 mm on the bottom layer; it carries no current, but say so if the simulation cares.
+Step 5 silkscreen: the board file already holds all 18 placement labels, the 16 signal names at J4 J5 J6 J8 J10 J11, plus and minus at the five jacks and J9's DO NOT POPULATE (stage_silk ran). Not yet looked at in a render.
+Still not drawn: V8_REG, UV_DRV, FR_DRV, FR_DRV_OUT at U7 (left for a session with KiCad: the corridor needs the real copper to judge).
