@@ -1,0 +1,25 @@
+# MagicMillipod carrier board
+
+Work in progress. **Nothing here is ready to order.** The firmware in the repo's main folder is unchanged; everything for the new board is in this folder.
+
+| Folder | What it is | State |
+|---|---|---|
+| `b6/` | **Revision B.6**, the current design: a shield for the ELEGOO MEGA2560 R3, with UV, fridge light, ring lights and sound | being laid out, see below |
+| `design/`, `kicad/`, `case/`, `firmware_button/`, `order/`, `tests/` | **Revision B.5**, the earlier board for the Raspberry Pi Pico 2 | on hold, kept for reference, do not order |
+
+## B.6 so far (2026-12-19)
+
+- **Circuit:** approved. `b6/design/decisions.md` (revision 3.6), `b6/design/netlist.json`.
+- **Firmware for the Mega:** `b6/firmware/MagicMillipod/`, with its tests in `b6/firmware/tests/`.
+- **Placement, version 3:** every part has its place and passed its checks, except two small points accepted on purpose. Picture: `b6/design/placement.png`.
+- **Board file:** `b6/kicad/magicmillipod_b6.kicad_pcb`, partly done. The thick power copper is in but not independently checked yet. Four control wires, the printed labels and all signal wires are missing. Open point: the fridge light's
+  ground wire was drawn to the FRIDGE IN plug and must go to the fridge switch (Q8) instead. Progress: `b6/kicad/PROGRESS.md`.
+- **Still to come:** signal wires, factory files and price, case.
+
+## Left out of this branch
+
+- Datasheets and text taken from them (they belong to their makers). The documents name each source.
+- Build output and the broken firmware copies used to test the tests. The scripts make them again.
+- Working notes (`TODO.md`, `HANDOFF.md`), which some documents mention.
+
+In the scripts and notes, `PROJECT` stands for this folder and `SCRATCH` for a temporary folder on the computer they were written on. Set those before running a script that uses them.

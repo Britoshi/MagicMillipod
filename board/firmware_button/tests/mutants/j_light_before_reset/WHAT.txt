@@ -1,0 +1,1 @@
+(j) FIX 1 undone: ring 3 turns white before the 1 s sound-board reset, as it did

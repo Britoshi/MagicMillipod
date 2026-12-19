@@ -1,0 +1,469 @@
+{
+  "generated_by": "design/courtyards.py (KiCad's Python, pcbnew 10.0.9)",
+  "source_board": "kicad/build/unrouted.kicad_pcb",
+  "source_board_sha256": "d24dfdae0cc072ec9af3e3697eaa790297c4dd6e2c5326e322bd8d2e65acd486",
+  "units": "mm",
+  "what": "each footprint's courtyard (body plus assembly margin) as drawn in the KiCad footprint",
+  "frame": "each part's own frame, as in placement.json: origin at the part's x, y; turned by its rotation (degrees counter-clockwise on screen, y down). rotation 0: board = (x + lx, y + ly); 90: (x + ly, y - lx); 180: (x - lx, y - ly); 270: (x - ly, y + lx)",
+  "pins_local_means": "the part's pins in the same frame, so a reader can tell that this courtyard belongs to the footprint placement.json now has",
+  "pad_names_from": "kicad/pinmap.json",
+  "moved_since_board_was_built": [],
+  "parts": {
+    "C1": {
+      "footprint": "CP_Radial_D10.0mm_P5.08mm",
+      "F.CrtYd": [{"type": "circle", "centre": [2.54, 0.0], "radius": 5.5}],
+      "F.CrtYd_bbox": [-2.96, -5.5, 8.04, 5.5],
+      "pins_local": [["+", 0.0, 0.0], ["-", 5.08, 0.0]]
+    },
+    "C2": {
+      "footprint": "CP_Radial_D10.0mm_P5.08mm",
+      "F.CrtYd": [{"type": "circle", "centre": [2.54, 0.0], "radius": 5.5}],
+      "F.CrtYd_bbox": [-2.96, -5.5, 8.04, 5.5],
+      "pins_local": [["+", 0.0, 0.0], ["-", 5.08, 0.0]]
+    },
+    "C3": {
+      "footprint": "C_Disc_D6.0mm_W3.2mm_P5.08mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-0.705, -1.845], [5.785, -1.845], [5.785, 1.845], [-0.705, 1.845]]}],
+      "F.CrtYd_bbox": [-0.705, -1.845, 5.785, 1.845],
+      "pins_local": [["1", 0.0, 0.0], ["2", 5.08, 0.0]]
+    },
+    "C4": {
+      "footprint": "C_Disc_D6.0mm_W3.2mm_P5.08mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-0.705, -1.845], [5.785, -1.845], [5.785, 1.845], [-0.705, 1.845]]}],
+      "F.CrtYd_bbox": [-0.705, -1.845, 5.785, 1.845],
+      "pins_local": [["1", 0.0, 0.0], ["2", 5.08, 0.0]]
+    },
+    "C5": {
+      "footprint": "CP_Radial_D6.3mm_P2.54mm",
+      "F.CrtYd": [{"type": "circle", "centre": [1.27, 0.0], "radius": 3.65}],
+      "F.CrtYd_bbox": [-2.38, -3.65, 4.92, 3.65],
+      "pins_local": [["+", 0.0, 0.0], ["-", 2.54, 0.0]]
+    },
+    "D1": {
+      "footprint": "D_DO-35_SOD27_P7.62mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.245], [8.665, -1.245], [8.665, 1.245], [-1.045, 1.245]]}],
+      "F.CrtYd_bbox": [-1.045, -1.245, 8.665, 1.245],
+      "pins_local": [["A", 0.0, 0.0], ["K", 7.62, 0.0]]
+    },
+    "D2": {
+      "footprint": "D_DO-35_SOD27_P7.62mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.245], [8.665, -1.245], [8.665, 1.245], [-1.045, 1.245]]}],
+      "F.CrtYd_bbox": [-1.045, -1.245, 8.665, 1.245],
+      "pins_local": [["A", 0.0, 0.0], ["K", 7.62, 0.0]]
+    },
+    "D3": {
+      "footprint": "D_DO-41_SOD81_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.345, -1.595], [11.505, -1.595], [11.505, 1.595], [-1.345, 1.595]]}],
+      "F.CrtYd_bbox": [-1.345, -1.595, 11.505, 1.595],
+      "pins_local": [["A", 0.0, 0.0], ["K", 10.16, 0.0]]
+    },
+    "D4": {
+      "footprint": "D_DO-201AD_P15.24mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.845, -2.845], [17.085, -2.845], [17.085, 2.845], [-1.845, 2.845]]}],
+      "F.CrtYd_bbox": [-1.845, -2.845, 17.085, 2.845],
+      "pins_local": [["A", 0.0, 0.0], ["K", 15.24, 0.0]]
+    },
+    "D5": {
+      "footprint": "D_DO-35_SOD27_P7.62mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.245], [8.665, -1.245], [8.665, 1.245], [-1.045, 1.245]]}],
+      "F.CrtYd_bbox": [-1.045, -1.245, 8.665, 1.245],
+      "pins_local": [["A", 0.0, 0.0], ["K", 7.62, 0.0]]
+    },
+    "D6": {
+      "footprint": "D_DO-35_SOD27_P7.62mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.245], [8.665, -1.245], [8.665, 1.245], [-1.045, 1.245]]}],
+      "F.CrtYd_bbox": [-1.045, -1.245, 8.665, 1.245],
+      "pins_local": [["A", 0.0, 0.0], ["K", 7.62, 0.0]]
+    },
+    "F1": {
+      "footprint": "Fuse_PTC_Radial_P5.08mm_L12.0mm_W3.0mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-3.705, -1.745], [8.785, -1.745], [8.785, 1.745], [-3.705, 1.745]]}],
+      "F.CrtYd_bbox": [-3.705, -1.745, 8.785, 1.745],
+      "pins_local": [["1", 0.0, 0.0], ["2", 5.08, 0.0]]
+    },
+    "F2": {
+      "footprint": "Fuse_PTC_Radial_P5.08mm_P10.16mm_L17.6mm_W4.0mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-3.945, -2.245], [14.145, -2.245], [14.145, 2.245], [-3.945, 2.245]]}],
+      "F.CrtYd_bbox": [-3.945, -2.245, 14.145, 2.245],
+      "pins_local": [["1", 0.0, 0.0], ["2", 5.08, 0.0], ["2", 10.16, 0.0]]
+    },
+    "H1": {
+      "footprint": "MountingHole_3.2mm_M3",
+      "F.CrtYd": [{"type": "circle", "centre": [0.0, 0.0], "radius": 3.45}],
+      "F.CrtYd_bbox": [-3.45, -3.45, 3.45, 3.45],
+      "pins_local": [["hole", 0.0, 0.0]]
+    },
+    "H2": {
+      "footprint": "MountingHole_3.2mm_M3",
+      "F.CrtYd": [{"type": "circle", "centre": [0.0, 0.0], "radius": 3.45}],
+      "F.CrtYd_bbox": [-3.45, -3.45, 3.45, 3.45],
+      "pins_local": [["hole", 0.0, 0.0]]
+    },
+    "H3": {
+      "footprint": "MountingHole_3.2mm_M3",
+      "F.CrtYd": [{"type": "circle", "centre": [0.0, 0.0], "radius": 3.45}],
+      "F.CrtYd_bbox": [-3.45, -3.45, 3.45, 3.45],
+      "pins_local": [["hole", 0.0, 0.0]]
+    },
+    "H4": {
+      "footprint": "MountingHole_3.2mm_M3",
+      "F.CrtYd": [{"type": "circle", "centre": [0.0, 0.0], "radius": 3.45}],
+      "F.CrtYd_bbox": [-3.45, -3.45, 3.45, 3.45],
+      "pins_local": [["hole", 0.0, 0.0]]
+    },
+    "H5": {
+      "footprint": "MountingHole_2.7mm_M2.5",
+      "F.CrtYd": [{"type": "circle", "centre": [0.0, 0.0], "radius": 2.95}],
+      "F.CrtYd_bbox": [-2.95, -2.95, 2.95, 2.95],
+      "pins_local": [["hole", 0.0, 0.0]]
+    },
+    "H6": {
+      "footprint": "MountingHole_2.7mm_M2.5",
+      "F.CrtYd": [{"type": "circle", "centre": [0.0, 0.0], "radius": 2.95}],
+      "F.CrtYd_bbox": [-2.95, -2.95, 2.95, 2.95],
+      "pins_local": [["hole", 0.0, 0.0]]
+    },
+    "H7": {
+      "footprint": "MountingHole_2.7mm_M2.5",
+      "F.CrtYd": [{"type": "circle", "centre": [0.0, 0.0], "radius": 2.95}],
+      "F.CrtYd_bbox": [-2.95, -2.95, 2.95, 2.95],
+      "pins_local": [["hole", 0.0, 0.0]]
+    },
+    "H8": {
+      "footprint": "MountingHole_2.7mm_M2.5",
+      "F.CrtYd": [{"type": "circle", "centre": [0.0, 0.0], "radius": 2.95}],
+      "F.CrtYd_bbox": [-2.95, -2.95, 2.95, 2.95],
+      "pins_local": [["hole", 0.0, 0.0]]
+    },
+    "J1": {
+      "footprint": "BarrelJack_Wuerth_694106301002",
+      "F.CrtYd": [{"type": "polygon", "points": [[-4.745, -14.745], [4.745, -14.745], [4.745, -12.695], [5.895, -12.695], [5.895, -8.405], [4.745, -8.405], [4.745, -0.005], [-4.745, -0.005]]}],
+      "F.CrtYd_bbox": [-4.745, -14.745, 5.895, -0.005],
+      "pins_local": [["1", 0.0, -13.5], ["2", 0.0, -7.7], ["3", 4.8, -10.55]]
+    },
+    "J10": {
+      "footprint": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal_Pin1Right_Drill1.5mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-3.035, -5.705], [8.125, -5.705], [8.125, 5.095], [-3.035, 5.095]]}],
+      "F.CrtYd_bbox": [-3.035, -5.705, 8.125, 5.095],
+      "pins_local": [["1", 5.08, 0.0], ["2", 0.0, 0.0]]
+    },
+    "J11": {
+      "footprint": "TerminalBlock_Wuerth_691322310002_1x02_P3.81mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-2.745, -1.695], [6.555, -1.695], [6.555, 8.245], [-2.745, 8.245]]}],
+      "F.CrtYd_bbox": [-2.745, -1.695, 6.555, 8.245],
+      "pins_local": [["1", 0.0, 0.0], ["2", 3.81, 0.0]]
+    },
+    "J1B": {
+      "footprint": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal_Drill1.5mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-3.035, -5.705], [8.125, -5.705], [8.125, 5.095], [-3.035, 5.095]]}],
+      "F.CrtYd_bbox": [-3.035, -5.705, 8.125, 5.095],
+      "pins_local": [["1", 0.0, 0.0], ["2", 5.08, 0.0]]
+    },
+    "J2": {
+      "footprint": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal_Drill1.5mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-3.035, -5.705], [8.125, -5.705], [8.125, 5.095], [-3.035, 5.095]]}],
+      "F.CrtYd_bbox": [-3.035, -5.705, 8.125, 5.095],
+      "pins_local": [["1", 0.0, 0.0], ["2", 5.08, 0.0]]
+    },
+    "J3": {
+      "footprint": "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical_Drill1.15mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-7.945, -3.895], [2.945, -3.895], [2.945, 2.845], [-7.945, 2.845]]}],
+      "F.CrtYd_bbox": [-7.945, -3.895, 2.945, 2.845],
+      "pins_local": [["1", 0.0, 0.0], ["2", -2.5, 0.0], ["3", -5.0, 0.0]]
+    },
+    "J4": {
+      "footprint": "TerminalBlock_Wuerth_691322310004_1x04_P3.81mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-2.745, -1.695], [14.175, -1.695], [14.175, 8.245], [-2.745, 8.245]]}],
+      "F.CrtYd_bbox": [-2.745, -1.695, 14.175, 8.245],
+      "pins_local": [["1", 0.0, 0.0], ["2", 3.81, 0.0], ["3", 7.62, 0.0], ["4", 11.43, 0.0]]
+    },
+    "J5": {
+      "footprint": "TerminalBlock_Wuerth_691322310003_1x03_P3.81mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-2.745, -1.695], [10.365, -1.695], [10.365, 8.245], [-2.745, 8.245]]}],
+      "F.CrtYd_bbox": [-2.745, -1.695, 10.365, 8.245],
+      "pins_local": [["1", 0.0, 0.0], ["2", 3.81, 0.0], ["3", 7.62, 0.0]]
+    },
+    "J6": {
+      "footprint": "TerminalBlock_Wuerth_691322310003_1x03_P3.81mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-2.745, -1.695], [10.365, -1.695], [10.365, 8.245], [-2.745, 8.245]]}],
+      "F.CrtYd_bbox": [-2.745, -1.695, 10.365, 8.245],
+      "pins_local": [["1", 0.0, 0.0], ["2", 3.81, 0.0], ["3", 7.62, 0.0]]
+    },
+    "J7": {
+      "footprint": "BarrelJack_Wuerth_694108301002",
+      "F.CrtYd": [{"type": "polygon", "points": [[-4.745, -14.745], [4.745, -14.745], [4.745, -12.695], [5.895, -12.695], [5.895, -8.405], [4.745, -8.405], [4.745, -0.005], [-4.745, -0.005]]}],
+      "F.CrtYd_bbox": [-4.745, -14.745, 5.895, -0.005],
+      "pins_local": [["1", 0.0, -13.5], ["2", 0.0, -7.7], ["3", 4.8, -10.55]]
+    },
+    "J8": {
+      "footprint": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical_Drill1.15mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-5.445, -3.895], [2.945, -3.895], [2.945, 2.845], [-5.445, 2.845]]}],
+      "F.CrtYd_bbox": [-5.445, -3.895, 2.945, 2.845],
+      "pins_local": [["1", 0.0, 0.0], ["2", -2.5, 0.0]]
+    },
+    "J9": {
+      "footprint": "PinHeader_1x10_P2.54mm_Vertical_Drill1.15mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.765, -1.765], [24.625, -1.765], [24.625, 1.765], [-1.765, 1.765]]}],
+      "F.CrtYd_bbox": [-1.765, -1.765, 24.625, 1.765],
+      "pins_local": [["1", 0.0, 0.0], ["10", 22.86, 0.0], ["2", 2.54, 0.0], ["3", 5.08, 0.0], ["4", 7.62, 0.0], ["5", 10.16, 0.0], ["6", 12.7, 0.0], ["7", 15.24, 0.0], ["8", 17.78, 0.0], ["9", 20.32, 0.0]]
+    },
+    "JP1": {
+      "footprint": "SolderJumper-3_P1.27mm_Open_Pad1.0x1.5mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-0.745, -0.995], [3.285, -0.995], [3.285, 0.995], [-0.745, 0.995]]}],
+      "F.CrtYd_bbox": [-0.745, -0.995, 3.285, 0.995],
+      "pins_local": [["A", 0.0, 0.0], ["B", 2.54, 0.0], ["C", 1.27, 0.0]]
+    },
+    "JP2": {
+      "footprint": "SolderJumper-2_P1.27mm_Open_Pad1.0x1.5mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-0.745, -0.995], [2.015, -0.995], [2.015, 0.995], [-0.745, 0.995]]}],
+      "F.CrtYd_bbox": [-0.745, -0.995, 2.015, 0.995],
+      "pins_local": [["1", 0.0, 0.0], ["2", 1.27, 0.0]]
+    },
+    "JP3": {
+      "footprint": "SolderJumper-3_P1.27mm_Open_Pad1.0x1.5mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-0.745, -0.995], [3.285, -0.995], [3.285, 0.995], [-0.745, 0.995]]}],
+      "F.CrtYd_bbox": [-0.745, -0.995, 3.285, 0.995],
+      "pins_local": [["A", 0.0, 0.0], ["B", 2.54, 0.0], ["C", 1.27, 0.0]]
+    },
+    "LED1": {
+      "footprint": "LED_D5.0mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.945, -3.205], [4.475, -3.205], [4.475, 3.205], [-1.945, 3.205]]}],
+      "F.CrtYd_bbox": [-1.945, -3.205, 4.475, 3.205],
+      "pins_local": [["A", 0.0, 0.0], ["K", 2.54, 0.0]]
+    },
+    "Q1": {
+      "footprint": "TO-220-3_Vertical_Drill1.4mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-2.705, -3.395], [7.785, -3.395], [7.785, 1.495], [-2.705, 1.495]]}],
+      "F.CrtYd_bbox": [-2.705, -3.395, 7.785, 1.495],
+      "pins_local": [["D", 2.54, 0.0], ["G", 0.0, 0.0], ["S", 5.08, 0.0]]
+    },
+    "Q2": {
+      "footprint": "TO-220-3_Vertical_Drill1.4mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-2.705, -3.395], [7.785, -3.395], [7.785, 1.495], [-2.705, 1.495]]}],
+      "F.CrtYd_bbox": [-2.705, -3.395, 7.785, 1.495],
+      "pins_local": [["D", 2.54, 0.0], ["G", 0.0, 0.0], ["S", 5.08, 0.0]]
+    },
+    "Q3": {
+      "footprint": "TO-220-3_Vertical_Drill1.4mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-2.705, -3.395], [7.785, -3.395], [7.785, 1.495], [-2.705, 1.495]]}],
+      "F.CrtYd_bbox": [-2.705, -3.395, 7.785, 1.495],
+      "pins_local": [["D", 2.54, 0.0], ["G", 0.0, 0.0], ["S", 5.08, 0.0]]
+    },
+    "R1": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R10": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R11": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R12": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R13": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R14": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R15": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R16": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R17": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R18": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R19": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R2": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R20": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R21": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R22": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R23": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R24": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R25": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R26": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R27": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R28": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R29": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R3": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R4": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R5": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "R6": {
+      "footprint": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.045, -1.495], [11.205, -1.495], [11.205, 1.495], [-1.045, 1.495]]}],
+      "F.CrtYd_bbox": [-1.045, -1.495, 11.205, 1.495],
+      "pins_local": [["1", 0.0, 0.0], ["2", 10.16, 0.0]]
+    },
+    "SW1": {
+      "footprint": "SW_PUSH_6mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.495, -1.495], [7.995, -1.495], [7.995, 5.995], [-1.495, 5.995]]}],
+      "F.CrtYd_bbox": [-1.495, -1.495, 7.995, 5.995],
+      "pins_local": [["1", 0.0, 0.0], ["1", 6.5, 0.0], ["2", 0.0, 4.5], ["2", 6.5, 4.5]]
+    },
+    "SW2": {
+      "footprint": "SW_DIP_x04_Wuerth_418117270904_W7.62mm_P2.54mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-2.015, -9.005], [9.635, -9.005], [9.635, 1.385], [-2.015, 1.385]]}],
+      "F.CrtYd_bbox": [-2.015, -9.005, 9.635, 1.385],
+      "pins_local": [["1A", 0.0, 0.0], ["1B", 0.0, -7.62], ["2A", 2.54, 0.0], ["2B", 2.54, -7.62], ["3A", 5.08, 0.0], ["3B", 5.08, -7.62], ["4A", 7.62, 0.0], ["4B", 7.62, -7.62]]
+    },
+    "TP1": {
+      "footprint": "TestPoint_THTPad_D2.0mm_Drill1.0mm",
+      "F.CrtYd": [{"type": "circle", "centre": [0.0, 0.0], "radius": 1.5}],
+      "F.CrtYd_bbox": [-1.5, -1.5, 1.5, 1.5],
+      "pins_local": [["1", 0.0, 0.0]]
+    },
+    "TP2": {
+      "footprint": "TestPoint_THTPad_D2.0mm_Drill1.0mm",
+      "F.CrtYd": [{"type": "circle", "centre": [0.0, 0.0], "radius": 1.5}],
+      "F.CrtYd_bbox": [-1.5, -1.5, 1.5, 1.5],
+      "pins_local": [["1", 0.0, 0.0]]
+    },
+    "TP3": {
+      "footprint": "TestPoint_THTPad_D2.0mm_Drill1.0mm",
+      "F.CrtYd": [{"type": "circle", "centre": [0.0, 0.0], "radius": 1.5}],
+      "F.CrtYd_bbox": [-1.5, -1.5, 1.5, 1.5],
+      "pins_local": [["1", 0.0, 0.0]]
+    },
+    "TP4": {
+      "footprint": "TestPoint_THTPad_D2.0mm_Drill1.0mm",
+      "F.CrtYd": [{"type": "circle", "centre": [0.0, 0.0], "radius": 1.5}],
+      "F.CrtYd_bbox": [-1.5, -1.5, 1.5, 1.5],
+      "pins_local": [["1", 0.0, 0.0]]
+    },
+    "U1": {
+      "footprint": "RaspberryPi_Pico_Common_THT",
+      "F.CrtYd": [{"type": "polygon", "points": [[-2.645, -1.615], [4.395, -1.615], [4.395, -3.165], [13.385, -3.165], [13.385, -1.615], [20.425, -1.615], [20.425, 50.675], [-2.645, 50.675]]}],
+      "F.CrtYd_bbox": [-2.645, -3.165, 20.425, 50.675],
+      "pins_local": [["3V3", 17.78, 10.16], ["3V3_EN", 17.78, 7.62], ["ADC_VREF", 17.78, 12.7], ["AGND", 17.78, 17.78], ["GND_13", 0.0, 30.48], ["GND_18", 0.0, 43.18], ["GND_23", 17.78, 43.18], ["GND_28", 17.78, 30.48], ["GND_3", 0.0, 5.08], ["GND_38", 17.78, 5.08], ["GND_8", 0.0, 17.78], ["GP0", 0.0, 0.0], ["GP1", 0.0, 2.54], ["GP10", 0.0, 33.02], ["GP11", 0.0, 35.56], ["GP12", 0.0, 38.1], ["GP13", 0.0, 40.64], ["GP14", 0.0, 45.72], ["GP15", 0.0, 48.26], ["GP16", 17.78, 48.26], ["GP17", 17.78, 45.72], ["GP18", 17.78, 40.64], ["GP19", 17.78, 38.1], ["GP2", 0.0, 7.62], ["GP20", 17.78, 35.56], ["GP21", 17.78, 33.02], ["GP22", 17.78, 27.94], ["GP26", 17.78, 22.86], ["GP27", 17.78, 20.32], ["GP28", 17.78, 15.24], ["GP3", 0.0, 10.16], ["GP4", 0.0, 12.7], ["GP5", 0.0, 15.24], ["GP6", 0.0, 20.32], ["GP7", 0.0, 22.86], ["GP8", 0.0, 25.4], ["GP9", 0.0, 27.94], ["RUN", 17.78, 25.4], ["VBUS", 17.78, 0.0], ["VSYS", 17.78, 2.54]]
+    },
+    "U2": {
+      "footprint": "AudioFX_Mini_2x11_P2.54mm_Socketed",
+      "F.CrtYd": [{"type": "polygon", "points": [[-7.734, -1.515], [31.106, -1.515], [31.106, 21.835], [-7.734, 21.835]]}],
+      "F.CrtYd_bbox": [-7.734, -1.515, 31.106, 21.835],
+      "pins_local": [["ACT", 22.86, 20.32], ["BUS", 5.08, 0.0], ["CS", 15.24, 0.0], ["GND_1", 2.54, 0.0], ["GND_2", 17.78, 0.0], ["GND_3", 25.4, 0.0], ["GND_4", 25.4, 20.32], ["L", 22.86, 0.0], ["R", 20.32, 0.0], ["RST", 0.0, 20.32], ["RX", 10.16, 0.0], ["T0", 2.54, 20.32], ["T1", 5.08, 20.32], ["T2", 7.62, 20.32], ["T3", 10.16, 20.32], ["T4", 12.7, 20.32], ["T5", 15.24, 20.32], ["T6", 17.78, 20.32], ["T7", 20.32, 20.32], ["TX", 7.62, 0.0], ["UG", 12.7, 0.0], ["VIN", 0.0, 0.0]]
+    },
+    "U3": {
+      "footprint": "Regulator_5Hole_PG-EN-VIN-GND-VOUT_P2.54mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.515, -16.755], [16.755, -16.755], [16.755, 1.515], [13.315, 1.515], [13.315, 3.945], [1.925, 3.945], [1.925, 1.515], [-1.515, 1.515]]}],
+      "F.CrtYd_bbox": [-1.515, -16.755, 16.755, 3.945],
+      "pins_local": [["EN", 2.54, 0.0], ["GND", 7.62, 0.0], ["PG", 0.0, 0.0], ["VIN", 5.08, 0.0], ["VOUT", 10.16, 0.0]]
+    },
+    "U4": {
+      "footprint": "DIP-14_W7.62mm_Socket_Drill1.0mm",
+      "F.CrtYd": [{"type": "polygon", "points": [[-1.515, -1.585], [9.135, -1.585], [9.135, 16.815], [-1.515, 16.815]]}],
+      "F.CrtYd_bbox": [-1.515, -1.585, 9.135, 16.815],
+      "pins_local": [["1", 0.0, 0.0], ["10", 7.62, 10.16], ["11", 7.62, 7.62], ["12", 7.62, 5.08], ["13", 7.62, 2.54], ["14", 7.62, 0.0], ["2", 0.0, 2.54], ["3", 0.0, 5.08], ["4", 0.0, 7.62], ["5", 0.0, 10.16], ["6", 0.0, 12.7], ["7", 0.0, 15.24], ["8", 7.62, 15.24], ["9", 7.62, 12.7]]
+    }
+  }
+}

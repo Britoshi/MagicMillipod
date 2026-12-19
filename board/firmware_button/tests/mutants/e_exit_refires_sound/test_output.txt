@@ -1,0 +1,100 @@
+Sketch under test: PROJECT/firmware_button/tests/mutants/e_exit_refires_sound//MagicMillipod
+Compiler messages (build succeeded):
+PROJECT/firmware_button/tests/mutants/e_exit_refires_sound//MagicMillipod/StateMachine.cpp:6:7: warning: field 'factory' will be initialized after field 'currentState' [-Wreorder-ctor]
+    6 |     : factory(this),
+      |       ^~~~~~~~~~~~~
+      |       currentState(&factory.idleState)
+    7 |       currentState(&factory.idleState)
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       factory(this)
+PROJECT/firmware_button/tests/mutants/e_exit_refires_sound//MagicMillipod/StateMachine.cpp:7:21: warning: field 'factory' is uninitialized when used here [-Wuninitialized]
+    7 |       currentState(&factory.idleState)
+      |                     ^
+2 warnings generated.
+PASS 01_boot_idle_one_hour  Boot goes to Idle and stays there for an hour; no trigger; UV 0
+PASS 02_press_with_bounce  Bouncy visitor press starts the show within 100 ms; GP4 LOW once for 200 ms
+FAIL 03_full_timeline  One show: state changes, one trigger per state, back to Idle
+FAIL 04_uv_safety  UV is 0 outside Presentation at every instant; ramp 10 s, hold to 80 s, off by 90 s
+FAIL 05_presses_during_show  Visitor presses during the show (incl. bursts of 50) change nothing
+FAIL 06_button_held_down  Visitor button held for 30 minutes: exactly one show
+PASS 07_noise_glitches  1000 x 1 ms and 1000 x 5 ms glitches on GP14 never start a show
+FAIL 07b_noise_through_shows  Constant noise on GP14 through 8 staff-started shows starts no extra show
+PASS 07c_39_samples_are_nothing  39 samples at a new level are nothing, 40 are a press or a release (both buttons); glitches each side of a stall
+PASS 08_staff_button  Staff button: long press to Idle from every state (UV 0 at once), short press skips / starts
+PASS 09_responsiveness  No loop() pass over 1.1 s in visitor-run shows; Idle loop at least 50 passes a second
+PASS 09b_staff_skip_block_measured  MEASURED: staff short-press skips block 1.2 s to 2.0 s (over the 1.1 s line; original behaviour)
+FAIL 10_endurance_200_shows  200 shows back to back, all the same; visit counter +200
+FAIL 11_clock_wrap  Show that starts 30 s before the 49.7-day millis() wrap runs normally, and so does the next
+FAIL 11b_press_across_wrap  Visitor press whose debounce spans the millis() wrap starts the show
+PASS 11c_staff_hold_across_wrap  Staff long press held across the millis() wrap is still a long press
+FAIL 11d_idle_across_wrap  A show, then the millis() wrap while waiting in Idle, then another show: both normal
+PASS 12_sound_lines_idle_high  GP2 GP3 GP4 GP5 are HIGH except deliberate 200 ms / 10 ms pulses
+PASS 13_button_light_ring3  Ring 3 is off through setup() and every sound-board reset, white in Idle, not white during the show
+PASS 13b-0ms_tap_as_light_comes_on  A 100 ms tap that begins the instant ring 3 turns white starts the show (power-on, after a show, after staff presses)
+PASS 13b-1ms_tap_as_light_comes_on  The same, tap begins 1 ms after ring 3 turns white
+PASS 13b-50ms_tap_as_light_comes_on  The same, tap begins 50 ms after ring 3 turns white
+PASS 13b-500ms_tap_as_light_comes_on  The same, tap begins 500 ms after ring 3 turns white
+PASS 13b-sweep_tap_offsets  The same for 23 more offsets from 0 to 30 s after ring 3 turns white
+PASS 13c_presses_in_the_dark  While ring 3 is not white no visitor press and no short staff press starts a show (setup, show, reset seconds)
+PASS 13d_held_as_light_comes_on  A press begun with ring 3 off and still held when it turns white starts no show; a new press does
+PASS 13e_staff_tap_as_show_ends  A staff tap let go as ExitRoom times out: nothing if counted with ring 3 off, next show if counted with it white
+PASS 14_pins_used  Only the expected pins are used; GP12, GP13 and pulseIn() never
+PASS 15_buttons_down_at_power_on  Buttons already down at power-on start nothing
+PASS 16_visit_counter_file  Visit count is loaded from flash at power-on and saved at each show
+FAIL 17_no_file_system  With the "no FS" flash option the show still runs; the count is not saved
+PASS 18_led_brightness_and_current  LED brightness cap stays 80; LED current stays within 220 mA
+PASS 20_press_inside_blocked_pass  A press made wholly inside one stuck loop() pass (light on) is seen when the pass returns; so is a staff tap inside the 1 s reset
+PASS 21_no_timer_fallback  If the 1 ms timer cannot be started: one line on Serial, buttons read once per loop() pass, same 40-sample rule
+PASS 22_interrupts_held_off  Timer calls made late in one go (interrupts off for a flash write) count as one sample, not fifty
+PASS 23_uv_pwm_above_hearing  UV PWM 20 to 40 kHz with range 255 (also as the real core sets it up, 50 to 300 MHz); brightness 0 / 0.5 / 1 -> duty 0 / 127 / 255
+FAIL 19-0.25ms_loop_buttons  loop() pass 0.25 ms: 400 ms press starts the show; staff 0.95 s short, 1.05 s long; show timeline holds
+FAIL 19-1ms_slow_loop_buttons  loop() pass 1 ms: the same
+FAIL 19-5ms_slow_loop_buttons  loop() pass 5 ms: the same
+FAIL 19-25ms_slow_loop_buttons  loop() pass 25 ms: the same
+FAIL 19-30ms_slow_loop_buttons  loop() pass 30 ms: the same
+FAIL 19-50ms_slow_loop_buttons  loop() pass 50 ms: the same
+FAIL 19-100ms_slow_loop_buttons  loop() pass 100 ms: the same
+PASS 07-1ms_noise_glitches  loop() pass 1 ms: 1000 x 1 ms and 1000 x 5 ms glitches on GP14 never start a show
+PASS 07-5ms_noise_glitches  loop() pass 5 ms: the same
+PASS 07-25ms_noise_glitches  loop() pass 25 ms: the same
+PASS 07-30ms_noise_glitches  loop() pass 30 ms: the same
+PASS 07-50ms_noise_glitches  loop() pass 50 ms: the same
+PASS 07-100ms_noise_glitches  loop() pass 100 ms: the same
+FAIL 07b-1ms_noise_through_shows  loop() pass 1 ms: constant noise on GP14 through 8 staff-started shows starts no extra show
+FAIL 07b-5ms_noise_through_shows  loop() pass 5 ms: the same
+FAIL 07b-25ms_noise_through_shows  loop() pass 25 ms: the same
+FAIL 07b-30ms_noise_through_shows  loop() pass 30 ms: the same
+FAIL 07b-50ms_noise_through_shows  loop() pass 50 ms: the same
+FAIL 07b-100ms_noise_through_shows  loop() pass 100 ms: the same
+PASS 07c-1ms_39_samples_are_nothing  loop() pass 1 ms: 39 samples at a new level are nothing, 40 are a press or a release (both buttons)
+PASS 07c-5ms_39_samples_are_nothing  loop() pass 5 ms: the same
+PASS 07c-25ms_39_samples_are_nothing  loop() pass 25 ms: the same
+PASS 07c-30ms_39_samples_are_nothing  loop() pass 30 ms: the same
+PASS 07c-50ms_39_samples_are_nothing  loop() pass 50 ms: the same
+PASS 07c-100ms_39_samples_are_nothing  loop() pass 100 ms: the same
+
+==============================================
+38 passed, 23 failed
+FAIL 03_full_timeline
+FAIL 04_uv_safety
+FAIL 05_presses_during_show
+FAIL 06_button_held_down
+FAIL 07b_noise_through_shows
+FAIL 10_endurance_200_shows
+FAIL 11_clock_wrap
+FAIL 11b_press_across_wrap
+FAIL 11d_idle_across_wrap
+FAIL 17_no_file_system
+FAIL 19-0.25ms_loop_buttons
+FAIL 19-1ms_slow_loop_buttons
+FAIL 19-5ms_slow_loop_buttons
+FAIL 19-25ms_slow_loop_buttons
+FAIL 19-30ms_slow_loop_buttons
+FAIL 19-50ms_slow_loop_buttons
+FAIL 19-100ms_slow_loop_buttons
+FAIL 07b-1ms_noise_through_shows
+FAIL 07b-5ms_noise_through_shows
+FAIL 07b-25ms_noise_through_shows
+FAIL 07b-30ms_noise_through_shows
+FAIL 07b-50ms_noise_through_shows
+FAIL 07b-100ms_noise_through_shows

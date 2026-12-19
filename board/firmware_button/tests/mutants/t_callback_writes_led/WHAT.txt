@@ -1,0 +1,1 @@
+(t) extra: the timer callback does more than read pins (it writes the on-board LED)

@@ -1,0 +1,11 @@
+--- button/ButtonManager.hpp
++++ mutant/ButtonManager.hpp
+@@ -97,8 +97,6 @@
+     void SampleBoth()
+     {
+         uint32_t nowUs = micros();
+-        if (_sampled && (uint32_t)(nowUs - _lastSampleUs) < MIN_SAMPLE_GAP_US)
+-            return;     // a made-up call: the pins were sampled an instant ago
+         _sampled      = true;
+         _lastSampleUs = nowUs;
+ 

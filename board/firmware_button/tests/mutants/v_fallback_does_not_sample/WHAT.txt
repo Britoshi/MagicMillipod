@@ -1,0 +1,1 @@
+(v) extra: with no timer the buttons are not read at all (Poll() does nothing)

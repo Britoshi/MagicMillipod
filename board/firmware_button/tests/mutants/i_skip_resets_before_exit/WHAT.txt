@@ -1,0 +1,1 @@
+(i) extra: a staff skip resets the sound board BEFORE leaving the state, as the original did (UV stays on 1 s longer)

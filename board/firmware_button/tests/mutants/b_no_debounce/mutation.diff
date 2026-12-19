@@ -1,0 +1,11 @@
+--- button/DebouncedButton.hpp
++++ mutant/DebouncedButton.hpp
+@@ -17,7 +17,7 @@
+ // ButtonManager with interrupts held off, never both at once.
+ class DebouncedButton {
+ public:
+-    static const uint8_t DEBOUNCE_SAMPLES = 40;
++    static const uint8_t DEBOUNCE_SAMPLES = 1;
+ 
+     void Begin(uint8_t pin)
+     {

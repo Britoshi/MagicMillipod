@@ -1,0 +1,1 @@
+(w) extra: with no timer nothing is printed on Serial

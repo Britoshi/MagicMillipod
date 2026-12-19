@@ -1,0 +1,1 @@
+(q) ASKED FOR: the visitor press latch is not cleared when ring 3 turns white

@@ -1,0 +1,7 @@
+{
+ "about": "DRC violations (other than unconnected items and courtyard overlaps, which drc_check.py measures and lists) that are known and left as they are, each with the reason. drc_check.py fails on anything not listed here. Match is by violation type and the exact set of parts it names.",
+ "explained": [
+  {"type": "silk_edge_clearance", "refs": ["J1B"],
+   "why": "the stock Phoenix MKDS footprint draws its pin-1 triangle 0.73 mm in front of the wire-entry face; placement.json puts that face 0.79 mm from the board's south edge, so the triangle runs off the board and the fab will clip it. A '1' is printed beside pin 1 instead (board_setup.json marks)"}
+ ]
+}

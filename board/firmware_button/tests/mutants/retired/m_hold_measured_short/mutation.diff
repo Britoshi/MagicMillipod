@@ -1,0 +1,11 @@
+--- button/DebouncedButton.hpp
++++ mutant/DebouncedButton.hpp
+@@ -86,7 +86,7 @@
+         // The new level is real.
+         _down       = raw;
+         _runSamples = 0;
+-        uint32_t slackMs = (_runGapMs > HOLD_SLACK_MS) ? HOLD_SLACK_MS : _runGapMs;
++        uint32_t slackMs = 0;
+         if (_down)
+         {
+             _pressed   = _runCounts;

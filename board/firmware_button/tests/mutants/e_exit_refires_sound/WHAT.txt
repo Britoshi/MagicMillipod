@@ -1,0 +1,1 @@
+(e) ExitRoom fires its sound trigger again after 10 s, as the original did

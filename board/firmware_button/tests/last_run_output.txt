@@ -1,0 +1,417 @@
+Sketch under test: PROJECT/firmware_button/tests/../MagicMillipod
+Compiler messages (build succeeded):
+PROJECT/firmware_button/tests/../MagicMillipod/StateMachine.cpp:6:7: warning: field 'factory' will be initialized after field 'currentState' [-Wreorder-ctor]
+    6 |     : factory(this),
+      |       ^~~~~~~~~~~~~
+      |       currentState(&factory.idleState)
+    7 |       currentState(&factory.idleState)
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       factory(this)
+PROJECT/firmware_button/tests/../MagicMillipod/StateMachine.cpp:7:21: warning: field 'factory' is uninitialized when used here [-Wuninitialized]
+    7 |       currentState(&factory.idleState)
+      |                     ^
+2 warnings generated.
+--- 01_boot_idle_one_hour: Boot goes to Idle and stays there for an hour; no trigger; UV 0
+    setup() returned after 5.442 s of fake time, state = Idle
+    GP4: 0 trigger pulses; 2 zero-length LOW blip(s) from pinMode() at start-up
+    GP2: 0 trigger pulses; 2 zero-length LOW blip(s) from pinMode() at start-up
+    GP3: 0 trigger pulses; 2 zero-length LOW blip(s) from pinMode() at start-up
+    GP5 (reset): 2 LOW pulse(s) of 10 ms, all inside setup()
+    3562200 loop() passes in one hour; UV pin written 2 times, always 0
+PASS 01_boot_idle_one_hour  Boot goes to Idle and stays there for an hour; no trigger; UV 0
+--- 02_press_with_bounce: Bouncy visitor press starts the show within 100 ms; GP4 LOW once for 200 ms
+    loop pass   50 us: show started 42.3 ms after first contact
+    loop pass  250 us: show started 41.4 ms after first contact
+    loop pass 1000 us: show started 44.6 ms after first contact
+    loop pass 5000 us: show started 45.6 ms after first contact
+    loop pass 15000 us: show started 50.4 ms after first contact
+PASS 02_press_with_bounce  Bouncy visitor press starts the show within 100 ms; GP4 LOW once for 200 ms
+--- 03_full_timeline: One show: state changes, one trigger per state, back to Idle
+    state changes 52.001 s, 173.213 s and 183.413 s after the start (nominal 52, 173, 183)
+    state lengths: Introduction 52.001 s, Presentation 121.212 s, ExitRoom 10.200 s
+    GP4 LOW for 200 ms at 0.011 s after the start
+    GP2 LOW for 200 ms at 52.012 s after the start
+    GP3 LOW for 200 ms at 173.213 s after the start
+    GP5 LOW for 10 ms at 183.424 s after the start
+PASS 03_full_timeline  One show: state changes, one trigger per state, back to Idle
+--- 04_uv_safety: UV is 0 outside Presentation at every instant; ramp 10 s, hold to 80 s, off by 90 s
+    UV in Presentation: first on 0.211 s, 255 at 10.000 s, starts to fall 80.000 s, 0 at 89.960 s; peak duty 255
+    worst distance from a straight ramp: 1.0 duty counts
+    rule "UV is 0 unless the state is Presentation" checked at 2210944 instants
+PASS 04_uv_safety  UV is 0 outside Presentation at every instant; ramp 10 s, hold to 80 s, off by 90 s
+--- 05_presses_during_show: Visitor presses during the show (incl. bursts of 50) change nothing
+    reference 52.001 / 121.212 / 10.200 s, disturbed 52.000 / 121.211 / 10.201 s, 4 and 4 sound-line pulses
+PASS 05_presses_during_show  Visitor presses during the show (incl. bursts of 50) change nothing
+--- 06_button_held_down: Visitor button held for 30 minutes: exactly one show
+    button held from 7.452 s to 1807.457 s: 1 show
+PASS 06_button_held_down  Visitor button held for 30 minutes: exactly one show
+--- 07_noise_glitches: 1000 x 1 ms and 1000 x 5 ms glitches on GP14 never start a show
+    loop pass     50 us: 1000 x 1 ms and 1000 x 5 ms LOW glitches, no show
+    loop pass    250 us: 1000 x 1 ms and 1000 x 5 ms LOW glitches, no show
+    loop pass   1000 us: 1000 x 1 ms and 1000 x 5 ms LOW glitches, no show
+    20 x 35 ms lows, 30 and 100 ms apart: no show
+    longest run of LOW reads of GP14 during all this noise: 35 (40 would be a press)
+PASS 07_noise_glitches  1000 x 1 ms and 1000 x 5 ms glitches on GP14 never start a show
+--- 07b_noise_through_shows: Constant noise on GP14 through 8 staff-started shows starts no extra show
+    8 staff-started shows with constant noise on GP14: no extra show
+PASS 07b_noise_through_shows  Constant noise on GP14 through 8 staff-started shows starts no extra show
+--- 07c_39_samples_are_nothing: 39 samples at a new level are nothing, 40 are a press or a release (both buttons); glitches each side of a stall
+    A: GP14 LOW for exactly 39 samples, then HIGH: no show
+    B: GP14 glitch, loop() away for 1 s, GP14 glitch: no show
+    A2: GP14 LOW for exactly 40 samples: show started 0.07 ms after the 40th sample
+    C: GP15 LOW for exactly 39 samples, then HIGH: no skip, no reset
+    D: GP15 glitch, loop() away for 1 s, GP15 glitch: no skip, no reset
+    E: GP15 held 1.2 s with 39 samples HIGH in the middle: one long press, back to Idle
+    F: GP15 LOW for exactly 40 samples: a short press, the show starts
+    G: GP15 0.5 s down, 40 samples up, 0.5 s down: two short presses, skipped to Presentation and to ExitRoom
+PASS 07c_39_samples_are_nothing  39 samples at a new level are nothing, 40 are a press or a release (both buttons); glitches each side of a stall
+--- 08_staff_button: Staff button: long press to Idle from every state (UV 0 at once), short press skips / starts
+    long press in Presentation: UV duty 255 -> 0 at 101.100 s, the same instant the state changed
+    short-press walk: GP4 x1, GP2 x1, GP3 x1, GP5 reset x4
+PASS 08_staff_button  Staff button: long press to Idle from every state (UV 0 at once), short press skips / starts
+--- 09_responsiveness: No loop() pass over 1.1 s in visitor-run shows; Idle loop at least 50 passes a second
+    in Idle: at least 990 loop() passes in every second (599 whole seconds measured, harness pass time 1000 us)
+    in Idle: the sketch itself waits at most 0.420 ms inside one pass
+    longest single loop() pass: 1.021 s (at 788.957 s, ExitRoom -> Idle)
+PASS 09_responsiveness  No loop() pass over 1.1 s in visitor-run shows; Idle loop at least 50 passes a second
+--- 09b_staff_skip_block_measured: MEASURED: staff short-press skips block 1.2 s to 2.0 s (over the 1.1 s line; original behaviour)
+    staff short-press skip, time one loop() pass blocks: to Presentation 1.221 s, to ExitRoom 1.211 s, to Idle 2.031 s
+    these are OVER the 1.1 s line of scenario 9. Cause: the sound board reset (1.01 s) that the original code
+    does before every skip, plus the 0.2 s trigger pulse, or plus a second reset when the skip lands in Idle.
+PASS 09b_staff_skip_block_measured  MEASURED: staff short-press skips block 1.2 s to 2.0 s (over the 1.1 s line; original behaviour)
+--- 10_endurance_200_shows: 200 shows back to back, all the same; visit counter +200
+    show 1: 52.001 / 121.212 / 10.239 s, 4 sound-line pulses
+    200 shows back to back, 10.3 hours of fake time, 35754303 loop() passes; visit counter 200
+PASS 10_endurance_200_shows  200 shows back to back, all the same; visit counter +200
+--- 11_clock_wrap: Show that starts 30 s before the 49.7-day millis() wrap runs normally, and so does the next
+    millis() read 4294937295 when the show started and 154477 about 184 s later: the counter wrapped in between
+    show across the wrap: 52.000 / 121.211 / 10.201 s
+    show after the wrap:  52.000 / 121.211 / 10.200 s
+PASS 11_clock_wrap  Show that starts 30 s before the 49.7-day millis() wrap runs normally, and so does the next
+--- 11b_press_across_wrap: Visitor press whose debounce spans the millis() wrap starts the show
+    press 20 ms before the wrap: show started 44.1 ms after first contact
+PASS 11b_press_across_wrap  Visitor press whose debounce spans the millis() wrap starts the show
+--- 11c_staff_hold_across_wrap: Staff long press held across the millis() wrap is still a long press
+    1.2 s staff press across the wrap: taken as a long press (back to Idle), no show
+PASS 11c_staff_hold_across_wrap  Staff long press held across the millis() wrap is still a long press
+--- 11d_idle_across_wrap: A show, then the millis() wrap while waiting in Idle, then another show: both normal
+    show before the wrap 52.000 / 121.211 / 10.200 s; wrap while in Idle; show after it 52.000 / 121.211 / 10.200 s
+PASS 11d_idle_across_wrap  A show, then the millis() wrap while waiting in Idle, then another show: both normal
+--- 12_sound_lines_idle_high: GP2 GP3 GP4 GP5 are HIGH except deliberate 200 ms / 10 ms pulses
+    GP4: 3 pulses of 200 ms, longest LOW 200.0 ms, 2 zero-length LOW blip(s) from pinMode() during setup()
+    GP2: 2 pulses of 200 ms, longest LOW 200.0 ms, 2 zero-length LOW blip(s) from pinMode() during setup()
+    GP3: 2 pulses of 200 ms, longest LOW 200.0 ms, 2 zero-length LOW blip(s) from pinMode() during setup()
+    GP5: 8 pulses of 10 ms, longest LOW 10.0 ms, 1 zero-length LOW blip(s) from pinMode() during setup()
+    all four lines were HIGH at the end of each of the 842054 loop() passes
+PASS 12_sound_lines_idle_high  GP2 GP3 GP4 GP5 are HIGH except deliberate 200 ms / 10 ms pulses
+--- 13_button_light_ring3: Ring 3 is off through setup() and every sound-board reset, white in Idle, not white during the show
+    power-on: setup() ends at 5.442 s; ring 3 turns white at 5.442 s, in the first loop() pass
+    ring 3 in Idle        : all 7 pixels (255,255,255), sent as (80,80,80) after the brightness cap | off
+    ring 3 in Introduction: off
+    ring 3 in Presentation: off
+    ring 3 in ExitRoom    : red only, fading in from off to (255,0,0) [sent as (80,0,0)] over 5 s, then steady; 247 different levels seen
+    (the "off" seen in Idle is the 1 s sound-board reset at the start of Idle, and the instant a show starts)
+    after show 1: Idle begins, ring 3 stays off for 1020.7 ms (the sound-board reset), then turns white
+    after show 2: Idle begins, ring 3 stays off for 1020.7 ms (the sound-board reset), then turns white
+    after a staff long press: Idle begins, ring 3 stays off for 1020.4 ms (the sound-board reset), then turns white
+    GP14 was next read at most 0.520 ms after ring 3 turned white (4 times)
+PASS 13_button_light_ring3  Ring 3 is off through setup() and every sound-board reset, white in Idle, not white during the show
+--- 13b-0ms_tap_as_light_comes_on: A 100 ms tap that begins the instant ring 3 turns white starts the show (power-on, after a show, after staff presses)
+    power-on                                       white at    5.4417 s, clean  tap from +0.0 ms: show started 39.4 ms after the tap began
+    after a whole show                             white at  189.9147 s, bouncy tap from +0.0 ms: show started 42.3 ms after the tap began
+    after a staff long press in Introduction       white at  197.4385 s, clean  tap from +0.0 ms: show started 39.6 ms after the tap began
+    after staff skips to the end                   white at  208.7679 s, bouncy tap from +0.0 ms: show started 43.3 ms after the tap began
+    after a staff long press in Presentation       white at  229.7186 s, clean  tap from +0.0 ms: show started 39.6 ms after the tap began
+    after a staff long press in Idle               white at  240.5119 s, bouncy tap from +0.0 ms: show started 44.3 ms after the tap began
+    the same, loop() pass 50 us                    white at  248.0374 s, clean  tap from +0.0 ms: show started 39.6 ms after the tap began
+    the same, loop() pass 1000 us                  white at  255.5635 s, bouncy tap from +0.0 ms: show started 41.8 ms after the tap began
+    the same, loop() pass 5000 us                  white at  263.0979 s, clean  tap from +0.0 ms: show started 40.6 ms after the tap began
+    the same, loop() pass 25000 us                 white at  270.6525 s, bouncy tap from +0.0 ms: show started 50.6 ms after the tap began
+    the same, loop() pass 100000 us                white at  278.2732 s, clean  tap from +0.0 ms: show started 100.4 ms after the tap began
+    11 taps, each 0.0 ms after ring 3 turned white: 11 shows; slowest start 100.4 ms after the tap began
+PASS 13b-0ms_tap_as_light_comes_on  A 100 ms tap that begins the instant ring 3 turns white starts the show (power-on, after a show, after staff presses)
+--- 13b-1ms_tap_as_light_comes_on: The same, tap begins 1 ms after ring 3 turns white
+    power-on                                       white at    5.4417 s, clean  tap from +1.0 ms: show started 39.3 ms after the tap began
+    after a whole show                             white at  189.9177 s, bouncy tap from +1.0 ms: show started 42.3 ms after the tap began
+    after a staff long press in Introduction       white at  197.4425 s, clean  tap from +1.0 ms: show started 39.6 ms after the tap began
+    after staff skips to the end                   white at  208.7729 s, bouncy tap from +1.0 ms: show started 43.3 ms after the tap began
+    after a staff long press in Presentation       white at  229.7246 s, clean  tap from +1.0 ms: show started 39.6 ms after the tap began
+    after a staff long press in Idle               white at  240.5239 s, bouncy tap from +1.0 ms: show started 44.3 ms after the tap began
+    the same, loop() pass 50 us                    white at  248.0504 s, clean  tap from +1.0 ms: show started 39.6 ms after the tap began
+    the same, loop() pass 1000 us                  white at  255.5743 s, bouncy tap from +1.0 ms: show started 43.8 ms after the tap began
+    the same, loop() pass 5000 us                  white at  263.1067 s, clean  tap from +1.0 ms: show started 39.6 ms after the tap began
+    the same, loop() pass 25000 us                 white at  270.6613 s, bouncy tap from +1.0 ms: show started 49.6 ms after the tap began
+    the same, loop() pass 100000 us                white at  278.2820 s, clean  tap from +1.0 ms: show started 99.4 ms after the tap began
+    11 taps, each 1.0 ms after ring 3 turned white: 11 shows; slowest start 99.4 ms after the tap began
+PASS 13b-1ms_tap_as_light_comes_on  The same, tap begins 1 ms after ring 3 turns white
+--- 13b-50ms_tap_as_light_comes_on: The same, tap begins 50 ms after ring 3 turns white
+    power-on                                       white at    5.4417 s, clean  tap from +50.0 ms: show started 39.5 ms after the tap began
+    after a whole show                             white at  189.9667 s, bouncy tap from +50.0 ms: show started 42.5 ms after the tap began
+    after a staff long press in Introduction       white at  197.5456 s, clean  tap from +50.0 ms: show started 39.5 ms after the tap began
+    after staff skips to the end                   white at  208.9249 s, bouncy tap from +50.0 ms: show started 43.3 ms after the tap began
+    after a staff long press in Presentation       white at  229.9295 s, clean  tap from +50.0 ms: show started 39.8 ms after the tap began
+    after a staff long press in Idle               white at  240.7729 s, bouncy tap from +50.0 ms: show started 44.3 ms after the tap began
+    the same, loop() pass 50 us                    white at  248.3484 s, clean  tap from +50.0 ms: show started 39.6 ms after the tap began
+    the same, loop() pass 1000 us                  white at  255.9245 s, bouncy tap from +50.0 ms: show started 42.3 ms after the tap began
+    the same, loop() pass 5000 us                  white at  263.5095 s, clean  tap from +50.0 ms: show started 41.3 ms after the tap began
+    the same, loop() pass 25000 us                 white at  271.1148 s, bouncy tap from +50.0 ms: show started 51.0 ms after the tap began
+    the same, loop() pass 100000 us                white at  278.7859 s, clean  tap from +50.0 ms: show started 50.4 ms after the tap began
+    11 taps, each 50.0 ms after ring 3 turned white: 11 shows; slowest start 51.0 ms after the tap began
+PASS 13b-50ms_tap_as_light_comes_on  The same, tap begins 50 ms after ring 3 turns white
+--- 13b-500ms_tap_as_light_comes_on: The same, tap begins 500 ms after ring 3 turns white
+    power-on                                       white at    5.4417 s, clean  tap from +500.0 ms: show started 39.4 ms after the tap began
+    after a whole show                             white at  190.4147 s, bouncy tap from +500.0 ms: show started 42.3 ms after the tap began
+    after a staff long press in Introduction       white at  198.4385 s, clean  tap from +500.0 ms: show started 39.6 ms after the tap began
+    after staff skips to the end                   white at  210.2679 s, bouncy tap from +500.0 ms: show started 43.3 ms after the tap began
+    after a staff long press in Presentation       white at  231.7186 s, clean  tap from +500.0 ms: show started 39.6 ms after the tap began
+    after a staff long press in Idle               white at  243.0119 s, bouncy tap from +500.0 ms: show started 44.3 ms after the tap began
+    the same, loop() pass 50 us                    white at  251.0374 s, clean  tap from +500.0 ms: show started 39.6 ms after the tap began
+    the same, loop() pass 1000 us                  white at  259.0635 s, bouncy tap from +500.0 ms: show started 42.1 ms after the tap began
+    the same, loop() pass 5000 us                  white at  267.0931 s, clean  tap from +500.0 ms: show started 40.9 ms after the tap began
+    the same, loop() pass 25000 us                 white at  275.1480 s, bouncy tap from +500.0 ms: show started 54.8 ms after the tap began
+    the same, loop() pass 100000 us                white at  283.2729 s, clean  tap from +500.0 ms: show started 101.5 ms after the tap began
+    11 taps, each 500.0 ms after ring 3 turned white: 11 shows; slowest start 101.5 ms after the tap began
+PASS 13b-500ms_tap_as_light_comes_on  The same, tap begins 500 ms after ring 3 turns white
+--- 13b-sweep_tap_offsets: The same for 23 more offsets from 0 to 30 s after ring 3 turns white
+    power-on                                       white at    5.4417 s, clean  tap from +0.2 ms: show started 39.1 ms after the tap began
+    23 taps at offsets from 0 to 30 s after ring 3 turned white: 23 shows; slowest start 44.9 ms after the tap began
+PASS 13b-sweep_tap_offsets  The same for 23 more offsets from 0 to 30 s after ring 3 turns white
+--- 13c_presses_in_the_dark: While ring 3 is not white no visitor press and no short staff press starts a show (setup, show, reset seconds)
+    25 visitor taps (80 ms to 2 s long), every one with ring 3 off from start to end: no show
+    3 short staff taps with ring 3 off (two during setup(), one in the reset second): no show
+    the closest one ended 15.4 ms before ring 3 turned white
+PASS 13c_presses_in_the_dark  While ring 3 is not white no visitor press and no short staff press starts a show (setup, show, reset seconds)
+--- 13d_held_as_light_comes_on: A press begun with ring 3 off and still held when it turns white starts no show; a new press does
+    pressed during setup()                       pressed  1441.7 ms before the light, let go 1558.3 ms after it: no show
+    pressed in the dark second after a show      pressed   120.7 ms before the light, let go  479.3 ms after it: no show
+    pressed just before the light                pressed     5.4 ms before the light, let go  294.6 ms after it: no show
+    pressed during ExitRoom, held into Idle      pressed  8010.8 ms before the light, let go 3989.2 ms after it: no show
+    bouncy presses (5 ms of bounce) begun 20, 12, 8 and 7 ms before the light: no show
+    MEASURED, bouncy presses begun inside their own bounce time before the light: 5.0 ms: show, 4.0 ms: show, 3.0 ms: no show, 2.0 ms: show, 1.0 ms: show
+      (4 of 5 started a show: a known limit, the press is still bouncing when the light comes on)
+PASS 13d_held_as_light_comes_on  A press begun with ring 3 off and still held when it turns white starts no show; a new press does
+--- 13e_staff_tap_as_show_ends: A staff tap let go as ExitRoom times out: nothing if counted with ring 3 off, next show if counted with it white
+    60 staff taps let go 9.5 s to 11.9 s after ExitRoom began (it times out at 10 s):
+      19 skipped ExitRoom (release counted before the time-out)
+      28 were counted as let go while ring 3 was still off: nothing happened
+      13 were counted as let go with ring 3 white: the next show started
+PASS 13e_staff_tap_as_show_ends  A staff tap let go as ExitRoom times out: nothing if counted with ring 3 off, next show if counted with it white
+--- 14_pins_used: Only the expected pins are used; GP12, GP13 and pulseIn() never
+    one 1 ms timer; GP14 and GP15 each read 193939 times in 193.9 s (716430 loop() passes): once per millisecond
+    outputs: GP2 GP3 GP4 GP5 GP16 GP17 GP18 GP19 and the on-board LED; inputs with pull-up: GP6-GP9, GP14, GP15
+    GP12 and GP13: never configured, written or read; pulseIn() never called
+PASS 14_pins_used  Only the expected pins are used; GP12, GP13 and pulseIn() never
+--- 15_buttons_down_at_power_on: Buttons already down at power-on start nothing
+    buttons down from power-on for 10 minutes: no show; after release a new press starts one
+PASS 15_buttons_down_at_power_on  Buttons already down at power-on start nothing
+--- 16_visit_counter_file: Visit count is loaded from flash at power-on and saved at each show
+    stored count 41 loaded at power-on, 42 written at the start of the next show; only /visits.txt exists
+PASS 16_visit_counter_file  Visit count is loaded from flash at power-on and saved at each show
+--- 17_no_file_system: With the "no FS" flash option the show still runs; the count is not saved
+    no FS: LittleFS.begin() called 2 times, format() 1 time(s), all failed
+    the show runs normally; the count (1) lives in memory only and is lost at power-off
+PASS 17_no_file_system  With the "no FS" flash option the show still runs; the count is not saved
+--- 18_led_brightness_and_current: LED brightness cap stays 80; LED current stays within 220 mA
+    LED current asked for (20 mA per colour at full, after the brightness cap of 80):
+      Idle         peak 219.5 mA
+      Introduction peak 87.7 mA
+      Presentation peak 43.9 mA
+      ExitRoom     peak 219.6 mA
+PASS 18_led_brightness_and_current  LED brightness cap stays 80; LED current stays within 220 mA
+--- 20_press_inside_blocked_pass: A press made wholly inside one stuck loop() pass (light on) is seen when the pass returns; so is a staff tap inside the 1 s reset
+    loop pass   0.25 ms. A: 150 ms press inside a pass stuck for 1 s, light on: read 1000 times, show starts in the next pass
+                          B: two presses inside one stuck pass: one show, nothing kept for later
+                          C: staff tap inside the 1.2 s pass of a skip (sound-board reset): seen, second skip in the next pass
+    loop pass  25.00 ms. A: 150 ms press inside a pass stuck for 1 s, light on: read 1000 times, show starts in the next pass
+                          B: two presses inside one stuck pass: one show, nothing kept for later
+                          C: staff tap inside the 1.2 s pass of a skip (sound-board reset): seen, second skip in the next pass
+    loop pass 100.00 ms. A: 150 ms press inside a pass stuck for 1 s, light on: read 1000 times, show starts in the next pass
+                          B: two presses inside one stuck pass: one show, nothing kept for later
+                          C: staff tap inside the 1.2 s pass of a skip (sound-board reset): seen, second skip in the next pass
+PASS 20_press_inside_blocked_pass  A press made wholly inside one stuck loop() pass (light on) is seen when the pass returns; so is a staff tap inside the 1 s reset
+--- 21_no_timer_fallback: If the 1 ms timer cannot be started: one line on Serial, buttons read once per loop() pass, same 40-sample rule
+    Serial: [Buttons] No timer free: the buttons are read once per loop() pass instead
+    loop pass 0.25 ms, no timer: noise ignored; 150 ms press starts the show after 44.6 ms; staff 0.95 s short, 1.05 s long; held button one show
+    loop pass 1.00 ms, no timer: noise ignored; 150 ms press starts the show after 44.6 ms; staff 0.95 s short, 1.05 s long; held button one show
+    MEASURED with no timer and 5 ms loop() passes: a 150 ms press is too short to count, a 400 ms press starts the show (40 samples now take 40 passes)
+PASS 21_no_timer_fallback  If the 1 ms timer cannot be started: one line on Serial, buttons read once per loop() pass, same 40-sample rule
+--- 22_interrupts_held_off: Timer calls made late in one go (interrupts off for a flash write) count as one sample, not fifty
+    round 1: interrupts off for 50 ms, then 50 timer calls at once with GP15 LOW: 3 LOW sample(s) counted, no skip
+    round 2: interrupts off for 50 ms, then 50 timer calls at once with GP15 LOW: 3 LOW sample(s) counted, no skip
+    round 3: interrupts off for 50 ms, then 50 timer calls at once with GP15 LOW: 3 LOW sample(s) counted, no skip
+    a 0.7 s staff press held through the hold-off: one short press, one skip
+PASS 22_interrupts_held_off  Timer calls made late in one go (interrupts off for a flash write) count as one sample, not fifty
+--- 23_uv_pwm_above_hearing: UV PWM 20 to 40 kHz with range 255 (also as the real core sets it up, 50 to 300 MHz); brightness 0 / 0.5 / 1 -> duty 0 / 127 / 255
+    setup(): analogWriteFreq(25000), analogWriteRange(255), GP17 duty 0
+    150 MHz (default Pico 2): divider 23.5000, wrap 254, 25031 Hz; one duty step 156.7 ns
+    200 MHz (default Pico): divider 31.3750, wrap 254, 24998 Hz; one duty step 156.9 ns
+    over every menu clock from 50 to 300 MHz the pin gets 24978 to 25098 Hz
+    SetBrightness 0 / 0.5 / 1.0 -> duty 0 / 127 / 255 at 25000 Hz
+PASS 23_uv_pwm_above_hearing  UV PWM 20 to 40 kHz with range 255 (also as the real core sets it up, 50 to 300 MHz); brightness 0 / 0.5 / 1 -> duty 0 / 127 / 255
+--- 19-0.25ms_loop_buttons: loop() pass 0.25 ms: 400 ms press starts the show; staff 0.95 s short, 1.05 s long; show timeline holds
+    20 rounds, each press begun at a different point of the 0.25 ms loop() pass:
+      400 ms visitor press: show started 39.2 to 44.9 ms after the press began
+      400 ms staff press: always a short press (started the show in Idle)
+      staff holds of 0.95 s and 0.99 s: always short (skip). Holds of 1.01 s and 1.05 s: always long (back to Idle,
+      35 to 40 ms after letting go). Clean and with 5 ms of bounce.
+      an untouched show: 52.000 / 121.211 / 10.200 s, 4 sound-line pulses, UV full at 10.00 s and off at 89.96 s
+PASS 19-0.25ms_loop_buttons  loop() pass 0.25 ms: 400 ms press starts the show; staff 0.95 s short, 1.05 s long; show timeline holds
+--- 19-1ms_slow_loop_buttons: loop() pass 1 ms: the same
+    20 rounds, each press begun at a different point of the 1.00 ms loop() pass:
+      400 ms visitor press: show started 39.4 to 44.2 ms after the press began
+      400 ms staff press: always a short press (started the show in Idle)
+      staff holds of 0.95 s and 0.99 s: always short (skip). Holds of 1.01 s and 1.05 s: always long (back to Idle,
+      34 to 40 ms after letting go). Clean and with 5 ms of bounce.
+      an untouched show: 52.000 / 121.212 / 10.241 s, 4 sound-line pulses, UV full at 10.00 s and off at 89.96 s
+PASS 19-1ms_slow_loop_buttons  loop() pass 1 ms: the same
+--- 19-5ms_slow_loop_buttons: loop() pass 5 ms: the same
+    20 rounds, each press begun at a different point of the 5.00 ms loop() pass:
+      400 ms visitor press: show started 40.4 to 49.2 ms after the press began
+      400 ms staff press: always a short press (started the show in Idle)
+      staff holds of 0.95 s and 0.99 s: always short (skip). Holds of 1.01 s and 1.05 s: always long (back to Idle,
+      39 to 45 ms after letting go). Clean and with 5 ms of bounce.
+      an untouched show: 52.040 / 121.216 / 10.086 s, 4 sound-line pulses, UV full at 10.00 s and off at 89.96 s
+PASS 19-5ms_slow_loop_buttons  loop() pass 5 ms: the same
+--- 19-25ms_slow_loop_buttons: loop() pass 25 ms: the same
+    20 rounds, each press begun at a different point of the 25.00 ms loop() pass:
+      400 ms visitor press: show started 40.4 to 64.4 ms after the press began
+      400 ms staff press: always a short press (started the show in Idle)
+      staff holds of 0.95 s and 0.99 s: always short (skip). Holds of 1.01 s and 1.05 s: always long (back to Idle,
+      39 to 62 ms after letting go). Clean and with 5 ms of bounce.
+      an untouched show: 52.194 / 121.011 / 10.221 s, 4 sound-line pulses, UV full at 10.01 s and off at 89.96 s
+PASS 19-25ms_slow_loop_buttons  loop() pass 25 ms: the same
+--- 19-30ms_slow_loop_buttons: loop() pass 30 ms: the same
+    20 rounds, each press begun at a different point of the 30.00 ms loop() pass:
+      400 ms visitor press: show started 42.4 to 71.1 ms after the press began
+      400 ms staff press: always a short press (started the show in Idle)
+      staff holds of 0.95 s and 0.99 s: always short (skip). Holds of 1.01 s and 1.05 s: always long (back to Idle,
+      42 to 67 ms after letting go). Clean and with 5 ms of bounce.
+      an untouched show: 52.203 / 121.201 / 10.155 s, 4 sound-line pulses, UV full at 10.02 s and off at 89.97 s
+PASS 19-30ms_slow_loop_buttons  loop() pass 30 ms: the same
+--- 19-50ms_slow_loop_buttons: loop() pass 50 ms: the same
+    20 rounds, each press begun at a different point of the 50.00 ms loop() pass:
+      400 ms visitor press: show started 40.2 to 87.9 ms after the press began
+      400 ms staff press: always a short press (started the show in Idle)
+      staff holds of 0.95 s and 0.99 s: always short (skip). Holds of 1.01 s and 1.05 s: always long (back to Idle,
+      40 to 88 ms after letting go). Clean and with 5 ms of bounce.
+      an untouched show: 52.229 / 121.011 / 10.123 s, 4 sound-line pulses, UV full at 10.01 s and off at 89.96 s
+PASS 19-50ms_slow_loop_buttons  loop() pass 50 ms: the same
+--- 19-100ms_slow_loop_buttons: loop() pass 100 ms: the same
+    20 rounds, each press begun at a different point of the 100.00 ms loop() pass:
+      400 ms visitor press: show started 40.2 to 135.4 ms after the press began
+      400 ms staff press: always a short press (started the show in Idle)
+      staff holds of 0.95 s and 0.99 s: always short (skip). Holds of 1.01 s and 1.05 s: always long (back to Idle,
+      40 to 130 ms after letting go). Clean and with 5 ms of bounce.
+      an untouched show: 52.020 / 121.211 / 10.263 s, 4 sound-line pulses, UV full at 10.01 s and off at 89.91 s
+PASS 19-100ms_slow_loop_buttons  loop() pass 100 ms: the same
+--- 07-1ms_noise_glitches: loop() pass 1 ms: 1000 x 1 ms and 1000 x 5 ms glitches on GP14 never start a show
+    loop pass   1000 us: 1000 x 1 ms and 1000 x 5 ms LOW glitches, no show
+    20 x 35 ms lows, 30 and 100 ms apart: no show
+    longest run of LOW reads of GP14 during all this noise: 35 (40 would be a press)
+PASS 07-1ms_noise_glitches  loop() pass 1 ms: 1000 x 1 ms and 1000 x 5 ms glitches on GP14 never start a show
+--- 07-5ms_noise_glitches: loop() pass 5 ms: the same
+    loop pass   5000 us: 1000 x 1 ms and 1000 x 5 ms LOW glitches, no show
+    20 x 35 ms lows, 30 and 100 ms apart: no show
+    longest run of LOW reads of GP14 during all this noise: 35 (40 would be a press)
+PASS 07-5ms_noise_glitches  loop() pass 5 ms: the same
+--- 07-25ms_noise_glitches: loop() pass 25 ms: the same
+    loop pass  25000 us: 1000 x 1 ms and 1000 x 5 ms LOW glitches, no show
+    20 x 35 ms lows, 30 and 100 ms apart: no show
+    longest run of LOW reads of GP14 during all this noise: 35 (40 would be a press)
+PASS 07-25ms_noise_glitches  loop() pass 25 ms: the same
+--- 07-30ms_noise_glitches: loop() pass 30 ms: the same
+    loop pass  30000 us: 1000 x 1 ms and 1000 x 5 ms LOW glitches, no show
+    20 x 35 ms lows, 30 and 100 ms apart: no show
+    longest run of LOW reads of GP14 during all this noise: 35 (40 would be a press)
+PASS 07-30ms_noise_glitches  loop() pass 30 ms: the same
+--- 07-50ms_noise_glitches: loop() pass 50 ms: the same
+    loop pass  50000 us: 1000 x 1 ms and 1000 x 5 ms LOW glitches, no show
+    20 x 35 ms lows, 30 and 100 ms apart: no show
+    longest run of LOW reads of GP14 during all this noise: 35 (40 would be a press)
+PASS 07-50ms_noise_glitches  loop() pass 50 ms: the same
+--- 07-100ms_noise_glitches: loop() pass 100 ms: the same
+    loop pass 100000 us: 1000 x 1 ms and 1000 x 5 ms LOW glitches, no show
+    20 x 35 ms lows, 30 and 100 ms apart: no show
+    longest run of LOW reads of GP14 during all this noise: 35 (40 would be a press)
+PASS 07-100ms_noise_glitches  loop() pass 100 ms: the same
+--- 07b-1ms_noise_through_shows: loop() pass 1 ms: constant noise on GP14 through 8 staff-started shows starts no extra show
+    8 staff-started shows with constant noise on GP14: no extra show
+PASS 07b-1ms_noise_through_shows  loop() pass 1 ms: constant noise on GP14 through 8 staff-started shows starts no extra show
+--- 07b-5ms_noise_through_shows: loop() pass 5 ms: the same
+    8 staff-started shows with constant noise on GP14: no extra show
+PASS 07b-5ms_noise_through_shows  loop() pass 5 ms: the same
+--- 07b-25ms_noise_through_shows: loop() pass 25 ms: the same
+    8 staff-started shows with constant noise on GP14: no extra show
+PASS 07b-25ms_noise_through_shows  loop() pass 25 ms: the same
+--- 07b-30ms_noise_through_shows: loop() pass 30 ms: the same
+    8 staff-started shows with constant noise on GP14: no extra show
+PASS 07b-30ms_noise_through_shows  loop() pass 30 ms: the same
+--- 07b-50ms_noise_through_shows: loop() pass 50 ms: the same
+    8 staff-started shows with constant noise on GP14: no extra show
+PASS 07b-50ms_noise_through_shows  loop() pass 50 ms: the same
+--- 07b-100ms_noise_through_shows: loop() pass 100 ms: the same
+    8 staff-started shows with constant noise on GP14: no extra show
+PASS 07b-100ms_noise_through_shows  loop() pass 100 ms: the same
+--- 07c-1ms_39_samples_are_nothing: loop() pass 1 ms: 39 samples at a new level are nothing, 40 are a press or a release (both buttons)
+    A: GP14 LOW for exactly 39 samples, then HIGH: no show
+    B: GP14 glitch, loop() away for 1 s, GP14 glitch: no show
+    A2: GP14 LOW for exactly 40 samples: show started 0.57 ms after the 40th sample
+    C: GP15 LOW for exactly 39 samples, then HIGH: no skip, no reset
+    D: GP15 glitch, loop() away for 1 s, GP15 glitch: no skip, no reset
+    E: GP15 held 1.2 s with 39 samples HIGH in the middle: one long press, back to Idle
+    F: GP15 LOW for exactly 40 samples: a short press, the show starts
+    G: GP15 0.5 s down, 40 samples up, 0.5 s down: two short presses, skipped to Presentation and to ExitRoom
+PASS 07c-1ms_39_samples_are_nothing  loop() pass 1 ms: 39 samples at a new level are nothing, 40 are a press or a release (both buttons)
+--- 07c-5ms_39_samples_are_nothing: loop() pass 5 ms: the same
+    A: GP14 LOW for exactly 39 samples, then HIGH: no show
+    B: GP14 glitch, loop() away for 1 s, GP14 glitch: no show
+    A2: GP14 LOW for exactly 40 samples: show started 5.15 ms after the 40th sample
+    C: GP15 LOW for exactly 39 samples, then HIGH: no skip, no reset
+    D: GP15 glitch, loop() away for 1 s, GP15 glitch: no skip, no reset
+    E: GP15 held 1.2 s with 39 samples HIGH in the middle: one long press, back to Idle
+    F: GP15 LOW for exactly 40 samples: a short press, the show starts
+    G: GP15 0.5 s down, 40 samples up, 0.5 s down: two short presses, skipped to Presentation and to ExitRoom
+PASS 07c-5ms_39_samples_are_nothing  loop() pass 5 ms: the same
+--- 07c-25ms_39_samples_are_nothing: loop() pass 25 ms: the same
+    A: GP14 LOW for exactly 39 samples, then HIGH: no show
+    B: GP14 glitch, loop() away for 1 s, GP14 glitch: no show
+    A2: GP14 LOW for exactly 40 samples: show started 14.96 ms after the 40th sample
+    C: GP15 LOW for exactly 39 samples, then HIGH: no skip, no reset
+    D: GP15 glitch, loop() away for 1 s, GP15 glitch: no skip, no reset
+    E: GP15 held 1.2 s with 39 samples HIGH in the middle: one long press, back to Idle
+    F: GP15 LOW for exactly 40 samples: a short press, the show starts
+    G: GP15 0.5 s down, 40 samples up, 0.5 s down: two short presses, skipped to Presentation and to ExitRoom
+PASS 07c-25ms_39_samples_are_nothing  loop() pass 25 ms: the same
+--- 07c-30ms_39_samples_are_nothing: loop() pass 30 ms: the same
+    A: GP14 LOW for exactly 39 samples, then HIGH: no show
+    B: GP14 glitch, loop() away for 1 s, GP14 glitch: no show
+    A2: GP14 LOW for exactly 40 samples: show started 29.71 ms after the 40th sample
+    C: GP15 LOW for exactly 39 samples, then HIGH: no skip, no reset
+    D: GP15 glitch, loop() away for 1 s, GP15 glitch: no skip, no reset
+    E: GP15 held 1.2 s with 39 samples HIGH in the middle: one long press, back to Idle
+    F: GP15 LOW for exactly 40 samples: a short press, the show starts
+    G: GP15 0.5 s down, 40 samples up, 0.5 s down: two short presses, skipped to Presentation and to ExitRoom
+PASS 07c-30ms_39_samples_are_nothing  loop() pass 30 ms: the same
+--- 07c-50ms_39_samples_are_nothing: loop() pass 50 ms: the same
+    A: GP14 LOW for exactly 39 samples, then HIGH: no show
+    B: GP14 glitch, loop() away for 1 s, GP14 glitch: no show
+    A2: GP14 LOW for exactly 40 samples: show started 39.74 ms after the 40th sample
+    C: GP15 LOW for exactly 39 samples, then HIGH: no skip, no reset
+    D: GP15 glitch, loop() away for 1 s, GP15 glitch: no skip, no reset
+    E: GP15 held 1.2 s with 39 samples HIGH in the middle: one long press, back to Idle
+    F: GP15 LOW for exactly 40 samples: a short press, the show starts
+    G: GP15 0.5 s down, 40 samples up, 0.5 s down: two short presses, skipped to Presentation and to ExitRoom
+PASS 07c-50ms_39_samples_are_nothing  loop() pass 50 ms: the same
+--- 07c-100ms_39_samples_are_nothing: loop() pass 100 ms: the same
+    A: GP14 LOW for exactly 39 samples, then HIGH: no show
+    B: GP14 glitch, loop() away for 1 s, GP14 glitch: no show
+    A2: GP14 LOW for exactly 40 samples: show started 39.92 ms after the 40th sample
+    C: GP15 LOW for exactly 39 samples, then HIGH: no skip, no reset
+    D: GP15 glitch, loop() away for 1 s, GP15 glitch: no skip, no reset
+    E: GP15 held 1.2 s with 39 samples HIGH in the middle: one long press, back to Idle
+    F: GP15 LOW for exactly 40 samples: a short press, the show starts
+    G: GP15 0.5 s down, 40 samples up, 0.5 s down: two short presses, skipped to Presentation and to ExitRoom
+PASS 07c-100ms_39_samples_are_nothing  loop() pass 100 ms: the same
+
+==============================================
+61 passed, 0 failed

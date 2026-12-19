@@ -1,0 +1,49 @@
+Refs,Qty,Kind,Value,Notes
+J1,1,connector,"DC barrel jack 5.5 x 2.1 mm, centre positive","labels: J1 ""12V IN""; switch contact not used"
+"J1B, J2, J10",3,connector,Screw terminal 2-pin 5.08 mm,"labels: J1B ""12V IN"", J2 ""AMP PWR"", J10 ""FROM AMP""; J1B is in parallel with J1"
+F1,1,fuse,"Resettable PTC fuse, 3 A hold, rated 30V or more",decisions.md section 3 names the Bourns MF-R300 (30 V)
+"Q1, Q3",2,pmos,IRF4905 P-MOSFET,Q1 is the reverse-polarity guard on the 12V input; Q3 is the reverse guard for the UV supply
+"R1, R2, R3, R4, R18, R23, R24, R26",8,resistor,10k,"1% metal film, 0.25 W"
+"D1, D2",2,zener,"12V zener, 0.5 W",
+C1,1,capacitor_polarised,470 uF 35V electrolytic,
+U3,1,regulator,5V switching regulator: Murata OKI-78SR-5/1.5-W36-C (3-pin) or Pololu D24V22F5 (5-pin),"buy ONE of the two. The board has a row of five holes PG, EN, VIN, GND, VOUT: the Murata goes in the VIN, GND, VOUT holes, the Pololu in all five. PG and EN are not connected"
+C5,1,capacitor_polarised,22 uF 50V electrolytic,C5 sits right at U3's input
+C2,1,capacitor_polarised,470 uF 16V general-purpose electrolytic,NOT a low-ESR or polymer type (decisions.md 2.1)
+D3,1,diode,1N5819 Schottky,
+R29,1,resistor,470 ohm,"1% metal film, 0.25 W; R29 is a bleeder: it keeps the 5V rail near 0 V when only the Pico's USB is powering things"
+LED1,1,led,green LED,
+"R5, R6, R19, R20, R21, R22, R25",7,resistor,1k,"1% metal film, 0.25 W"
+"TP1, TP2, TP3, TP4",4,testpoint,test point,"TP1 = +12V, TP2 = +5V, TP3 = +3V3, TP4 = GND; style (bare pad or wire loop) not given"
+U1,1,module,Raspberry Pi Pico,plug-in module in two 1x20 female headers; which Pico model goes in the final units is still open (decisions.md section 6)
+U2,1,module,Adafruit Audio FX Mini Sound Board 16MB,plug-in module in two 1x11 female headers
+JP2,1,jumper2,2-pad solder jumper,"copper pads on the board, not a purchased part; as built: JP2 open"
+"JP1, JP3",2,jumper3,3-pad solder jumper,"copper pads on the board, not a purchased part; as built: JP1 bridged to side B, JP3 bridged to side B"
+J3,1,connector,JST-XH 3-pin,"labels: J3 ""AMP IN"""
+J11,1,connector,Pluggable terminal block 2-pin 3.81 mm,"labels: J11 ""SPEAKER""; board header plus its matching plug"
+U4,1,ic,"74AHCT125, DIP-14",in a DIP-14 socket
+"R14, R15, R16, R17",4,resistor,4.7k,"1% metal film, 0.25 W"
+"R10, R11, R12",3,resistor,330 ohm,"1% metal film, 0.25 W"
+R13,1,resistor,100 ohm,"1% metal film, 0.25 W"
+"C3, C4",2,capacitor,100 nF 50V,ceramic; C3 sits at U4; C4 is on the visitor button input
+J7,1,connector,Screw terminal 4-pin 5.08 mm,"labels: J7 ""UV LIGHT""; extra board text beside J7 (decisions.md section 7 row 9): ""UV SUPPLY HERE, OR FIT W1 (NOT BOTH)"""
+W1,1,jumper2,"Wire link ""ONE SUPPLY"", two holes 10.16 mm apart for 1 mm wire","NOT FITTED as built; as built: W1 open; two holes on the board, nothing to buy. Fit a link of 1 mm wire ONLY on a unit that runs everything from one supply, and then leave J7 pins 1 and 2 EMPTY. Never both (decisions.md 2.6)"
+F2,1,fuse,"Resettable PTC fuse, 5 A hold (placeholder), rated 30V or more","placeholder Bourns MF-R500 (5 A hold; about 3.9 A in a warm case); a 5 A light needs MF-R700; choose once the UV light's current is known; fuse for the UV supply, and a wire link in its place gives revision A's behaviour"
+Q2,1,nmos,IRLZ44N N-MOSFET,the UV light switch
+D4,1,diode,SB560 Schottky,
+J4,1,connector,Pluggable terminal block 4-pin 3.81 mm,"labels: J4 ""BUTTON""; board header plus its matching plug"
+"R27, R28",2,resistor,2.2k,"1% metal film, 0.25 W"
+"D5, D6",2,diode,BAT85,BAT85 only: a power Schottky such as 1N5819 must not be substituted; D5 clamps the visitor button input (GP14) to the 3.3V rail; D6 does the same job as D5 for the staff button input (GP15)
+"J5, J6",2,connector,Pluggable terminal block 3-pin 3.81 mm,"labels: J5 ""RING 1 FRONT"", J6 ""RING 2 BACK""; board header plus its matching plug"
+SW1,1,tactile_switch,6 mm tactile button,staff button
+J8,1,connector,JST-XH 2-pin,"labels: J8 ""STAFF BTN"""
+SW2,1,dip_switch,"DIP switch, 4 positions",
+J9,1,connector,Pin header 1x10,"NOT FITTED as built; labels: J9 ""SPARE""; pads only, do not buy or solder"
+"H1, H2, H3, H4",4,hole,"M3 mounting hole, 3.2 mm, board to case","drilled holes, not a purchased part; one near each corner"
+"H5, H6, H7, H8",4,hole,"M2.5 mounting hole, 2.7 mm, amplifier standoff","drilled holes, not a purchased part; a 76.2 x 43.94 mm rectangle from the Parts Express 320-699 drawing. The amp's own holes are drawn as 2.79 mm, so M3 is not confirmed to fit"
+,2,socket,"Female header 1x20, 2.54 mm","for the Pico U1, one per side"
+,1,socket,DIP-14 IC socket,for U4 (74AHCT125)
+,2,socket,"Female header 1x11, 2.54 mm","for the sound board U2, one per row; 2 rows x 11 pins is from design/parts_mechanical.md section 2, decisions.md does not give it"
+,1,socket,"Female header 1x5, 2.54 mm","for the regulator U3, one position per hole (PG, EN, VIN, GND, VOUT): the Pololu uses all five, the Murata the VIN, GND, VOUT three"
+,1,amplifier board,Parts Express 320-699 (TPA3116D2 2x50W with volume knob),"NOT A SOLDERED PART. A ready-made board bolted to the carrier on four standoffs at H5 to H8. It connects by three short jumpers only: J2 (AMP PWR) to its power terminal (the middle pair of its six screws: PWR+, PWR-); J3 (AMP IN) to its 3-pin line-in connector (L+, G, R+) with the 3-pin cable that comes with the amp; its RIGHT speaker output (the top pair of its six screws: R-, R+) to J10 (FROM AMP)"
+,4,standoff,M2.5 standoff for the amplifier board,one per hole H5 to H8 (2.7 mm holes). decisions.md does not give the height: it must clear the parts (up to 3 mm) allowed under the amplifier
+,8,screw,M2.5 screw for the amplifier standoffs,"two per standoff (one from under the carrier, one through the amplifier), assuming female-female standoffs; with male-female standoffs use 4 screws and 4 nuts instead. decisions.md does not give the length"

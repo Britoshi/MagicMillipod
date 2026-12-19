@@ -1,0 +1,1 @@
+(g) extra: a long gap between two reads counts in full towards the 40 ms (no 20 ms limit)

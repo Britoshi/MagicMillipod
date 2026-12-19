@@ -1,0 +1,1 @@
+(c) UV is not switched off when Presentation is left

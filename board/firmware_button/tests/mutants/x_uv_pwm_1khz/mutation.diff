@@ -1,0 +1,11 @@
+--- button/UVLightController.hpp
++++ mutant/UVLightController.hpp
+@@ -21,7 +21,7 @@
+         // PWM at 25 kHz, above hearing. Since board revision B.5 the UV light shares the 12 V adapter with
+         // the amplifier, and at the old 1 kHz its switched current was heard as a whine in the speaker
+         // during the fades (tests/sim/UV_AUDIO_NOISE.md). Same 0-255 range, so the brightness maths is unchanged.
+-        analogWriteFreq(25000);
++        analogWriteFreq(1000);
+         analogWriteRange(255);
+         SetBrightness(0.0f);
+     }

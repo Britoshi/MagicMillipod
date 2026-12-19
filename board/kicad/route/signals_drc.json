@@ -1,0 +1,84 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T00:02:53",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.9",
+    "schematic_parity": [],
+    "source": "magicmillipod.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 46.355,
+                        "y": 31.75
+                    },
+                    "uuid": "42861f31-f1e9-4e59-a0b4-7c74cb193f38"
+                },
+                {
+                    "description": "Footprint J10",
+                    "pos": {
+                        "x": 46.355,
+                        "y": 41.91
+                    },
+                    "uuid": "baf5ad73-2c8b-4f43-aba0-351a823b359b"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 148.0,
+                        "y": 100.0
+                    },
+                    "uuid": "258ceab8-bf12-4d97-af57-60d7521fb0f0"
+                },
+                {
+                    "description": "Polygon of J1B on F.Silkscreen",
+                    "pos": {
+                        "x": 11.43,
+                        "y": 99.335
+                    },
+                    "uuid": "b5e43c3d-319c-4dd2-a715-e1389b7d8472"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        }
+    ]
+}

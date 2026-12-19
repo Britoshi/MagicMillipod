@@ -1,0 +1,10 @@
+--- button/ButtonManager.hpp
++++ mutant/ButtonManager.hpp
+@@ -90,6 +90,7 @@
+     // Timer interrupt. Keep it this small.
+     static bool OnTimer(repeating_timer_t *timer)
+     {
++        digitalWrite(LED_BUILTIN, HIGH);
+         static_cast<ButtonManager *>(timer->user_data)->SampleBoth();
+         return true;    // keep the timer running
+     }

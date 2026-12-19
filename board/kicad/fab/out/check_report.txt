@@ -1,0 +1,25 @@
+check_fab.py on PROJECT/kicad/fab/out/magicmillipod-fab.zip
+  board: PROJECT/kicad/magicmillipod.kicad_pcb (sha256 a3256e9a79e8...)
+  placement: PROJECT/design/placement.json
+
+PASS zip              9 files: 7 Gerbers + PTH + NPTH, nothing else; 9 loose copies identical
+PASS formats          7 Gerbers read (RS-274X, mm, FSLAX46Y46), 2 Excellon files read (mm, decimal); X2 file functions match the extensions
+PASS outline          Edge.Cuts: one closed loop, 150.000 x 100.000 mm from (0.000, 0.000), 4 corner arcs r2.000, within 0.0005 mm of the 150 x 100 r2 shape, area 14996.6 mm2
+PASS board_facts      board magicmillipod.kicad_pcb: 234 drilled pads (226 PTH + 8 NPTH) = the 234 drilled pins/holes of placement.json by position; 8 SMD pads; 93 vias
+PASS holes_npth       8 non-plated holes (H1, H2, H3, H4, H5, H6, H7, H8; board: 8 NPTH pads; 2.7/3.2 mm), NON-PLATED as the board says and placement.json says; at placement.json positions within 0.01 mm
+PASS holes_pth        319 plated holes = 226 pad holes (board: 226 PTH pads) + 93 vias (board: 93); every one at its placement.json position within 0.01 mm (vias: at the board's vias) and the board's size
+PASS slots            6 of 6 board slots come out as slots (6 routed G00/M15/G01/M16, 0 G85) of the board's width, length and direction
+       J1 pin 1 at (13.500, 74.930): routed slot 0.700 wide x 3.300 long along y (board 0.700 x 3.300; placement [0.7, 3.2])
+       J1 pin 2 at (7.700, 74.930): routed slot 0.700 wide x 2.900 long along y (board 0.700 x 2.900; placement [0.7, 2.8])
+       J1 pin 3 at (10.550, 79.730): routed slot 0.700 wide x 2.900 long along x (board 0.700 x 2.900; placement [2.8, 0.7])
+       J7 pin 1 at (69.850, 86.500): routed slot 0.700 wide x 3.300 long along x (board 0.700 x 3.300; placement [3.2, 0.7])
+       J7 pin 2 at (69.850, 92.300): routed slot 0.700 wide x 2.900 long along x (board 0.700 x 2.900; placement [2.8, 0.7])
+       J7 pin 3 at (74.650, 89.450): routed slot 0.700 wide x 2.900 long along y (board 0.700 x 2.900; placement [0.7, 2.8])
+PASS copper_pads      every plated hole (319) has a pad flash centred on it on F.Cu and B.Cu covering it; smallest copper ring: F.Cu pads 0.296 (U1 GND_38), F.Cu vias 0.149, B.Cu pads 0.296 (U1 GND_38), B.Cu vias 0.149 (min 0.15); 8 SMD jumper pads on F.Cu; 0 stray flashes
+PASS mask_openings    every plated pad hole (226) has an opening centred on it on F.Mask and B.Mask; smallest clearance past the hole: B.Mask 0.296, F.Mask 0.296; no opening off a hole or pad; vias tented (no opening): 93 of 93
+PASS edge_clearance   all copper inside the outline; nearest copper to the outline: F.Cu 0.5005 mm (pour GND at (149.498, 5.321)); B.Cu 0.5005 mm (pour GND at (149.498, 5.321))
+PASS copper_content   F.Cu 327 flashes, 304 tracks/arcs, 56 regions, GND fill 52 regions 10480 mm2 (70% of the board); B.Cu 319 flashes, 70 tracks/arcs, 5 regions, GND fill 3 regions 13108 mm2 (87% of the board)
+PASS npth_clear       no copper on either layer within each non-plated hole's clear diameter from placement.json; nearest copper to a hole centre 3.00 mm
+PASS origin           every file in placement.json's frame (x right, y = -file Y, board corner at 0,0); median offset x/y in mm: Edge.Cuts corner (0.000, 0.000), PTH +0.000/+0.000, NPTH +0.000/+0.000, F.Cu +0.000/+0.000, B.Cu +0.000/+0.000, F.Mask +0.000/+0.000, B.Mask +0.000/+0.000, F.Silkscreen +0.000/+0.000, B.Silkscreen +0.000/+0.000
+
+ALL 13 CHECKS PASSED

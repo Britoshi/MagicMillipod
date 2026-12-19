@@ -1,0 +1,788 @@
+{
+ "board": "MagicMillipod carrier rev B.4",
+ "note": "SAMPLE ONLY - a stand-in written by the author of the checks, not the real wiring list",
+ "parts": {
+  "C1": {
+   "fitted": true,
+   "kind": "capacitor_polarised",
+   "pins": {
+    "+": "+12V",
+    "-": "GND"
+   },
+   "value": "470 uF 35V"
+  },
+  "C2": {
+   "fitted": true,
+   "kind": "capacitor_polarised",
+   "pins": {
+    "+": "+5V",
+    "-": "GND"
+   },
+   "value": "470 uF 16V general-purpose electrolytic"
+  },
+  "C3": {
+   "fitted": true,
+   "kind": "capacitor",
+   "pins": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "value": "100 nF 50V"
+  },
+  "C4": {
+   "fitted": true,
+   "kind": "capacitor",
+   "pins": {
+    "1": "BTN_IN",
+    "2": "GND"
+   },
+   "value": "100 nF 50V"
+  },
+  "C5": {
+   "fitted": true,
+   "kind": "capacitor_polarised",
+   "pins": {
+    "+": "+12V",
+    "-": "GND"
+   },
+   "value": "22 uF 50V"
+  },
+  "D1": {
+   "fitted": true,
+   "kind": "zener",
+   "pins": {
+    "A": "Q1_GATE",
+    "K": "+12V"
+   },
+   "value": "12V zener 0.5W"
+  },
+  "D2": {
+   "fitted": true,
+   "kind": "zener",
+   "pins": {
+    "A": "Q3_GATE",
+    "K": "UV_LIGHT_P"
+   },
+   "value": "12V zener 0.5W"
+  },
+  "D3": {
+   "fitted": true,
+   "kind": "diode",
+   "pins": {
+    "A": "+5V",
+    "K": "VSYS"
+   },
+   "value": "1N5819"
+  },
+  "D4": {
+   "fitted": true,
+   "kind": "diode",
+   "pins": {
+    "A": "UV_LIGHT_N",
+    "K": "UV_LIGHT_P"
+   },
+   "value": "SB560"
+  },
+  "D5": {
+   "fitted": true,
+   "kind": "diode",
+   "pins": {
+    "A": "BTN_IN",
+    "K": "+3V3"
+   },
+   "value": "BAT85"
+  },
+  "D6": {
+   "fitted": true,
+   "kind": "diode",
+   "pins": {
+    "A": "STAFF_BTN",
+    "K": "+3V3"
+   },
+   "value": "BAT85"
+  },
+  "F1": {
+   "fitted": true,
+   "kind": "fuse",
+   "pins": {
+    "1": "VIN_RAW",
+    "2": "VIN_FUSED"
+   },
+   "value": "PTC resettable, 3 A hold, 30V"
+  },
+  "F2": {
+   "fitted": true,
+   "kind": "fuse",
+   "pins": {
+    "1": "UV_PSU_RAW",
+    "2": "UV_PSU_P"
+   },
+   "value": "PTC resettable, 5 A hold, 30V (placeholder)"
+  },
+  "H1": {
+   "fitted": true,
+   "kind": "hole",
+   "pins": {},
+   "value": "M3, 3.2 mm"
+  },
+  "H2": {
+   "fitted": true,
+   "kind": "hole",
+   "pins": {},
+   "value": "M3, 3.2 mm"
+  },
+  "H3": {
+   "fitted": true,
+   "kind": "hole",
+   "pins": {},
+   "value": "M3, 3.2 mm"
+  },
+  "H4": {
+   "fitted": true,
+   "kind": "hole",
+   "pins": {},
+   "value": "M3, 3.2 mm"
+  },
+  "H5": {
+   "fitted": true,
+   "kind": "hole",
+   "pins": {},
+   "value": "M2.5, 2.7 mm"
+  },
+  "H6": {
+   "fitted": true,
+   "kind": "hole",
+   "pins": {},
+   "value": "M2.5, 2.7 mm"
+  },
+  "H7": {
+   "fitted": true,
+   "kind": "hole",
+   "pins": {},
+   "value": "M2.5, 2.7 mm"
+  },
+  "H8": {
+   "fitted": true,
+   "kind": "hole",
+   "pins": {},
+   "value": "M2.5, 2.7 mm"
+  },
+  "J1": {
+   "fitted": true,
+   "kind": "connector",
+   "label": "12V IN",
+   "pins": {
+    "1": "VIN_RAW",
+    "2": "GND",
+    "3": null
+   },
+   "value": "DC barrel jack 5.5 x 2.1 mm, centre positive"
+  },
+  "J10": {
+   "fitted": true,
+   "kind": "connector",
+   "label": "FROM AMP",
+   "pins": {
+    "1": "SPK_P",
+    "2": "SPK_N"
+   },
+   "value": "Screw terminal 2-pin 5.08 mm"
+  },
+  "J11": {
+   "fitted": true,
+   "kind": "connector",
+   "label": "SPEAKER",
+   "pins": {
+    "1": "SPK_P",
+    "2": "SPK_N"
+   },
+   "value": "Pluggable terminal block 2-pin 3.81 mm"
+  },
+  "J1B": {
+   "fitted": true,
+   "kind": "connector",
+   "label": "12V IN",
+   "pins": {
+    "1": "VIN_RAW",
+    "2": "GND"
+   },
+   "value": "Screw terminal 2-pin 5.08 mm"
+  },
+  "J2": {
+   "fitted": true,
+   "kind": "connector",
+   "label": "AMP PWR",
+   "pins": {
+    "1": "+12V",
+    "2": "GND"
+   },
+   "value": "Screw terminal 2-pin 5.08 mm"
+  },
+  "J3": {
+   "fitted": true,
+   "kind": "connector",
+   "label": "AMP IN",
+   "pins": {
+    "1": "AMP_IN_A",
+    "2": "GND",
+    "3": "AMP_IN_B"
+   },
+   "value": "JST-XH 3-pin"
+  },
+  "J4": {
+   "fitted": true,
+   "kind": "connector",
+   "label": "BUTTON",
+   "pins": {
+    "1": "+5V",
+    "2": "LIGHT_DATA",
+    "3": "GND",
+    "4": "BTN_EXT"
+   },
+   "value": "Pluggable terminal block 4-pin 3.81 mm"
+  },
+  "J5": {
+   "fitted": true,
+   "kind": "connector",
+   "label": "RING 1 FRONT",
+   "pins": {
+    "1": "+5V",
+    "2": "RING1_DATA",
+    "3": "GND"
+   },
+   "value": "Pluggable terminal block 3-pin 3.81 mm"
+  },
+  "J6": {
+   "fitted": true,
+   "kind": "connector",
+   "label": "RING 2 BACK",
+   "pins": {
+    "1": "+5V",
+    "2": "RING2_DATA",
+    "3": "GND"
+   },
+   "value": "Pluggable terminal block 3-pin 3.81 mm"
+  },
+  "J7": {
+   "fitted": true,
+   "kind": "connector",
+   "label": "UV LIGHT",
+   "pins": {
+    "1": "UV_PSU_RAW",
+    "2": "GND",
+    "3": "UV_LIGHT_P",
+    "4": "UV_LIGHT_N"
+   },
+   "value": "Screw terminal 4-pin 5.08 mm"
+  },
+  "J8": {
+   "fitted": true,
+   "kind": "connector",
+   "label": "STAFF BTN",
+   "pins": {
+    "1": "STAFF_EXT",
+    "2": "GND"
+   },
+   "value": "JST-XH 2-pin"
+  },
+  "J9": {
+   "fitted": false,
+   "kind": "connector",
+   "label": "SPARE",
+   "pins": {
+    "1": "+3V3",
+    "10": "GND",
+    "2": "+5V",
+    "3": "GND",
+    "4": "SPARE_GP0",
+    "5": "SPARE_GP1",
+    "6": "SPARE_GP12",
+    "7": "SPARE_GP13",
+    "8": "SPARE_GP21",
+    "9": "SPARE_GP22"
+   },
+   "value": "Pin header 1x10"
+  },
+  "JP1": {
+   "default": "B",
+   "fitted": true,
+   "kind": "jumper3",
+   "pins": {
+    "A": "AUD_L",
+    "B": "AUD_MIX",
+    "C": "AMP_IN_A"
+   },
+   "value": "3-pad solder jumper"
+  },
+  "JP2": {
+   "default": "open",
+   "fitted": true,
+   "kind": "jumper2",
+   "pins": {
+    "1": "ACT_SFX",
+    "2": "ACT_PICO"
+   },
+   "value": "2-pad solder jumper"
+  },
+  "JP3": {
+   "default": "B",
+   "fitted": true,
+   "kind": "jumper3",
+   "pins": {
+    "A": "AUD_R",
+    "B": "AUD_MIX",
+    "C": "AMP_IN_B"
+   },
+   "value": "3-pad solder jumper"
+  },
+  "LED1": {
+   "fitted": true,
+   "kind": "led",
+   "pins": {
+    "A": "LED1_A",
+    "K": "GND"
+   },
+   "value": "green 3 mm"
+  },
+  "Q1": {
+   "fitted": true,
+   "kind": "pmos",
+   "pins": {
+    "D": "VIN_FUSED",
+    "G": "Q1_GATE",
+    "S": "+12V"
+   },
+   "value": "IRF4905"
+  },
+  "Q2": {
+   "fitted": true,
+   "kind": "nmos",
+   "pins": {
+    "D": "UV_LIGHT_N",
+    "G": "UV_GATE",
+    "S": "GND"
+   },
+   "value": "IRLZ44N"
+  },
+  "Q3": {
+   "fitted": true,
+   "kind": "pmos",
+   "pins": {
+    "D": "UV_PSU_P",
+    "G": "Q3_GATE",
+    "S": "UV_LIGHT_P"
+   },
+   "value": "IRF4905"
+  },
+  "R1": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "T0_PICO",
+    "2": "+3V3"
+   },
+   "value": "10k"
+  },
+  "R10": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "RING1_5V",
+    "2": "RING1_DATA"
+   },
+   "value": "330 ohm"
+  },
+  "R11": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "RING2_5V",
+    "2": "RING2_DATA"
+   },
+   "value": "330 ohm"
+  },
+  "R12": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "RING3_5V",
+    "2": "LIGHT_DATA"
+   },
+   "value": "330 ohm"
+  },
+  "R13": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "UV_5V",
+    "2": "UV_GATE"
+   },
+   "value": "100 ohm"
+  },
+  "R14": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "RING1_3V3",
+    "2": "GND"
+   },
+   "value": "4.7k"
+  },
+  "R15": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "RING2_3V3",
+    "2": "GND"
+   },
+   "value": "4.7k"
+  },
+  "R16": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "RING3_3V3",
+    "2": "GND"
+   },
+   "value": "4.7k"
+  },
+  "R17": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "UV_3V3",
+    "2": "GND"
+   },
+   "value": "4.7k"
+  },
+  "R18": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "UV_GATE",
+    "2": "GND"
+   },
+   "value": "10k"
+  },
+  "R19": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "T0_PICO",
+    "2": "T0_SFX"
+   },
+   "value": "1k"
+  },
+  "R2": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "T1_PICO",
+    "2": "+3V3"
+   },
+   "value": "10k"
+  },
+  "R20": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "T1_PICO",
+    "2": "T1_SFX"
+   },
+   "value": "1k"
+  },
+  "R21": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "T2_SFX",
+    "2": "T2_PICO"
+   },
+   "value": "1k"
+  },
+  "R22": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "RST_PICO",
+    "2": "RST_SFX"
+   },
+   "value": "1k"
+  },
+  "R23": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "Q1_GATE",
+    "2": "GND"
+   },
+   "value": "10k"
+  },
+  "R24": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "GND",
+    "2": "Q3_GATE"
+   },
+   "value": "10k"
+  },
+  "R25": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "+5V",
+    "2": "LED1_A"
+   },
+   "value": "1k"
+  },
+  "R26": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "BTN_EXT",
+    "2": "+3V3"
+   },
+   "value": "10k"
+  },
+  "R27": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "BTN_EXT",
+    "2": "BTN_IN"
+   },
+   "value": "2.2k"
+  },
+  "R28": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "STAFF_EXT",
+    "2": "STAFF_BTN"
+   },
+   "value": "2.2k"
+  },
+  "R29": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "value": "470 ohm"
+  },
+  "R3": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "+3V3",
+    "2": "T2_PICO"
+   },
+   "value": "10k"
+  },
+  "R4": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "RST_PICO",
+    "2": "+3V3"
+   },
+   "value": "10k"
+  },
+  "R5": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "AUD_L",
+    "2": "AUD_MIX"
+   },
+   "value": "1k"
+  },
+  "R6": {
+   "fitted": true,
+   "kind": "resistor",
+   "pins": {
+    "1": "AUD_R",
+    "2": "AUD_MIX"
+   },
+   "value": "1k"
+  },
+  "SW1": {
+   "fitted": true,
+   "kind": "tactile_switch",
+   "pins": {
+    "1": "STAFF_BTN",
+    "2": "GND"
+   },
+   "value": "6 mm tactile button"
+  },
+  "SW2": {
+   "fitted": true,
+   "kind": "dip_switch",
+   "pins": {
+    "1A": "DIP1",
+    "1B": "GND",
+    "2A": "DIP2",
+    "2B": "GND",
+    "3A": "DIP3",
+    "3B": "GND",
+    "4A": "DIP4",
+    "4B": "GND"
+   },
+   "value": "DIP switch, 4 positions"
+  },
+  "TP1": {
+   "fitted": true,
+   "kind": "testpoint",
+   "pins": {
+    "1": "+12V"
+   },
+   "value": "test point"
+  },
+  "TP2": {
+   "fitted": true,
+   "kind": "testpoint",
+   "pins": {
+    "1": "+5V"
+   },
+   "value": "test point"
+  },
+  "TP3": {
+   "fitted": true,
+   "kind": "testpoint",
+   "pins": {
+    "1": "+3V3"
+   },
+   "value": "test point"
+  },
+  "TP4": {
+   "fitted": true,
+   "kind": "testpoint",
+   "pins": {
+    "1": "GND"
+   },
+   "value": "test point"
+  },
+  "U1": {
+   "fitted": true,
+   "kind": "module",
+   "pins": {
+    "3V3": "+3V3",
+    "3V3_EN": null,
+    "ADC_VREF": null,
+    "AGND": "GND",
+    "GND_13": "GND",
+    "GND_18": "GND",
+    "GND_23": "GND",
+    "GND_28": "GND",
+    "GND_3": "GND",
+    "GND_38": "GND",
+    "GND_8": "GND",
+    "GP0": "SPARE_GP0",
+    "GP1": "SPARE_GP1",
+    "GP10": null,
+    "GP11": null,
+    "GP12": "SPARE_GP12",
+    "GP13": "SPARE_GP13",
+    "GP14": "BTN_IN",
+    "GP15": "STAFF_BTN",
+    "GP16": "RING3_3V3",
+    "GP17": "UV_3V3",
+    "GP18": "RING1_3V3",
+    "GP19": "RING2_3V3",
+    "GP2": "T1_PICO",
+    "GP20": "ACT_PICO",
+    "GP21": "SPARE_GP21",
+    "GP22": "SPARE_GP22",
+    "GP26": null,
+    "GP27": null,
+    "GP28": null,
+    "GP3": "T2_PICO",
+    "GP4": "T0_PICO",
+    "GP5": "RST_PICO",
+    "GP6": "DIP1",
+    "GP7": "DIP2",
+    "GP8": "DIP3",
+    "GP9": "DIP4",
+    "RUN": null,
+    "VBUS": null,
+    "VSYS": "VSYS"
+   },
+   "value": "Raspberry Pi Pico in two 1x20 female headers"
+  },
+  "U2": {
+   "fitted": true,
+   "kind": "module",
+   "pins": {
+    "ACT": "ACT_SFX",
+    "BUS": null,
+    "CS": null,
+    "GND_1": "GND",
+    "GND_2": "GND",
+    "GND_3": "GND",
+    "GND_4": "GND",
+    "L": "AUD_L",
+    "R": "AUD_R",
+    "RST": "RST_SFX",
+    "RX": null,
+    "T0": "T0_SFX",
+    "T1": "T1_SFX",
+    "T2": "T2_SFX",
+    "T3": null,
+    "T4": null,
+    "T5": null,
+    "T6": null,
+    "T7": null,
+    "TX": null,
+    "UG": null,
+    "VIN": "+5V"
+   },
+   "value": "Adafruit Audio FX Mini 16MB sound board"
+  },
+  "U3": {
+   "fitted": true,
+   "kind": "regulator",
+   "pins": {
+    "EN": null,
+    "GND": "GND",
+    "PG": null,
+    "VIN": "+12V",
+    "VOUT": "+5V"
+   },
+   "value": "OKI-78SR-5/1.5-W36-C, 5V 1.5A, on a row of five holes"
+  },
+  "U4": {
+   "fitted": true,
+   "kind": "ic",
+   "pins": {
+    "1": "GND",
+    "10": "GND",
+    "11": "UV_5V",
+    "12": "UV_3V3",
+    "13": "GND",
+    "14": "+5V",
+    "2": "RING1_3V3",
+    "3": "RING1_5V",
+    "4": "GND",
+    "5": "RING2_3V3",
+    "6": "RING2_5V",
+    "7": "GND",
+    "8": "RING3_5V",
+    "9": "RING3_3V3"
+   },
+   "value": "74AHCT125 DIP-14 in a socket"
+  },
+  "W1": {
+   "default": "open",
+   "fitted": false,
+   "kind": "link",
+   "label": "ONE SUPPLY",
+   "pins": {
+    "1": "VIN_RAW",
+    "2": "UV_PSU_RAW"
+   },
+   "value": "wire link, two holes 10.16 mm apart"
+  }
+ }
+}

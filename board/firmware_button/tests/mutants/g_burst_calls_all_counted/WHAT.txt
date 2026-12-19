@@ -1,0 +1,1 @@
+(g) extra: timer calls made late in one go all count as samples (no minimum time between samples)

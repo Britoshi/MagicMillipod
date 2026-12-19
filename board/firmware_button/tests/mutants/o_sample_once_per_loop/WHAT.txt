@@ -1,0 +1,1 @@
+(o) ASKED FOR: timer sampling replaced by sampling once per loop() pass (same rule of 40 samples)

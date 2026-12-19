@@ -1,0 +1,1 @@
+(k) a visitor press still being debounced when ring 3 turns white counts (a press begun up to 40 ms before the light starts the show)

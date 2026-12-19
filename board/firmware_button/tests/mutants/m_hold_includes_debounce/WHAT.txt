@@ -1,0 +1,1 @@
+(m) the length of a staff press is measured 40 ms too long (a 0.99 s hold counts as a long press)

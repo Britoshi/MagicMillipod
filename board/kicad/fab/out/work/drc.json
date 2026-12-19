@@ -1,0 +1,1224 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T00:03:08",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.9",
+    "schematic_parity": [],
+    "source": "magicmillipod.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 46.355,
+                        "y": 31.75
+                    },
+                    "uuid": "42861f31-f1e9-4e59-a0b4-7c74cb193f38"
+                },
+                {
+                    "description": "Footprint J10",
+                    "pos": {
+                        "x": 46.355,
+                        "y": 41.91
+                    },
+                    "uuid": "baf5ad73-2c8b-4f43-aba0-351a823b359b"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 148.0,
+                        "y": 100.0
+                    },
+                    "uuid": "258ceab8-bf12-4d97-af57-60d7521fb0f0"
+                },
+                {
+                    "description": "Polygon of J1B on F.Silkscreen",
+                    "pos": {
+                        "x": 11.43,
+                        "y": 99.335
+                    },
+                    "uuid": "b5e43c3d-319c-4dd2-a715-e1389b7d8472"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'LED_THT'",
+            "items": [
+                {
+                    "description": "Footprint LED1",
+                    "pos": {
+                        "x": 140.335,
+                        "y": 66.04
+                    },
+                    "uuid": "027c8e0f-0df6-4517-b53c-382378cab34e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint H7",
+                    "pos": {
+                        "x": 67.945,
+                        "y": 55.37
+                    },
+                    "uuid": "02d03bb7-7f6b-43eb-95cb-0188de3bbb44"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R6",
+                    "pos": {
+                        "x": 41.91,
+                        "y": 9.525
+                    },
+                    "uuid": "038f31bb-0fdb-40df-9d37-40d5f4303233"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R11",
+                    "pos": {
+                        "x": 127.0,
+                        "y": 73.66
+                    },
+                    "uuid": "03ffc402-50b4-4e01-bfdd-b98a3318aec8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R23",
+                    "pos": {
+                        "x": 31.75,
+                        "y": 77.47
+                    },
+                    "uuid": "04525d84-807d-4307-8de4-5c5342c2d1ad"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J6",
+                    "pos": {
+                        "x": 131.445,
+                        "y": 91.44
+                    },
+                    "uuid": "08f6fe86-5b81-44d4-9db5-fcd557a7d9d1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint H6",
+                    "pos": {
+                        "x": 144.145,
+                        "y": 11.43
+                    },
+                    "uuid": "099103ee-6e8c-446c-8486-b03b4c807ae9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint H8",
+                    "pos": {
+                        "x": 144.145,
+                        "y": 55.37
+                    },
+                    "uuid": "0b0e7788-5aaa-48f3-83bf-422b5e6d27be"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R4",
+                    "pos": {
+                        "x": 18.415,
+                        "y": 44.45
+                    },
+                    "uuid": "175e3060-1224-460b-be98-ef348a5608f5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R26",
+                    "pos": {
+                        "x": 107.315,
+                        "y": 87.63
+                    },
+                    "uuid": "26093256-038e-4fc6-aefa-47e2764a1ffd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint C2",
+                    "pos": {
+                        "x": 46.99,
+                        "y": 90.17
+                    },
+                    "uuid": "261d7265-8ec4-44c3-bb2a-3a5f59d3dfea"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J8",
+                    "pos": {
+                        "x": 57.15,
+                        "y": 54.57
+                    },
+                    "uuid": "26d30abc-8db8-4aca-b589-53ca7bf7cdde"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D1",
+                    "pos": {
+                        "x": 39.37,
+                        "y": 74.295
+                    },
+                    "uuid": "28fe5456-2941-4180-89d5-ecfbf8cc9fd2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 74.93
+                    },
+                    "uuid": "2cfe528f-4d28-42a2-b09d-2d34e60fcd73"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R18",
+                    "pos": {
+                        "x": 84.455,
+                        "y": 84.455
+                    },
+                    "uuid": "2e140b86-c6d8-4ab7-8074-755541ac3de4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'TestPoint'",
+            "items": [
+                {
+                    "description": "Footprint TP4",
+                    "pos": {
+                        "x": 3.175,
+                        "y": 85.09
+                    },
+                    "uuid": "2ebb770e-e64f-45f0-ac85-ec3635e703b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R21",
+                    "pos": {
+                        "x": 15.24,
+                        "y": 44.45
+                    },
+                    "uuid": "316f7459-869c-4adf-a830-233c72b68413"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R19",
+                    "pos": {
+                        "x": 8.89,
+                        "y": 44.45
+                    },
+                    "uuid": "38b1df3c-794b-44d0-b43c-d6efb089bc8a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint H5",
+                    "pos": {
+                        "x": 67.945,
+                        "y": 11.43
+                    },
+                    "uuid": "3a459035-6aba-4f89-8634-c579d9159515"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint JP1",
+                    "pos": {
+                        "x": 49.53,
+                        "y": 13.335
+                    },
+                    "uuid": "3aa8d36e-2144-4bc5-beb0-11ecec848bc8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'TestPoint'",
+            "items": [
+                {
+                    "description": "Footprint TP3",
+                    "pos": {
+                        "x": 111.125,
+                        "y": 80.01
+                    },
+                    "uuid": "3bc89cee-baaf-4851-978e-7e5418a84b1f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'TestPoint'",
+            "items": [
+                {
+                    "description": "Footprint TP1",
+                    "pos": {
+                        "x": 5.08,
+                        "y": 88.9
+                    },
+                    "uuid": "3c0dc8a6-0dec-47da-8bab-9b265a67da08"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint H4",
+                    "pos": {
+                        "x": 146.0,
+                        "y": 96.0
+                    },
+                    "uuid": "3c358d62-b054-43c6-941b-4be046db5019"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'TestPoint'",
+            "items": [
+                {
+                    "description": "Footprint TP2",
+                    "pos": {
+                        "x": 6.985,
+                        "y": 85.09
+                    },
+                    "uuid": "3df4d21a-2f15-4821-9870-0b6a4d31e876"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 46.355,
+                        "y": 31.75
+                    },
+                    "uuid": "42861f31-f1e9-4e59-a0b4-7c74cb193f38"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R15",
+                    "pos": {
+                        "x": 123.825,
+                        "y": 73.66
+                    },
+                    "uuid": "444959d6-9f08-4643-9fe4-69baccd162ee"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint C1",
+                    "pos": {
+                        "x": 46.355,
+                        "y": 77.47
+                    },
+                    "uuid": "4460e809-8e5b-46f3-8420-d581ea7348a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R25",
+                    "pos": {
+                        "x": 144.145,
+                        "y": 72.39
+                    },
+                    "uuid": "4618b317-5762-40e9-92f8-bfe8b59ead9e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J4",
+                    "pos": {
+                        "x": 95.885,
+                        "y": 91.44
+                    },
+                    "uuid": "495777cf-0b53-401b-b156-46bc3b61466c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R27",
+                    "pos": {
+                        "x": 104.14,
+                        "y": 87.63
+                    },
+                    "uuid": "4f6bdeb6-aee7-4ced-805a-9dbd94fe519f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint C3",
+                    "pos": {
+                        "x": 109.855,
+                        "y": 62.865
+                    },
+                    "uuid": "4fcd77d3-5ec4-4b07-91c2-0330066f1a19"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R16",
+                    "pos": {
+                        "x": 106.68,
+                        "y": 64.769999
+                    },
+                    "uuid": "55328ee6-4b8c-4b33-b69e-43c883a4b0d6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R20",
+                    "pos": {
+                        "x": 12.065,
+                        "y": 44.45
+                    },
+                    "uuid": "5578e071-54cf-4696-8838-7eba35020185"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R1",
+                    "pos": {
+                        "x": 21.59,
+                        "y": 44.45
+                    },
+                    "uuid": "595f9a61-5360-4075-a2d1-702c87478051"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint H2",
+                    "pos": {
+                        "x": 146.0,
+                        "y": 4.0
+                    },
+                    "uuid": "598e305f-c06a-47ce-bd9a-9d6d122e4aaa"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D4",
+                    "pos": {
+                        "x": 78.74,
+                        "y": 71.12
+                    },
+                    "uuid": "5b553070-f6dc-4f5f-84d8-e78cf3db64f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D2",
+                    "pos": {
+                        "x": 71.12,
+                        "y": 75.565
+                    },
+                    "uuid": "5d2839c5-65ad-46dd-8eb7-d46c5bc14773"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint JP3",
+                    "pos": {
+                        "x": 43.18,
+                        "y": 13.335
+                    },
+                    "uuid": "5ef131cd-b7eb-462f-898c-25b88ae91775"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint C5",
+                    "pos": {
+                        "x": 14.605,
+                        "y": 85.09
+                    },
+                    "uuid": "661f55b1-fcc3-4e9b-9bbd-73920850880a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Module'",
+            "items": [
+                {
+                    "description": "Footprint U1",
+                    "pos": {
+                        "x": 3.175,
+                        "y": 66.04
+                    },
+                    "uuid": "66c66d36-cf1a-40ee-b79f-e723aedf9bd1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint JP2",
+                    "pos": {
+                        "x": 41.275,
+                        "y": 20.955
+                    },
+                    "uuid": "67b5a039-e64c-445a-b9b9-9bdd657b0d50"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J7",
+                    "pos": {
+                        "x": 69.85,
+                        "y": 100.0
+                    },
+                    "uuid": "6e7898a2-80b8-4b29-b4ec-4cae7f714f8c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J1B",
+                    "pos": {
+                        "x": 11.43,
+                        "y": 94.615
+                    },
+                    "uuid": "72851be8-f697-4e00-8366-2049bedc149f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint Q1",
+                    "pos": {
+                        "x": 27.305,
+                        "y": 76.2
+                    },
+                    "uuid": "761151a8-684e-4f88-8b8b-e974811cba03"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint Q3",
+                    "pos": {
+                        "x": 63.5,
+                        "y": 80.645
+                    },
+                    "uuid": "7f01e760-82bb-47ff-b6af-768b9cc2240c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 24.13,
+                        "y": 81.915
+                    },
+                    "uuid": "867fe4e2-bc88-4416-b143-1da47710ec2b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R5",
+                    "pos": {
+                        "x": 41.91,
+                        "y": 6.35
+                    },
+                    "uuid": "86b86ce6-7327-432a-a92d-c86607b64052"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R14",
+                    "pos": {
+                        "x": 116.205,
+                        "y": 73.66
+                    },
+                    "uuid": "882b1302-61d0-4129-bceb-5107464004f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D5",
+                    "pos": {
+                        "x": 110.49,
+                        "y": 73.66
+                    },
+                    "uuid": "8a030053-f051-409e-b637-f98d013a0023"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R2",
+                    "pos": {
+                        "x": 24.765,
+                        "y": 44.45
+                    },
+                    "uuid": "952c8d5c-5e6b-49c0-a97b-608836e81de9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R28",
+                    "pos": {
+                        "x": 62.865,
+                        "y": 48.26
+                    },
+                    "uuid": "9912a10b-8285-4acb-8ae3-ac943a5584b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint H1",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 4.0
+                    },
+                    "uuid": "9b97bbbc-14b8-4eb6-be89-8b006fbfa1cc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D3",
+                    "pos": {
+                        "x": 2.54,
+                        "y": 43.815
+                    },
+                    "uuid": "a13c94a3-51e7-40eb-908a-705d316da0fe"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint U4",
+                    "pos": {
+                        "x": 114.3,
+                        "y": 70.485
+                    },
+                    "uuid": "a3206b5e-c80f-4a53-bcae-17be25c1853d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R12",
+                    "pos": {
+                        "x": 99.695,
+                        "y": 77.47
+                    },
+                    "uuid": "ac27ca15-71ef-4f32-a1d5-81d8cd6e8e4a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R17",
+                    "pos": {
+                        "x": 106.68,
+                        "y": 61.595
+                    },
+                    "uuid": "b02ae3ae-e5e8-4493-9403-02153ce293d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J10",
+                    "pos": {
+                        "x": 46.355,
+                        "y": 41.91
+                    },
+                    "uuid": "baf5ad73-2c8b-4f43-aba0-351a823b359b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint Q2",
+                    "pos": {
+                        "x": 85.725,
+                        "y": 79.375
+                    },
+                    "uuid": "bcdf6ff7-86cc-4ec2-9e2c-6384d17177d9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 50.76,
+                        "y": 19.685
+                    },
+                    "uuid": "be561511-08f1-4d32-b93f-0e2ee8b5ff1f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D6",
+                    "pos": {
+                        "x": 55.245,
+                        "y": 60.96
+                    },
+                    "uuid": "c0a354c3-a2a2-4822-8da4-0e760a4a63d8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J11",
+                    "pos": {
+                        "x": 83.82,
+                        "y": 91.44
+                    },
+                    "uuid": "c15b6a06-0958-447f-9ede-3b583d87d385"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 8.255,
+                        "y": 10.16
+                    },
+                    "uuid": "c4c1a168-9de7-41e0-9c06-4513fc92d037"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint F2",
+                    "pos": {
+                        "x": 57.785,
+                        "y": 95.25
+                    },
+                    "uuid": "c83f495f-577f-4a2f-9306-90fa180d96f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint F1",
+                    "pos": {
+                        "x": 17.145,
+                        "y": 73.025
+                    },
+                    "uuid": "ce042bf6-c169-45be-9971-9a584f0c8b6b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R10",
+                    "pos": {
+                        "x": 119.38,
+                        "y": 73.66
+                    },
+                    "uuid": "ceb1bd6b-69ba-41fb-8e2b-2e9839b29cb3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Button_Switch_THT'",
+            "items": [
+                {
+                    "description": "Footprint SW1",
+                    "pos": {
+                        "x": 55.88,
+                        "y": 64.135
+                    },
+                    "uuid": "cf6305ad-072e-47fe-ba05-9655c9acfd4f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R13",
+                    "pos": {
+                        "x": 94.615,
+                        "y": 87.63
+                    },
+                    "uuid": "d1a03e25-f568-4cf6-9586-8928fe04cdd3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R24",
+                    "pos": {
+                        "x": 62.865,
+                        "y": 72.39
+                    },
+                    "uuid": "d8e5924d-2724-4cbd-b6ed-f44f4a49b490"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint H3",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 96.0
+                    },
+                    "uuid": "d9c216b5-42b6-4071-92b9-673ee3bd2ad9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint C4",
+                    "pos": {
+                        "x": 100.33,
+                        "y": 69.85
+                    },
+                    "uuid": "d9fcfd8b-dc38-435d-aeff-07bbe5066a0c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 115.57,
+                        "y": 91.44
+                    },
+                    "uuid": "e7116a3c-e2cf-4e7f-b008-4e52e435d56d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R22",
+                    "pos": {
+                        "x": 5.715,
+                        "y": 44.45
+                    },
+                    "uuid": "f29a0e29-16c1-4feb-9f25-3be5d5453c16"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J9",
+                    "pos": {
+                        "x": 20.955,
+                        "y": 71.12
+                    },
+                    "uuid": "f31af47b-6cbd-49a5-b84b-17cb986ee7a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint SW2",
+                    "pos": {
+                        "x": 31.115,
+                        "y": 35.56
+                    },
+                    "uuid": "f77d1425-23bd-4668-8236-636d2eb44176"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R29",
+                    "pos": {
+                        "x": 42.545,
+                        "y": 85.09
+                    },
+                    "uuid": "fc1db8b0-5e96-45c4-bc7f-f0fbdb90c5b4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R3",
+                    "pos": {
+                        "x": 27.94,
+                        "y": 44.45
+                    },
+                    "uuid": "fdc3bf65-ff6e-4412-b37f-d940ee89d022"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+--- button/ButtonManager.hpp
++++ mutant/ButtonManager.hpp
+@@ -39,9 +39,7 @@
+         _staff.Begin(staffPin);
+ 
+         // Negative time: one call every SAMPLE_PERIOD_US, start to start.
+-        _timerRunning = add_repeating_timer_us(-(int64_t)SAMPLE_PERIOD_US, OnTimer, this, &_timer);
+-        if (!_timerRunning)
+-            Serial.println("[Buttons] No timer free: the buttons are read once per loop() pass instead");
++        _timerRunning = false;
+     }
+ 
+     // Call once per loop() pass. Does nothing while the timer is running;

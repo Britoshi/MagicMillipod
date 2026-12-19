@@ -1,0 +1,11 @@
+--- button/ButtonManager.hpp
++++ mutant/ButtonManager.hpp
+@@ -48,8 +48,6 @@
+     // without a timer this is where the buttons are sampled.
+     void Poll()
+     {
+-        if (!_timerRunning)
+-            SampleBoth();
+     }
+ 
+     bool UsingTimer() const { return _timerRunning; }

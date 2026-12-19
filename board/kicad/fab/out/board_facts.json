@@ -1,0 +1,7313 @@
+{
+ "made_by": "kicad/fab/fab_facts.py",
+ "source_board": "PROJECT/kicad/magicmillipod.kicad_pcb",
+ "source_sha256": "a3256e9a79e8195be1ec100d766c14e0111d5a2dab55492e8353df50a945cd36",
+ "source_unchanged_during_export": true,
+ "filled_copy": "PROJECT/kicad/fab/out/work/magicmillipod.kicad_pcb",
+ "filled_copy_sha256": "35c08252400a659d4148c5360a093ff0036156d2751f99b70649bfb163b7fbf4",
+ "kicad_version": "10.0.9",
+ "title": "MagicMillipod carrier rev B.5",
+ "revision": "B.5",
+ "copper_layers": 2,
+ "edge_bbox_incl_line_width": [
+  -0.05,
+  -0.05,
+  150.05,
+  100.05
+ ],
+ "rules": {
+  "copper_edge_clearance": 0.5,
+  "min_clearance": 0.2,
+  "min_track_width": 0.2,
+  "min_through_hole": 0.3,
+  "aux_origin": [
+   0.0,
+   0.0
+  ]
+ },
+ "zone_fill_ok": true,
+ "counts": {
+  "footprints": 76,
+  "pads": 242,
+  "pads_PTH": 226,
+  "pads_NPTH": 8,
+  "pads_SMD": 8,
+  "vias": 93,
+  "tracks": 374,
+  "zones_copper": 8,
+  "zones_unfilled": 0
+ },
+ "pads": [
+  {
+   "ref": "LED1",
+   "number": "1",
+   "net": "GND",
+   "x": 140.335,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.8,
+    1.8
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.9,
+    0.9
+   ]
+  },
+  {
+   "ref": "LED1",
+   "number": "2",
+   "net": "LED1_A",
+   "x": 137.795,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.8,
+    1.8
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.9,
+    0.9
+   ]
+  },
+  {
+   "ref": "H7",
+   "number": "",
+   "net": "",
+   "x": 67.945,
+   "y": 55.37,
+   "attr": "NPTH",
+   "orientation": 0.0,
+   "size": [
+    2.7,
+    2.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    2.7,
+    2.7
+   ]
+  },
+  {
+   "ref": "R6",
+   "number": "1",
+   "net": "AUD_R",
+   "x": 41.91,
+   "y": 9.525,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R6",
+   "number": "2",
+   "net": "AUD_MIX",
+   "x": 52.07,
+   "y": 9.525,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R11",
+   "number": "1",
+   "net": "RING2_5V",
+   "x": 127.0,
+   "y": 73.66,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R11",
+   "number": "2",
+   "net": "RING2_DATA",
+   "x": 127.0,
+   "y": 83.82,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R23",
+   "number": "1",
+   "net": "Q1_GATE",
+   "x": 31.75,
+   "y": 77.47,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R23",
+   "number": "2",
+   "net": "GND",
+   "x": 41.91,
+   "y": 77.47,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "J6",
+   "number": "1",
+   "net": "+5V",
+   "x": 131.445,
+   "y": 91.44,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.4,
+    2.4
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "J6",
+   "number": "2",
+   "net": "RING2_DATA",
+   "x": 135.255,
+   "y": 91.44,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.4,
+    2.4
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "J6",
+   "number": "3",
+   "net": "GND",
+   "x": 139.065,
+   "y": 91.44,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.4,
+    2.4
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "H6",
+   "number": "",
+   "net": "",
+   "x": 144.145,
+   "y": 11.43,
+   "attr": "NPTH",
+   "orientation": 0.0,
+   "size": [
+    2.7,
+    2.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    2.7,
+    2.7
+   ]
+  },
+  {
+   "ref": "H8",
+   "number": "",
+   "net": "",
+   "x": 144.145,
+   "y": 55.37,
+   "attr": "NPTH",
+   "orientation": 0.0,
+   "size": [
+    2.7,
+    2.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    2.7,
+    2.7
+   ]
+  },
+  {
+   "ref": "R4",
+   "number": "1",
+   "net": "RST_PICO",
+   "x": 18.415,
+   "y": 44.45,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R4",
+   "number": "2",
+   "net": "+3V3",
+   "x": 18.415,
+   "y": 34.29,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R26",
+   "number": "1",
+   "net": "BTN_EXT",
+   "x": 107.315,
+   "y": 87.63,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R26",
+   "number": "2",
+   "net": "+3V3",
+   "x": 107.315,
+   "y": 77.47,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "C2",
+   "number": "1",
+   "net": "+5V",
+   "x": 46.99,
+   "y": 90.17,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.8,
+    1.8
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.9,
+    0.9
+   ]
+  },
+  {
+   "ref": "C2",
+   "number": "2",
+   "net": "GND",
+   "x": 46.99,
+   "y": 95.25,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.8,
+    1.8
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.9,
+    0.9
+   ]
+  },
+  {
+   "ref": "J8",
+   "number": "1",
+   "net": "STAFF_EXT",
+   "x": 57.15,
+   "y": 54.57,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.8,
+    2.05
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.15,
+    1.15
+   ]
+  },
+  {
+   "ref": "J8",
+   "number": "2",
+   "net": "GND",
+   "x": 57.15,
+   "y": 52.07,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.8,
+    2.05
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.15,
+    1.15
+   ]
+  },
+  {
+   "ref": "D1",
+   "number": "1",
+   "net": "+12V",
+   "x": 39.37,
+   "y": 74.295,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "D1",
+   "number": "2",
+   "net": "Q1_GATE",
+   "x": 31.75,
+   "y": 74.295,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "J1",
+   "number": "1",
+   "net": "VIN_RAW",
+   "x": 13.5,
+   "y": 74.93,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    4.2,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "oval",
+   "drill": [
+    3.3,
+    0.7
+   ],
+   "slot_width": 0.7,
+   "slot_length": 3.3,
+   "slot_axis_deg": 90.0
+  },
+  {
+   "ref": "J1",
+   "number": "2",
+   "net": "GND",
+   "x": 7.7,
+   "y": 74.93,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    3.8,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "oval",
+   "drill": [
+    2.9,
+    0.7
+   ],
+   "slot_width": 0.7,
+   "slot_length": 2.9,
+   "slot_axis_deg": 90.0
+  },
+  {
+   "ref": "J1",
+   "number": "3",
+   "net": "unconnected-(J1-Pad3)",
+   "x": 10.55,
+   "y": 79.73,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.7,
+    3.8
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "oval",
+   "drill": [
+    0.7,
+    2.9
+   ],
+   "slot_width": 0.7,
+   "slot_length": 2.9,
+   "slot_axis_deg": 0.0
+  },
+  {
+   "ref": "R18",
+   "number": "1",
+   "net": "UV_GATE",
+   "x": 84.455,
+   "y": 84.455,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R18",
+   "number": "2",
+   "net": "GND",
+   "x": 94.615,
+   "y": 84.455,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "TP4",
+   "number": "1",
+   "net": "GND",
+   "x": 3.175,
+   "y": 85.09,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "R21",
+   "number": "1",
+   "net": "T2_PICO",
+   "x": 15.24,
+   "y": 44.45,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R21",
+   "number": "2",
+   "net": "T2_SFX",
+   "x": 15.24,
+   "y": 34.29,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R19",
+   "number": "1",
+   "net": "T0_PICO",
+   "x": 8.89,
+   "y": 44.45,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R19",
+   "number": "2",
+   "net": "T0_SFX",
+   "x": 8.89,
+   "y": 34.29,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "H5",
+   "number": "",
+   "net": "",
+   "x": 67.945,
+   "y": 11.43,
+   "attr": "NPTH",
+   "orientation": 0.0,
+   "size": [
+    2.7,
+    2.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    2.7,
+    2.7
+   ]
+  },
+  {
+   "ref": "JP1",
+   "number": "1",
+   "net": "AUD_L",
+   "x": 49.53,
+   "y": 13.335,
+   "attr": "SMD",
+   "orientation": 0.0,
+   "size": [
+    1.0,
+    1.5
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask"
+   ]
+  },
+  {
+   "ref": "JP1",
+   "number": "2",
+   "net": "AMP_IN_A",
+   "x": 50.8,
+   "y": 13.335,
+   "attr": "SMD",
+   "orientation": 0.0,
+   "size": [
+    1.0,
+    1.5
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask"
+   ]
+  },
+  {
+   "ref": "JP1",
+   "number": "3",
+   "net": "AUD_MIX",
+   "x": 52.07,
+   "y": 13.335,
+   "attr": "SMD",
+   "orientation": 0.0,
+   "size": [
+    1.0,
+    1.5
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask"
+   ]
+  },
+  {
+   "ref": "TP3",
+   "number": "1",
+   "net": "+3V3",
+   "x": 111.125,
+   "y": 80.01,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "TP1",
+   "number": "1",
+   "net": "+12V",
+   "x": 5.08,
+   "y": 88.9,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "H4",
+   "number": "",
+   "net": "",
+   "x": 146.0,
+   "y": 96.0,
+   "attr": "NPTH",
+   "orientation": 0.0,
+   "size": [
+    3.2,
+    3.2
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    3.2,
+    3.2
+   ]
+  },
+  {
+   "ref": "TP2",
+   "number": "1",
+   "net": "+5V",
+   "x": 6.985,
+   "y": 85.09,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "J2",
+   "number": "1",
+   "net": "+12V",
+   "x": 46.355,
+   "y": 31.75,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    2.6,
+    2.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.5,
+    1.5
+   ]
+  },
+  {
+   "ref": "J2",
+   "number": "2",
+   "net": "GND",
+   "x": 46.355,
+   "y": 26.67,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    2.6,
+    2.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.5,
+    1.5
+   ]
+  },
+  {
+   "ref": "R15",
+   "number": "1",
+   "net": "RING2_3V3",
+   "x": 123.825,
+   "y": 73.66,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R15",
+   "number": "2",
+   "net": "GND",
+   "x": 123.825,
+   "y": 83.82,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "C1",
+   "number": "1",
+   "net": "+12V",
+   "x": 46.355,
+   "y": 77.47,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.8,
+    1.8
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.9,
+    0.9
+   ]
+  },
+  {
+   "ref": "C1",
+   "number": "2",
+   "net": "GND",
+   "x": 51.435,
+   "y": 77.47,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.8,
+    1.8
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.9,
+    0.9
+   ]
+  },
+  {
+   "ref": "R25",
+   "number": "1",
+   "net": "+5V",
+   "x": 144.145,
+   "y": 72.39,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R25",
+   "number": "2",
+   "net": "LED1_A",
+   "x": 144.145,
+   "y": 62.23,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "J4",
+   "number": "1",
+   "net": "+5V",
+   "x": 95.885,
+   "y": 91.44,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.4,
+    2.4
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "J4",
+   "number": "2",
+   "net": "LIGHT_DATA",
+   "x": 99.695,
+   "y": 91.44,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.4,
+    2.4
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "J4",
+   "number": "3",
+   "net": "GND",
+   "x": 103.505,
+   "y": 91.44,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.4,
+    2.4
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "J4",
+   "number": "4",
+   "net": "BTN_EXT",
+   "x": 107.315,
+   "y": 91.44,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.4,
+    2.4
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "R27",
+   "number": "1",
+   "net": "BTN_EXT",
+   "x": 104.14,
+   "y": 87.63,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R27",
+   "number": "2",
+   "net": "BTN_IN",
+   "x": 104.14,
+   "y": 77.47,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "C3",
+   "number": "1",
+   "net": "+5V",
+   "x": 109.855,
+   "y": 62.865,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "C3",
+   "number": "2",
+   "net": "GND",
+   "x": 109.855,
+   "y": 67.945,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R16",
+   "number": "1",
+   "net": "RING3_3V3",
+   "x": 106.68,
+   "y": 64.769999,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R16",
+   "number": "2",
+   "net": "GND",
+   "x": 96.52,
+   "y": 64.769999,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R20",
+   "number": "1",
+   "net": "T1_PICO",
+   "x": 12.065,
+   "y": 44.45,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R20",
+   "number": "2",
+   "net": "T1_SFX",
+   "x": 12.065,
+   "y": 34.29,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R1",
+   "number": "1",
+   "net": "T0_PICO",
+   "x": 21.59,
+   "y": 44.45,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R1",
+   "number": "2",
+   "net": "+3V3",
+   "x": 21.59,
+   "y": 34.29,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "H2",
+   "number": "",
+   "net": "",
+   "x": 146.0,
+   "y": 4.0,
+   "attr": "NPTH",
+   "orientation": 0.0,
+   "size": [
+    3.2,
+    3.2
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    3.2,
+    3.2
+   ]
+  },
+  {
+   "ref": "D4",
+   "number": "1",
+   "net": "UV_LIGHT_P",
+   "x": 78.74,
+   "y": 71.12,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    3.2,
+    3.2
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.6,
+    1.6
+   ]
+  },
+  {
+   "ref": "D4",
+   "number": "2",
+   "net": "UV_LIGHT_N",
+   "x": 78.74,
+   "y": 86.36,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    3.2,
+    3.2
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.6,
+    1.6
+   ]
+  },
+  {
+   "ref": "D2",
+   "number": "1",
+   "net": "UV_LIGHT_P",
+   "x": 71.12,
+   "y": 75.565,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "D2",
+   "number": "2",
+   "net": "Q3_GATE",
+   "x": 63.5,
+   "y": 75.565,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "JP3",
+   "number": "1",
+   "net": "AUD_R",
+   "x": 43.18,
+   "y": 13.335,
+   "attr": "SMD",
+   "orientation": 0.0,
+   "size": [
+    1.0,
+    1.5
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask"
+   ]
+  },
+  {
+   "ref": "JP3",
+   "number": "2",
+   "net": "AMP_IN_B",
+   "x": 44.45,
+   "y": 13.335,
+   "attr": "SMD",
+   "orientation": 0.0,
+   "size": [
+    1.0,
+    1.5
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask"
+   ]
+  },
+  {
+   "ref": "JP3",
+   "number": "3",
+   "net": "AUD_MIX",
+   "x": 45.72,
+   "y": 13.335,
+   "attr": "SMD",
+   "orientation": 0.0,
+   "size": [
+    1.0,
+    1.5
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask"
+   ]
+  },
+  {
+   "ref": "C5",
+   "number": "1",
+   "net": "+12V",
+   "x": 14.605,
+   "y": 85.09,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.9,
+    0.9
+   ]
+  },
+  {
+   "ref": "C5",
+   "number": "2",
+   "net": "GND",
+   "x": 12.065,
+   "y": 85.09,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.9,
+    0.9
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "1",
+   "net": "SPARE_GP0",
+   "x": 3.175,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "2",
+   "net": "SPARE_GP1",
+   "x": 5.715,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "3",
+   "net": "GND",
+   "x": 8.255,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "4",
+   "net": "T1_PICO",
+   "x": 10.795,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "5",
+   "net": "T2_PICO",
+   "x": 13.335,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "6",
+   "net": "T0_PICO",
+   "x": 15.875,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "7",
+   "net": "RST_PICO",
+   "x": 18.415,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "8",
+   "net": "GND",
+   "x": 20.955,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "9",
+   "net": "DIP1",
+   "x": 23.495,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "10",
+   "net": "DIP2",
+   "x": 26.035,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "11",
+   "net": "DIP3",
+   "x": 28.575,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "12",
+   "net": "DIP4",
+   "x": 31.115,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "13",
+   "net": "GND",
+   "x": 33.655,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "14",
+   "net": "unconnected-(U1-GP10-Pad14)",
+   "x": 36.195,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "15",
+   "net": "unconnected-(U1-GP11-Pad15)",
+   "x": 38.735,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "16",
+   "net": "SPARE_GP12",
+   "x": 41.275,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "17",
+   "net": "SPARE_GP13",
+   "x": 43.815,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "18",
+   "net": "GND",
+   "x": 46.355,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "19",
+   "net": "BTN_IN",
+   "x": 48.895,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "20",
+   "net": "STAFF_BTN",
+   "x": 51.435,
+   "y": 66.04,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "21",
+   "net": "RING3_3V3",
+   "x": 51.435,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "22",
+   "net": "UV_3V3",
+   "x": 48.895,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "23",
+   "net": "GND",
+   "x": 46.355,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "24",
+   "net": "RING1_3V3",
+   "x": 43.815,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "25",
+   "net": "RING2_3V3",
+   "x": 41.275,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "26",
+   "net": "ACT_PICO",
+   "x": 38.735,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "27",
+   "net": "SPARE_GP21",
+   "x": 36.195,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "28",
+   "net": "GND",
+   "x": 33.655,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "29",
+   "net": "SPARE_GP22",
+   "x": 31.115,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "30",
+   "net": "unconnected-(U1-RUN-Pad30)",
+   "x": 28.575,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "31",
+   "net": "unconnected-(U1-GP26-Pad31)",
+   "x": 26.035,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "32",
+   "net": "unconnected-(U1-GP27-Pad32)",
+   "x": 23.495,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "33",
+   "net": "GND",
+   "x": 20.955,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "34",
+   "net": "unconnected-(U1-GP28-Pad34)",
+   "x": 18.415,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "35",
+   "net": "unconnected-(U1-ADC_VREF-Pad35)",
+   "x": 15.875,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "36",
+   "net": "+3V3",
+   "x": 13.335,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "37",
+   "net": "unconnected-(U1-3V3_EN-Pad37)",
+   "x": 10.795,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "38",
+   "net": "GND",
+   "x": 8.255,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "39",
+   "net": "VSYS",
+   "x": 5.715,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "number": "40",
+   "net": "unconnected-(U1-VBUS-Pad40)",
+   "x": 3.175,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "JP2",
+   "number": "1",
+   "net": "ACT_SFX",
+   "x": 41.275,
+   "y": 20.955,
+   "attr": "SMD",
+   "orientation": 270.0,
+   "size": [
+    1.0,
+    1.5
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask"
+   ]
+  },
+  {
+   "ref": "JP2",
+   "number": "2",
+   "net": "ACT_PICO",
+   "x": 41.275,
+   "y": 22.225,
+   "attr": "SMD",
+   "orientation": 270.0,
+   "size": [
+    1.0,
+    1.5
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask"
+   ]
+  },
+  {
+   "ref": "J7",
+   "number": "1",
+   "net": "UV_LIGHT_P",
+   "x": 69.85,
+   "y": 86.5,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    4.2,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "oval",
+   "drill": [
+    3.3,
+    0.7
+   ],
+   "slot_width": 0.7,
+   "slot_length": 3.3,
+   "slot_axis_deg": 0.0
+  },
+  {
+   "ref": "J7",
+   "number": "2",
+   "net": "UV_LIGHT_N",
+   "x": 69.85,
+   "y": 92.3,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    3.8,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "oval",
+   "drill": [
+    2.9,
+    0.7
+   ],
+   "slot_width": 0.7,
+   "slot_length": 2.9,
+   "slot_axis_deg": 0.0
+  },
+  {
+   "ref": "J7",
+   "number": "3",
+   "net": "unconnected-(J7-Pad3)",
+   "x": 74.65,
+   "y": 89.45,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    3.8
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "oval",
+   "drill": [
+    0.7,
+    2.9
+   ],
+   "slot_width": 0.7,
+   "slot_length": 2.9,
+   "slot_axis_deg": 90.0
+  },
+  {
+   "ref": "J1B",
+   "number": "1",
+   "net": "VIN_RAW",
+   "x": 11.43,
+   "y": 94.615,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.6,
+    2.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.5,
+    1.5
+   ]
+  },
+  {
+   "ref": "J1B",
+   "number": "2",
+   "net": "GND",
+   "x": 16.51,
+   "y": 94.615,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.6,
+    2.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.5,
+    1.5
+   ]
+  },
+  {
+   "ref": "Q1",
+   "number": "1",
+   "net": "Q1_GATE",
+   "x": 27.305,
+   "y": 76.2,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    2.05,
+    2.2
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "Q1",
+   "number": "2",
+   "net": "VIN_FUSED",
+   "x": 24.765,
+   "y": 76.2,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    2.05,
+    2.2
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "Q1",
+   "number": "3",
+   "net": "+12V",
+   "x": 22.225,
+   "y": 76.2,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    2.05,
+    2.2
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "Q3",
+   "number": "1",
+   "net": "Q3_GATE",
+   "x": 63.5,
+   "y": 80.645,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.05,
+    2.2
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "Q3",
+   "number": "2",
+   "net": "UV_PSU_P",
+   "x": 66.04,
+   "y": 80.645,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.05,
+    2.2
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "Q3",
+   "number": "3",
+   "net": "UV_LIGHT_P",
+   "x": 68.58,
+   "y": 80.645,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.05,
+    2.2
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "U3",
+   "number": "1",
+   "net": "unconnected-(U3-PG-Pad1)",
+   "x": 24.13,
+   "y": 81.915,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "ref": "U3",
+   "number": "2",
+   "net": "unconnected-(U3-EN-Pad2)",
+   "x": 24.13,
+   "y": 84.455,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "ref": "U3",
+   "number": "3",
+   "net": "+12V",
+   "x": 24.13,
+   "y": 86.995,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "ref": "U3",
+   "number": "4",
+   "net": "GND",
+   "x": 24.13,
+   "y": 89.535,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "ref": "U3",
+   "number": "5",
+   "net": "+5V",
+   "x": 24.13,
+   "y": 92.075,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "ref": "R5",
+   "number": "1",
+   "net": "AUD_L",
+   "x": 41.91,
+   "y": 6.35,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R5",
+   "number": "2",
+   "net": "AUD_MIX",
+   "x": 52.07,
+   "y": 6.35,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R14",
+   "number": "1",
+   "net": "RING1_3V3",
+   "x": 116.205,
+   "y": 73.66,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R14",
+   "number": "2",
+   "net": "GND",
+   "x": 116.205,
+   "y": 83.82,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "D5",
+   "number": "1",
+   "net": "+3V3",
+   "x": 110.49,
+   "y": 73.66,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "D5",
+   "number": "2",
+   "net": "BTN_IN",
+   "x": 102.87,
+   "y": 73.66,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R2",
+   "number": "1",
+   "net": "T1_PICO",
+   "x": 24.765,
+   "y": 44.45,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R2",
+   "number": "2",
+   "net": "+3V3",
+   "x": 24.765,
+   "y": 34.29,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R28",
+   "number": "1",
+   "net": "STAFF_EXT",
+   "x": 62.865,
+   "y": 48.26,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R28",
+   "number": "2",
+   "net": "STAFF_BTN",
+   "x": 62.865,
+   "y": 58.42,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "H1",
+   "number": "",
+   "net": "",
+   "x": 4.0,
+   "y": 4.0,
+   "attr": "NPTH",
+   "orientation": 0.0,
+   "size": [
+    3.2,
+    3.2
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    3.2,
+    3.2
+   ]
+  },
+  {
+   "ref": "D3",
+   "number": "1",
+   "net": "VSYS",
+   "x": 2.54,
+   "y": 43.815,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    2.2,
+    2.2
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "ref": "D3",
+   "number": "2",
+   "net": "+5V",
+   "x": 2.54,
+   "y": 33.655,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    2.2,
+    2.2
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "ref": "U4",
+   "number": "1",
+   "net": "GND",
+   "x": 114.3,
+   "y": 70.485,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U4",
+   "number": "2",
+   "net": "RING1_3V3",
+   "x": 116.84,
+   "y": 70.485,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U4",
+   "number": "3",
+   "net": "RING1_5V",
+   "x": 119.38,
+   "y": 70.485,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U4",
+   "number": "4",
+   "net": "GND",
+   "x": 121.92,
+   "y": 70.485,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U4",
+   "number": "5",
+   "net": "RING2_3V3",
+   "x": 124.46,
+   "y": 70.485,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U4",
+   "number": "6",
+   "net": "RING2_5V",
+   "x": 127.0,
+   "y": 70.485,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U4",
+   "number": "7",
+   "net": "GND",
+   "x": 129.54,
+   "y": 70.485,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U4",
+   "number": "8",
+   "net": "RING3_5V",
+   "x": 129.54,
+   "y": 62.865,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U4",
+   "number": "9",
+   "net": "RING3_3V3",
+   "x": 127.0,
+   "y": 62.865,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U4",
+   "number": "10",
+   "net": "GND",
+   "x": 124.46,
+   "y": 62.865,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U4",
+   "number": "11",
+   "net": "UV_5V",
+   "x": 121.92,
+   "y": 62.865,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U4",
+   "number": "12",
+   "net": "UV_3V3",
+   "x": 119.38,
+   "y": 62.865,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U4",
+   "number": "13",
+   "net": "GND",
+   "x": 116.84,
+   "y": 62.865,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U4",
+   "number": "14",
+   "net": "+5V",
+   "x": 114.3,
+   "y": 62.865,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "R12",
+   "number": "1",
+   "net": "RING3_5V",
+   "x": 99.695,
+   "y": 77.47,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R12",
+   "number": "2",
+   "net": "LIGHT_DATA",
+   "x": 99.695,
+   "y": 87.63,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R17",
+   "number": "1",
+   "net": "UV_3V3",
+   "x": 106.68,
+   "y": 61.595,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R17",
+   "number": "2",
+   "net": "GND",
+   "x": 96.52,
+   "y": 61.595,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "J10",
+   "number": "1",
+   "net": "SPK_P",
+   "x": 46.355,
+   "y": 36.83,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    2.6,
+    2.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.5,
+    1.5
+   ]
+  },
+  {
+   "ref": "J10",
+   "number": "2",
+   "net": "SPK_N",
+   "x": 46.355,
+   "y": 41.91,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    2.6,
+    2.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.5,
+    1.5
+   ]
+  },
+  {
+   "ref": "Q2",
+   "number": "1",
+   "net": "UV_GATE",
+   "x": 85.725,
+   "y": 79.375,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.05,
+    2.2
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "Q2",
+   "number": "2",
+   "net": "UV_LIGHT_N",
+   "x": 88.265,
+   "y": 79.375,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.05,
+    2.2
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "Q2",
+   "number": "3",
+   "net": "GND",
+   "x": 90.805,
+   "y": 79.375,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.05,
+    2.2
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "J3",
+   "number": "1",
+   "net": "AMP_IN_A",
+   "x": 50.76,
+   "y": 19.685,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.8,
+    2.05
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.15,
+    1.15
+   ]
+  },
+  {
+   "ref": "J3",
+   "number": "2",
+   "net": "GND",
+   "x": 48.26,
+   "y": 19.685,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.8,
+    2.05
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.15,
+    1.15
+   ]
+  },
+  {
+   "ref": "J3",
+   "number": "3",
+   "net": "AMP_IN_B",
+   "x": 45.76,
+   "y": 19.685,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.8,
+    2.05
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.15,
+    1.15
+   ]
+  },
+  {
+   "ref": "D6",
+   "number": "1",
+   "net": "+3V3",
+   "x": 55.245,
+   "y": 60.96,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "D6",
+   "number": "2",
+   "net": "STAFF_BTN",
+   "x": 62.865,
+   "y": 60.96,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "J11",
+   "number": "1",
+   "net": "SPK_P",
+   "x": 83.82,
+   "y": 91.44,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.4,
+    2.4
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "J11",
+   "number": "2",
+   "net": "SPK_N",
+   "x": 87.63,
+   "y": 91.44,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.4,
+    2.4
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "1",
+   "net": "+5V",
+   "x": 8.255,
+   "y": 10.16,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "2",
+   "net": "GND",
+   "x": 10.795,
+   "y": 10.16,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "3",
+   "net": "unconnected-(U2-BUS-Pad3)",
+   "x": 13.335,
+   "y": 10.16,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "4",
+   "net": "unconnected-(U2-TX-Pad4)",
+   "x": 15.875,
+   "y": 10.16,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "5",
+   "net": "unconnected-(U2-RX-Pad5)",
+   "x": 18.415,
+   "y": 10.16,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "6",
+   "net": "unconnected-(U2-UG-Pad6)",
+   "x": 20.955,
+   "y": 10.16,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "7",
+   "net": "unconnected-(U2-CS-Pad7)",
+   "x": 23.495,
+   "y": 10.16,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "8",
+   "net": "GND",
+   "x": 26.035,
+   "y": 10.16,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "9",
+   "net": "AUD_R",
+   "x": 28.575,
+   "y": 10.16,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "10",
+   "net": "AUD_L",
+   "x": 31.115,
+   "y": 10.16,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "11",
+   "net": "GND",
+   "x": 33.655,
+   "y": 10.16,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "12",
+   "net": "RST_SFX",
+   "x": 8.255,
+   "y": 30.48,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "13",
+   "net": "T0_SFX",
+   "x": 10.795,
+   "y": 30.48,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "14",
+   "net": "T1_SFX",
+   "x": 13.335,
+   "y": 30.48,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "15",
+   "net": "T2_SFX",
+   "x": 15.875,
+   "y": 30.48,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "16",
+   "net": "unconnected-(U2-T3-Pad16)",
+   "x": 18.415,
+   "y": 30.48,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "17",
+   "net": "unconnected-(U2-T4-Pad17)",
+   "x": 20.955,
+   "y": 30.48,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "18",
+   "net": "unconnected-(U2-T5-Pad18)",
+   "x": 23.495,
+   "y": 30.48,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "19",
+   "net": "unconnected-(U2-T6-Pad19)",
+   "x": 26.035,
+   "y": 30.48,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "20",
+   "net": "unconnected-(U2-T7-Pad20)",
+   "x": 28.575,
+   "y": 30.48,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "21",
+   "net": "ACT_SFX",
+   "x": 31.115,
+   "y": 30.48,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "number": "22",
+   "net": "GND",
+   "x": 33.655,
+   "y": 30.48,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.7,
+    1.7
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "ref": "F2",
+   "number": "1",
+   "net": "VIN_RAW",
+   "x": 57.785,
+   "y": 95.25,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    2.6,
+    2.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.2,
+    1.2
+   ]
+  },
+  {
+   "ref": "F2",
+   "number": "2",
+   "net": "UV_PSU_P",
+   "x": 57.785,
+   "y": 90.17,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    2.6,
+    2.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.2,
+    1.2
+   ]
+  },
+  {
+   "ref": "F2",
+   "number": "2",
+   "net": "UV_PSU_P",
+   "x": 57.785,
+   "y": 85.09,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    2.6,
+    2.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.2,
+    1.2
+   ]
+  },
+  {
+   "ref": "F1",
+   "number": "1",
+   "net": "VIN_RAW",
+   "x": 17.145,
+   "y": 73.025,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "ref": "F1",
+   "number": "2",
+   "net": "VIN_FUSED",
+   "x": 17.145,
+   "y": 78.105,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "ref": "R10",
+   "number": "1",
+   "net": "RING1_5V",
+   "x": 119.38,
+   "y": 73.66,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R10",
+   "number": "2",
+   "net": "RING1_DATA",
+   "x": 119.38,
+   "y": 83.82,
+   "attr": "PTH",
+   "orientation": 270.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "SW1",
+   "number": "1",
+   "net": "STAFF_BTN",
+   "x": 55.88,
+   "y": 64.135,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "ref": "SW1",
+   "number": "1",
+   "net": "STAFF_BTN",
+   "x": 62.38,
+   "y": 64.135,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "ref": "SW1",
+   "number": "2",
+   "net": "GND",
+   "x": 55.88,
+   "y": 68.635,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "ref": "SW1",
+   "number": "2",
+   "net": "GND",
+   "x": 62.38,
+   "y": 68.635,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "ref": "R13",
+   "number": "1",
+   "net": "UV_5V",
+   "x": 94.615,
+   "y": 87.63,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R13",
+   "number": "2",
+   "net": "UV_GATE",
+   "x": 84.455,
+   "y": 87.63,
+   "attr": "PTH",
+   "orientation": 180.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R24",
+   "number": "1",
+   "net": "Q3_GATE",
+   "x": 62.865,
+   "y": 72.39,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R24",
+   "number": "2",
+   "net": "GND",
+   "x": 73.025,
+   "y": 72.39,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "H3",
+   "number": "",
+   "net": "",
+   "x": 4.0,
+   "y": 96.0,
+   "attr": "NPTH",
+   "orientation": 0.0,
+   "size": [
+    3.2,
+    3.2
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    3.2,
+    3.2
+   ]
+  },
+  {
+   "ref": "C4",
+   "number": "1",
+   "net": "BTN_IN",
+   "x": 100.33,
+   "y": 69.85,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "C4",
+   "number": "2",
+   "net": "GND",
+   "x": 105.41,
+   "y": 69.85,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "J5",
+   "number": "1",
+   "net": "+5V",
+   "x": 115.57,
+   "y": 91.44,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.4,
+    2.4
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "J5",
+   "number": "2",
+   "net": "RING1_DATA",
+   "x": 119.38,
+   "y": 91.44,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.4,
+    2.4
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "J5",
+   "number": "3",
+   "net": "GND",
+   "x": 123.19,
+   "y": 91.44,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    2.4,
+    2.4
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "ref": "R22",
+   "number": "1",
+   "net": "RST_PICO",
+   "x": 5.715,
+   "y": 44.45,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R22",
+   "number": "2",
+   "net": "RST_SFX",
+   "x": 5.715,
+   "y": 34.29,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "J9",
+   "number": "1",
+   "net": "+3V3",
+   "x": 20.955,
+   "y": 71.12,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.8,
+    1.8
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.15,
+    1.15
+   ]
+  },
+  {
+   "ref": "J9",
+   "number": "2",
+   "net": "+5V",
+   "x": 23.495,
+   "y": 71.12,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.8,
+    1.8
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.15,
+    1.15
+   ]
+  },
+  {
+   "ref": "J9",
+   "number": "3",
+   "net": "GND",
+   "x": 26.035,
+   "y": 71.12,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.8,
+    1.8
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.15,
+    1.15
+   ]
+  },
+  {
+   "ref": "J9",
+   "number": "4",
+   "net": "SPARE_GP0",
+   "x": 28.575,
+   "y": 71.12,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.8,
+    1.8
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.15,
+    1.15
+   ]
+  },
+  {
+   "ref": "J9",
+   "number": "5",
+   "net": "SPARE_GP1",
+   "x": 31.115,
+   "y": 71.12,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.8,
+    1.8
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.15,
+    1.15
+   ]
+  },
+  {
+   "ref": "J9",
+   "number": "6",
+   "net": "SPARE_GP12",
+   "x": 33.655,
+   "y": 71.12,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.8,
+    1.8
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.15,
+    1.15
+   ]
+  },
+  {
+   "ref": "J9",
+   "number": "7",
+   "net": "SPARE_GP13",
+   "x": 36.195,
+   "y": 71.12,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.8,
+    1.8
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.15,
+    1.15
+   ]
+  },
+  {
+   "ref": "J9",
+   "number": "8",
+   "net": "SPARE_GP21",
+   "x": 38.735,
+   "y": 71.12,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.8,
+    1.8
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.15,
+    1.15
+   ]
+  },
+  {
+   "ref": "J9",
+   "number": "9",
+   "net": "SPARE_GP22",
+   "x": 41.275,
+   "y": 71.12,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.8,
+    1.8
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.15,
+    1.15
+   ]
+  },
+  {
+   "ref": "J9",
+   "number": "10",
+   "net": "GND",
+   "x": 43.815,
+   "y": 71.12,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.8,
+    1.8
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    1.15,
+    1.15
+   ]
+  },
+  {
+   "ref": "SW2",
+   "number": "1",
+   "net": "DIP1",
+   "x": 31.115,
+   "y": 35.56,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.85,
+    0.85
+   ]
+  },
+  {
+   "ref": "SW2",
+   "number": "2",
+   "net": "DIP2",
+   "x": 31.115,
+   "y": 38.1,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.85,
+    0.85
+   ]
+  },
+  {
+   "ref": "SW2",
+   "number": "3",
+   "net": "DIP3",
+   "x": 31.115,
+   "y": 40.64,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.85,
+    0.85
+   ]
+  },
+  {
+   "ref": "SW2",
+   "number": "4",
+   "net": "DIP4",
+   "x": 31.115,
+   "y": 43.18,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.85,
+    0.85
+   ]
+  },
+  {
+   "ref": "SW2",
+   "number": "5",
+   "net": "GND",
+   "x": 38.735,
+   "y": 43.18,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.85,
+    0.85
+   ]
+  },
+  {
+   "ref": "SW2",
+   "number": "6",
+   "net": "GND",
+   "x": 38.735,
+   "y": 40.64,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.85,
+    0.85
+   ]
+  },
+  {
+   "ref": "SW2",
+   "number": "7",
+   "net": "GND",
+   "x": 38.735,
+   "y": 38.1,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.85,
+    0.85
+   ]
+  },
+  {
+   "ref": "SW2",
+   "number": "8",
+   "net": "GND",
+   "x": 38.735,
+   "y": 35.56,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.85,
+    0.85
+   ]
+  },
+  {
+   "ref": "R29",
+   "number": "1",
+   "net": "+5V",
+   "x": 42.545,
+   "y": 85.09,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R29",
+   "number": "2",
+   "net": "GND",
+   "x": 52.705,
+   "y": 85.09,
+   "attr": "PTH",
+   "orientation": 0.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R3",
+   "number": "1",
+   "net": "T2_PICO",
+   "x": 27.94,
+   "y": 44.45,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "ref": "R3",
+   "number": "2",
+   "net": "+3V3",
+   "x": 27.94,
+   "y": 34.29,
+   "attr": "PTH",
+   "orientation": 90.0,
+   "size": [
+    1.6,
+    1.6
+   ],
+   "layers": [
+    "F.Cu",
+    "F.Mask",
+    "B.Cu",
+    "B.Mask"
+   ],
+   "drill_shape": "circle",
+   "drill": [
+    0.8,
+    0.8
+   ]
+  }
+ ],
+ "vias": [
+  {
+   "x": 47.625,
+   "y": 68.73875,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 88.10625,
+   "y": 44.92625,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 7.46125,
+   "y": 98.58375,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 84.455,
+   "y": 48.41875,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 18.89125,
+   "y": 70.485,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 42.70375,
+   "y": 74.6125,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 14.44625,
+   "y": 64.92875,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 47.625,
+   "y": 16.35125,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 39.21125,
+   "y": 7.9375,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 13.97,
+   "y": 32.86125,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 33.81375,
+   "y": 57.15,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 50.00625,
+   "y": 93.0275,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 24.765,
+   "y": 56.35625,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 16.03375,
+   "y": 57.4675,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 18.25625,
+   "y": 81.915,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 49.05375,
+   "y": 67.6275,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 110.33125,
+   "y": 65.881249,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 111.76,
+   "y": 66.675,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 115.8875,
+   "y": 66.3575,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 3.96875,
+   "y": 80.16875,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 101.75875,
+   "y": 67.31,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 19.685,
+   "y": 56.1975,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 92.23375,
+   "y": 57.30875,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 120.9675,
+   "y": 65.0875,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 104.4575,
+   "y": 75.2475,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 90.01125,
+   "y": 43.33875,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 35.2425,
+   "y": 76.35875,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 89.2175,
+   "y": 74.77125,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 24.765,
+   "y": 69.37375,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 9.8425,
+   "y": 75.565,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 4.7625,
+   "y": 57.4675,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 116.5225,
+   "y": 65.0875,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 66.833749,
+   "y": 65.56375,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 16.98625,
+   "y": 39.6875,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 8.255,
+   "y": 55.08625,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 124.61875,
+   "y": 66.833749,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 109.855,
+   "y": 71.4375,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 63.97625,
+   "y": 62.5475,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 67.46875,
+   "y": 48.41875,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 37.7825,
+   "y": 82.07375,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 23.8125,
+   "y": 42.06875,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 107.6325,
+   "y": 79.0575,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 109.37875,
+   "y": 77.31125,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 57.15,
+   "y": 61.9125,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 33.655,
+   "y": 68.2625,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "GND"
+  },
+  {
+   "x": 6.985,
+   "y": 90.875,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "+5V"
+  },
+  {
+   "x": 14.0,
+   "y": 92.075,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "+5V"
+  },
+  {
+   "x": 6.985,
+   "y": 92.075,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "+5V"
+  },
+  {
+   "x": 15.2,
+   "y": 92.075,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "+5V"
+  },
+  {
+   "x": 18.415,
+   "y": 63.02375,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "RST_PICO"
+  },
+  {
+   "x": 26.51125,
+   "y": 73.025,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "+3V3"
+  },
+  {
+   "x": 44.7675,
+   "y": 73.3425,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "+3V3"
+  },
+  {
+   "x": 70.8025,
+   "y": 58.57875,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "+3V3"
+  },
+  {
+   "x": 105.88625,
+   "y": 76.2,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "+3V3"
+  },
+  {
+   "x": 17.145,
+   "y": 63.02375,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "+3V3"
+  },
+  {
+   "x": 11.27125,
+   "y": 46.19625,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "+3V3"
+  },
+  {
+   "x": 50.165,
+   "y": 65.56375,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "+3V3"
+  },
+  {
+   "x": 77.1525,
+   "y": 58.57875,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "+3V3"
+  },
+  {
+   "x": 13.0175,
+   "y": 63.02375,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "T2_PICO"
+  },
+  {
+   "x": 12.85875,
+   "y": 49.53,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "T2_PICO"
+  },
+  {
+   "x": 12.85875,
+   "y": 46.99,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "T2_PICO"
+  },
+  {
+   "x": 11.27125,
+   "y": 62.23,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "T0_PICO"
+  },
+  {
+   "x": 4.445,
+   "y": 47.78375,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "T0_PICO"
+  },
+  {
+   "x": 47.78375,
+   "y": 12.3825,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "AUD_L"
+  },
+  {
+   "x": 29.68625,
+   "y": 8.41375,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "AUD_L"
+  },
+  {
+   "x": 48.41875,
+   "y": 13.6525,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "AUD_L"
+  },
+  {
+   "x": 70.8025,
+   "y": 59.69,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "BTN_IN"
+  },
+  {
+   "x": 77.1525,
+   "y": 59.69,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "BTN_IN"
+  },
+  {
+   "x": 115.57,
+   "y": 68.73875,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "RING3_3V3"
+  },
+  {
+   "x": 77.1525,
+   "y": 50.64125,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "RING3_3V3"
+  },
+  {
+   "x": 70.8025,
+   "y": 50.64125,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "RING3_3V3"
+  },
+  {
+   "x": 12.065,
+   "y": 63.02375,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "T1_PICO"
+  },
+  {
+   "x": 19.685,
+   "y": 46.19625,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "T1_PICO"
+  },
+  {
+   "x": 87.265,
+   "y": 76.714999,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "UV_LIGHT_N"
+  },
+  {
+   "x": 89.265,
+   "y": 76.714999,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "UV_LIGHT_N"
+  },
+  {
+   "x": 88.265,
+   "y": 76.714999,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "UV_LIGHT_N"
+  },
+  {
+   "x": 23.495,
+   "y": 63.02375,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "DIP1"
+  },
+  {
+   "x": 27.14625,
+   "y": 64.4525,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "DIP2"
+  },
+  {
+   "x": 119.22125,
+   "y": 60.16625,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "UV_3V3"
+  },
+  {
+   "x": 48.10125,
+   "y": 40.79875,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "UV_3V3"
+  },
+  {
+   "x": 70.8025,
+   "y": 46.19625,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "RING1_3V3"
+  },
+  {
+   "x": 107.15625,
+   "y": 63.34125,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "RING1_3V3"
+  },
+  {
+   "x": 77.1525,
+   "y": 46.19625,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "RING1_3V3"
+  },
+  {
+   "x": 37.465,
+   "y": 68.42125,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "SPARE_GP21"
+  },
+  {
+   "x": 30.00375,
+   "y": 49.8475,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "SPARE_GP22"
+  },
+  {
+   "x": 66.04,
+   "y": 83.305,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "UV_PSU_P"
+  },
+  {
+   "x": 67.04,
+   "y": 83.305,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "UV_PSU_P"
+  },
+  {
+   "x": 65.04,
+   "y": 83.305,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "UV_PSU_P"
+  },
+  {
+   "x": 113.82375,
+   "y": 67.945,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "UV_5V"
+  },
+  {
+   "x": 111.91875,
+   "y": 67.945,
+   "drill": 0.3,
+   "width": 0.6,
+   "net": "UV_5V"
+  },
+  {
+   "x": 51.5,
+   "y": 42.6,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "SPK_P"
+  },
+  {
+   "x": 52.7,
+   "y": 42.6,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "SPK_P"
+  },
+  {
+   "x": 53.9,
+   "y": 42.6,
+   "drill": 0.4,
+   "width": 0.8,
+   "net": "SPK_P"
+  }
+ ],
+ "zones": [
+  {
+   "net": "GND",
+   "layers": [
+    "F.Cu"
+   ],
+   "rule_area": false,
+   "filled": true,
+   "priority": 0,
+   "filled_area_mm2": 10480.42
+  },
+  {
+   "net": "UV_LIGHT_N",
+   "layers": [
+    "F.Cu"
+   ],
+   "rule_area": false,
+   "filled": true,
+   "priority": 12,
+   "filled_area_mm2": 12.48
+  },
+  {
+   "net": "UV_PSU_P",
+   "layers": [
+    "F.Cu"
+   ],
+   "rule_area": false,
+   "filled": true,
+   "priority": 12,
+   "filled_area_mm2": 12.48
+  },
+  {
+   "net": "VIN_RAW",
+   "layers": [
+    "F.Cu"
+   ],
+   "rule_area": false,
+   "filled": true,
+   "priority": 10,
+   "filled_area_mm2": 371.73
+  },
+  {
+   "net": "VIN_FUSED",
+   "layers": [
+    "F.Cu"
+   ],
+   "rule_area": false,
+   "filled": true,
+   "priority": 11,
+   "filled_area_mm2": 39.44
+  },
+  {
+   "net": "",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "rule_area": true,
+   "filled": false,
+   "priority": 0
+  },
+  {
+   "net": "",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "rule_area": true,
+   "filled": false,
+   "priority": 0
+  },
+  {
+   "net": "",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "rule_area": true,
+   "filled": false,
+   "priority": 0
+  },
+  {
+   "net": "",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "rule_area": true,
+   "filled": false,
+   "priority": 0
+  },
+  {
+   "net": "",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "rule_area": true,
+   "filled": false,
+   "priority": 0
+  },
+  {
+   "net": "",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "rule_area": true,
+   "filled": false,
+   "priority": 0
+  },
+  {
+   "net": "",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "rule_area": true,
+   "filled": false,
+   "priority": 0
+  },
+  {
+   "net": "",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "rule_area": true,
+   "filled": false,
+   "priority": 0
+  },
+  {
+   "net": "UV_LIGHT_N",
+   "layers": [
+    "B.Cu"
+   ],
+   "rule_area": false,
+   "filled": true,
+   "priority": 12,
+   "filled_area_mm2": 9.25
+  },
+  {
+   "net": "GND",
+   "layers": [
+    "B.Cu"
+   ],
+   "rule_area": false,
+   "filled": true,
+   "priority": 0,
+   "filled_area_mm2": 13107.91
+  },
+  {
+   "net": "UV_PSU_P",
+   "layers": [
+    "B.Cu"
+   ],
+   "rule_area": false,
+   "filled": true,
+   "priority": 12,
+   "filled_area_mm2": 9.25
+  }
+ ],
+ "footprints": [
+  {
+   "ref": "LED1",
+   "value": "green LED",
+   "footprint": "LED_THT:LED_D5.0mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "H7",
+   "value": "M2.5 mounting hole, 2.7 mm, amplifier standoff",
+   "footprint": "MountingHole:MountingHole_2.7mm_M2.5",
+   "dnp": false,
+   "exclude_from_bom": true,
+   "board_only": false,
+   "pad_count": 1
+  },
+  {
+   "ref": "R6",
+   "value": "1k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "R11",
+   "value": "330 ohm",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "R23",
+   "value": "10k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "J6",
+   "value": "Pluggable terminal block 3-pin 3.81 mm",
+   "footprint": "MagicMillipod:TerminalBlock_Wuerth_691322310003_1x03_P3.81mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 3
+  },
+  {
+   "ref": "H6",
+   "value": "M2.5 mounting hole, 2.7 mm, amplifier standoff",
+   "footprint": "MountingHole:MountingHole_2.7mm_M2.5",
+   "dnp": false,
+   "exclude_from_bom": true,
+   "board_only": false,
+   "pad_count": 1
+  },
+  {
+   "ref": "H8",
+   "value": "M2.5 mounting hole, 2.7 mm, amplifier standoff",
+   "footprint": "MountingHole:MountingHole_2.7mm_M2.5",
+   "dnp": false,
+   "exclude_from_bom": true,
+   "board_only": false,
+   "pad_count": 1
+  },
+  {
+   "ref": "R4",
+   "value": "10k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "R26",
+   "value": "10k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "C2",
+   "value": "470 uF 16V general-purpose electrolytic",
+   "footprint": "MagicMillipod:CP_Radial_D10.0mm_P5.08mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "J8",
+   "value": "JST-XH 2-pin",
+   "footprint": "MagicMillipod:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical_Drill1.15mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "D1",
+   "value": "12V zener, 0.5 W",
+   "footprint": "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "J1",
+   "value": "DC barrel jack 5.5 x 2.1 mm, centre positive",
+   "footprint": "MagicMillipod:BarrelJack_Wuerth_694106301002",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 3
+  },
+  {
+   "ref": "R18",
+   "value": "10k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "TP4",
+   "value": "test point",
+   "footprint": "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "dnp": false,
+   "exclude_from_bom": true,
+   "board_only": false,
+   "pad_count": 1
+  },
+  {
+   "ref": "R21",
+   "value": "1k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "R19",
+   "value": "1k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "H5",
+   "value": "M2.5 mounting hole, 2.7 mm, amplifier standoff",
+   "footprint": "MountingHole:MountingHole_2.7mm_M2.5",
+   "dnp": false,
+   "exclude_from_bom": true,
+   "board_only": false,
+   "pad_count": 1
+  },
+  {
+   "ref": "JP1",
+   "value": "3-pad solder jumper",
+   "footprint": "MagicMillipod:SolderJumper-3_P1.27mm_Open_Pad1.0x1.5mm",
+   "dnp": false,
+   "exclude_from_bom": true,
+   "board_only": false,
+   "pad_count": 3
+  },
+  {
+   "ref": "TP3",
+   "value": "test point",
+   "footprint": "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "dnp": false,
+   "exclude_from_bom": true,
+   "board_only": false,
+   "pad_count": 1
+  },
+  {
+   "ref": "TP1",
+   "value": "test point",
+   "footprint": "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "dnp": false,
+   "exclude_from_bom": true,
+   "board_only": false,
+   "pad_count": 1
+  },
+  {
+   "ref": "H4",
+   "value": "M3 mounting hole, 3.2 mm, board to case",
+   "footprint": "MountingHole:MountingHole_3.2mm_M3",
+   "dnp": false,
+   "exclude_from_bom": true,
+   "board_only": false,
+   "pad_count": 1
+  },
+  {
+   "ref": "TP2",
+   "value": "test point",
+   "footprint": "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "dnp": false,
+   "exclude_from_bom": true,
+   "board_only": false,
+   "pad_count": 1
+  },
+  {
+   "ref": "J2",
+   "value": "Screw terminal 2-pin 5.08 mm",
+   "footprint": "MagicMillipod:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal_Drill1.5mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "R15",
+   "value": "4.7k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "C1",
+   "value": "470 uF 35V electrolytic",
+   "footprint": "MagicMillipod:CP_Radial_D10.0mm_P5.08mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "R25",
+   "value": "1k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "J4",
+   "value": "Pluggable terminal block 4-pin 3.81 mm",
+   "footprint": "MagicMillipod:TerminalBlock_Wuerth_691322310004_1x04_P3.81mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 4
+  },
+  {
+   "ref": "R27",
+   "value": "2.2k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "C3",
+   "value": "100 nF 50V",
+   "footprint": "MagicMillipod:C_Disc_D6.0mm_W3.2mm_P5.08mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "R16",
+   "value": "4.7k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "R20",
+   "value": "1k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "R1",
+   "value": "10k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "H2",
+   "value": "M3 mounting hole, 3.2 mm, board to case",
+   "footprint": "MountingHole:MountingHole_3.2mm_M3",
+   "dnp": false,
+   "exclude_from_bom": true,
+   "board_only": false,
+   "pad_count": 1
+  },
+  {
+   "ref": "D4",
+   "value": "SB560 Schottky",
+   "footprint": "Diode_THT:D_DO-201AD_P15.24mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "D2",
+   "value": "12V zener, 0.5 W",
+   "footprint": "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "JP3",
+   "value": "3-pad solder jumper",
+   "footprint": "MagicMillipod:SolderJumper-3_P1.27mm_Open_Pad1.0x1.5mm",
+   "dnp": false,
+   "exclude_from_bom": true,
+   "board_only": false,
+   "pad_count": 3
+  },
+  {
+   "ref": "C5",
+   "value": "22 uF 50V electrolytic",
+   "footprint": "MagicMillipod:CP_Radial_D6.3mm_P2.54mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "U1",
+   "value": "Raspberry Pi Pico",
+   "footprint": "Module:RaspberryPi_Pico_Common_THT",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 40
+  },
+  {
+   "ref": "JP2",
+   "value": "2-pad solder jumper",
+   "footprint": "MagicMillipod:SolderJumper-2_P1.27mm_Open_Pad1.0x1.5mm",
+   "dnp": false,
+   "exclude_from_bom": true,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "J7",
+   "value": "DC barrel jack 5.5 x 2.5 mm, centre positive (Wurth 694108301002)",
+   "footprint": "MagicMillipod:BarrelJack_Wuerth_694108301002",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 3
+  },
+  {
+   "ref": "J1B",
+   "value": "Screw terminal 2-pin 5.08 mm",
+   "footprint": "MagicMillipod:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal_Drill1.5mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "Q1",
+   "value": "IRF4905 P-MOSFET",
+   "footprint": "MagicMillipod:TO-220-3_Vertical_Drill1.4mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 3
+  },
+  {
+   "ref": "Q3",
+   "value": "IRF4905 P-MOSFET",
+   "footprint": "MagicMillipod:TO-220-3_Vertical_Drill1.4mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 3
+  },
+  {
+   "ref": "U3",
+   "value": "5V switching regulator: Murata OKI-78SR-5/1.5-W36-C (3-pin) or Pololu D24V22F5 (5-pin)",
+   "footprint": "MagicMillipod:Regulator_5Hole_PG-EN-VIN-GND-VOUT_P2.54mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 5
+  },
+  {
+   "ref": "R5",
+   "value": "1k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "R14",
+   "value": "4.7k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "D5",
+   "value": "BAT85",
+   "footprint": "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "R2",
+   "value": "10k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "R28",
+   "value": "2.2k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "H1",
+   "value": "M3 mounting hole, 3.2 mm, board to case",
+   "footprint": "MountingHole:MountingHole_3.2mm_M3",
+   "dnp": false,
+   "exclude_from_bom": true,
+   "board_only": false,
+   "pad_count": 1
+  },
+  {
+   "ref": "D3",
+   "value": "1N5819 Schottky",
+   "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "U4",
+   "value": "74AHCT125, DIP-14",
+   "footprint": "MagicMillipod:DIP-14_W7.62mm_Socket_Drill1.0mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 14
+  },
+  {
+   "ref": "R12",
+   "value": "330 ohm",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "R17",
+   "value": "4.7k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "J10",
+   "value": "Screw terminal 2-pin 5.08 mm",
+   "footprint": "MagicMillipod:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal_Pin1Right_Drill1.5mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "Q2",
+   "value": "IRLZ44N N-MOSFET",
+   "footprint": "MagicMillipod:TO-220-3_Vertical_Drill1.4mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 3
+  },
+  {
+   "ref": "J3",
+   "value": "JST-XH 3-pin",
+   "footprint": "MagicMillipod:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical_Drill1.15mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 3
+  },
+  {
+   "ref": "D6",
+   "value": "BAT85",
+   "footprint": "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "J11",
+   "value": "Pluggable terminal block 2-pin 3.81 mm",
+   "footprint": "MagicMillipod:TerminalBlock_Wuerth_691322310002_1x02_P3.81mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "U2",
+   "value": "Adafruit Audio FX Mini Sound Board 16MB",
+   "footprint": "MagicMillipod:AudioFX_Mini_2x11_P2.54mm_Socketed",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 22
+  },
+  {
+   "ref": "F2",
+   "value": "Resettable PTC fuse, 5 A hold (placeholder), rated 30V or more",
+   "footprint": "MagicMillipod:Fuse_PTC_Radial_P5.08mm_P10.16mm_L17.6mm_W4.0mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 3
+  },
+  {
+   "ref": "F1",
+   "value": "Resettable PTC fuse, 3 A hold, rated 30V or more",
+   "footprint": "MagicMillipod:Fuse_PTC_Radial_P5.08mm_L12.0mm_W3.0mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "R10",
+   "value": "330 ohm",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "SW1",
+   "value": "6 mm tactile button",
+   "footprint": "Button_Switch_THT:SW_PUSH_6mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 4
+  },
+  {
+   "ref": "R13",
+   "value": "100 ohm",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "R24",
+   "value": "10k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "H3",
+   "value": "M3 mounting hole, 3.2 mm, board to case",
+   "footprint": "MountingHole:MountingHole_3.2mm_M3",
+   "dnp": false,
+   "exclude_from_bom": true,
+   "board_only": false,
+   "pad_count": 1
+  },
+  {
+   "ref": "C4",
+   "value": "100 nF 50V",
+   "footprint": "MagicMillipod:C_Disc_D6.0mm_W3.2mm_P5.08mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "J5",
+   "value": "Pluggable terminal block 3-pin 3.81 mm",
+   "footprint": "MagicMillipod:TerminalBlock_Wuerth_691322310003_1x03_P3.81mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 3
+  },
+  {
+   "ref": "R22",
+   "value": "1k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "J9",
+   "value": "Pin header 1x10",
+   "footprint": "MagicMillipod:PinHeader_1x10_P2.54mm_Vertical_Drill1.15mm",
+   "dnp": true,
+   "exclude_from_bom": true,
+   "board_only": false,
+   "pad_count": 10
+  },
+  {
+   "ref": "SW2",
+   "value": "DIP switch, 4 positions",
+   "footprint": "MagicMillipod:SW_DIP_x04_Wuerth_418117270904_W7.62mm_P2.54mm",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 8
+  },
+  {
+   "ref": "R29",
+   "value": "470 ohm",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  },
+  {
+   "ref": "R3",
+   "value": "10k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "dnp": false,
+   "exclude_from_bom": false,
+   "board_only": false,
+   "pad_count": 2
+  }
+ ]
+}

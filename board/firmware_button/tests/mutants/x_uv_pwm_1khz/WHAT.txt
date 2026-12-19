@@ -1,0 +1,1 @@
+(x) the UV PWM back at 1 kHz (heard as a whine in the speaker during the fades)

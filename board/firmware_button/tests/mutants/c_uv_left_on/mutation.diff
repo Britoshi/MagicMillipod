@@ -1,0 +1,10 @@
+--- button/PresentationState.cpp
++++ mutant/PresentationState.cpp
+@@ -20,7 +20,6 @@
+ void PresentationState::OnStateExit()
+ {
+     Serial.println("[Presentation] Exited"); 
+-    UVLight.SetBrightness(0.0f);
+ }
+ 
+ void PresentationState::OnStateUpdate()

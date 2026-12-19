@@ -1,0 +1,10 @@
+--- button/ButtonManager.hpp
++++ mutant/ButtonManager.hpp
+@@ -104,7 +104,6 @@
+ 
+         uint32_t nowMs = millis();
+         _visitor.Sample(nowMs);
+-        _staff.Sample(nowMs);
+     }
+ 
+     DebouncedButton   _visitor;

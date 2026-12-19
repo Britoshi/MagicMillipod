@@ -1,0 +1,994 @@
+--- /dev/null
++++ button/ButtonManager.hpp
+@@ -0,0 +1,116 @@
++#pragma once
++#include <Arduino.h>
++#include <pico/time.h>
++#include "DebouncedButton.hpp"
++
++#define Buttons ButtonManager::Instance()
++
++// The visitor button and the staff button.
++//
++// Both pins are sampled every millisecond by a repeating timer of the Pico
++// SDK, not by loop(). So a press is seen whatever loop() is doing, also while
++// it sits in the 1 s sound board reset. loop() only picks up the result.
++//
++// The timer callback runs as an interrupt. It reads the two pins and updates
++// a few small variables, nothing else: no Serial, no LEDs, no flash.
++// loop() reads those variables with interrupts held off for an instant.
++class ButtonManager {
++public:
++    static const int32_t SAMPLE_PERIOD_US = 1000;
++
++    // A sample that comes sooner than this after the one before is not
++    // counted. The SDK makes up for timer calls it could not make in time
++    // (interrupts are off while the visit count is written to flash) by
++    // calling several times in a row; those calls all see the same instant.
++    static const uint32_t MIN_SAMPLE_GAP_US = 900;
++
++    static ButtonManager &Instance()
++    {
++        static ButtonManager instance;
++        return instance;
++    }
++
++    ButtonManager(const ButtonManager &) = delete;
++    ButtonManager &operator=(const ButtonManager &) = delete;
++
++    void Begin(uint8_t visitorPin, uint8_t staffPin)
++    {
++        _visitor.Begin(visitorPin);
++        _staff.Begin(staffPin);
++
++        // Negative time: one call every SAMPLE_PERIOD_US, start to start.
++        _timerRunning = add_repeating_timer_us(-(int64_t)SAMPLE_PERIOD_US, OnTimer, this, &_timer);
++        if (!_timerRunning)
++            Serial.println("[Buttons] No timer free: the buttons are read once per loop() pass instead");
++    }
++
++    // Call once per loop() pass. Does nothing while the timer is running;
++    // without a timer this is where the buttons are sampled.
++    void Poll()
++    {
++        if (!_timerRunning)
++            SampleBoth();
++    }
++
++    bool UsingTimer() const { return _timerRunning; }
++
++    // True once per visitor press.
++    bool TakeVisitorPress()
++    {
++        noInterrupts();
++        bool pressed = _visitor.TakePress();
++        interrupts();
++        return pressed;
++    }
++
++    // True once when the staff button is let go. heldMs = how long it was down.
++    bool TakeStaffRelease(uint32_t &heldMs)
++    {
++        noInterrupts();
++        bool released = _staff.TakeRelease(heldMs);
++        interrupts();
++        return released;
++    }
++
++    // Call at the instant the white "press me" light comes on. Whatever was
++    // pressed or let go before this instant is forgotten, including a visitor
++    // press that is still being debounced: only a press that begins with the
++    // light on can start a show.
++    void ForgetEarlierPresses()
++    {
++        noInterrupts();
++        _visitor.ForgetPress();
++        _staff.ForgetRelease();
++        interrupts();
++    }
++
++private:
++    ButtonManager() = default;
++
++    // Timer interrupt. Keep it this small.
++    static bool OnTimer(repeating_timer_t *timer)
++    {
++        static_cast<ButtonManager *>(timer->user_data)->SampleBoth();
++        return true;    // keep the timer running
++    }
++
++    void SampleBoth()
++    {
++        uint32_t nowUs = micros();
++        if (_sampled && (uint32_t)(nowUs - _lastSampleUs) < MIN_SAMPLE_GAP_US)
++            return;     // a made-up call: the pins were sampled an instant ago
++        _sampled      = true;
++        _lastSampleUs = nowUs;
++
++        uint32_t nowMs = millis();
++        _visitor.Sample(nowMs);
++        _staff.Sample(nowMs);
++    }
++
++    DebouncedButton   _visitor;
++    DebouncedButton   _staff;
++    repeating_timer_t _timer;
++    bool              _timerRunning = false;
++    volatile bool     _sampled      = false;
++    volatile uint32_t _lastSampleUs = 0;
++};
+--- original/CalibrationData.hpp
++++ /dev/null
+@@ -1,54 +0,0 @@
+-#pragma once
+-#include "SwitchController.hpp"
+-#include <LittleFS.h>
+-
+-class CalibrationData {
+-public:
+-    static CalibrationData &Instance()
+-    {
+-        static CalibrationData instance;
+-        return instance;
+-    }
+-
+-    float doorDistance = 0.0f;
+-    float errorRange   = 0.0f;
+-    bool  isCalibrated = false;
+-
+-    bool IsPersonPresent(float distance) const
+-    {
+-        if(Switches.IsOn(0) || !isCalibrated) return distance < FALLBACK_DISTANCE_CM;
+-        return distance < (doorDistance - 1.5f * errorRange);
+-    }
+-
+-    bool HasPersonLeft(float distance) const
+-    {
+-        return !IsPersonPresent(distance);
+-    }
+-
+-    void Save()
+-    {
+-        File f = LittleFS.open("/calibration.txt", "w");
+-        if (!f) return;
+-        f.println(doorDistance);
+-        f.println(errorRange);
+-        f.println(isCalibrated ? 1 : 0);
+-        f.close();
+-        Serial.println("[Calibration] Saved to flash");
+-    }
+-
+-    void Load()
+-    {
+-        File f = LittleFS.open("/calibration.txt", "r");
+-        if (!f) return;
+-        doorDistance = f.parseFloat();
+-        errorRange   = f.parseFloat();
+-        isCalibrated = f.parseInt() == 1;
+-        f.close();
+-        Serial.print("[Calibration] Loaded — Door: "); Serial.print(doorDistance);
+-        Serial.print(" cm  Error: +-");                Serial.println(errorRange);
+-    }
+-
+-private:
+-    CalibrationData() = default;
+-    static constexpr float FALLBACK_DISTANCE_CM = 60.0f;
+-};
+--- original/CalibrationState.cpp
++++ /dev/null
+@@ -1,58 +0,0 @@
+-#include "CalibrationState.hpp"
+-#include "StateMachine.hpp"
+-#include "CalibrationData.hpp"
+-#include "DistanceSensorManager.hpp"
+-#include "NeoPixelController.hpp"
+-#include "UVLightController.hpp"
+-#include "Time.hpp"
+-
+-void CalibrationState::OnStateEnter()
+-{
+-    Serial.println("[Calibration] Entered");
+-    _enterTime = TimeManager::Instance().GetTime();
+-    _sum   = 0.0f;
+-    _min   = 9999.0f;
+-    _max   = 0.0f;
+-    _count = 0;
+-    UVLight.SetBrightness(0.0f);
+-    NeoPixels.SetAll(255, 255, 0);
+-}
+-
+-void CalibrationState::OnStateExit()
+-{
+-    Serial.println("[Calibration] Exited");
+-    NeoPixels.Off();
+-}
+-
+-void CalibrationState::OnStateUpdate()
+-{
+-    float d = DistanceSensorManager::Instance().GetAverageDistance();
+-    if (d > 0.0f)
+-    {
+-        _sum += d;
+-        if (d < _min) _min = d;
+-        if (d > _max) _max = d;
+-        _count++;
+-    }
+-}
+-
+-bool CalibrationState::CheckSwitchState()
+-{
+-    if (TimeManager::Instance().GetTime() - _enterTime >= DURATION)
+-    {
+-        if (_count > 0)
+-        {
+-            CalibrationData &cal = CalibrationData::Instance();
+-            cal.doorDistance = _sum / _count;
+-            cal.errorRange   = (_max - _min) / 2.0f;
+-            cal.isCalibrated = true;
+-            Serial.print("[Calibration] Door: "); Serial.print(cal.doorDistance);
+-            Serial.print(" cm  Error: +-");      Serial.println(cal.errorRange);
+-            cal.Save();
+-        }
+-        return SwitchState(&context->factory.idleState);
+-    }
+-    return false;
+-}
+-
+-void CalibrationState::InitializeSubState() {}
+--- original/CalibrationState.hpp
++++ /dev/null
+@@ -1,25 +0,0 @@
+-#pragma once
+-#include "State.hpp"
+-
+-class CalibrationState : public State {
+-public:
+-    explicit CalibrationState(StateMachine *context, State *superState = nullptr)
+-        : State(context, superState) {}
+-
+-    ~CalibrationState() = default;
+-
+-protected:
+-    void OnStateEnter() override;
+-    void OnStateExit() override;
+-    void OnStateUpdate() override;
+-    bool CheckSwitchState() override;
+-    void InitializeSubState() override;
+-
+-private:
+-    static constexpr double DURATION = 10.0;
+-    double _enterTime = 0.0;
+-    float  _sum       = 0.0f;
+-    float  _min       = 9999.0f;
+-    float  _max       = 0.0f;
+-    int    _count     = 0;
+-};
+--- /dev/null
++++ button/DebouncedButton.hpp
+@@ -0,0 +1,120 @@
++#pragma once
++#include <Arduino.h>
++
++// One push button wired between a pin and GND (active low, internal pull-up).
++//
++// Sample() reads the pin once. ButtonManager calls it every millisecond from
++// a timer, so it does not matter what loop() is doing at the time.
++//
++// The button's state changes only after DEBOUNCE_SAMPLES samples in a row at
++// the new level. 39 LOW samples followed by one HIGH sample are nothing.
++//
++// A press and a release are kept ("latched") until loop() takes them. Each
++// latch holds one event: a second press before the first is taken is not
++// counted twice.
++//
++// Everything in here is used either from the timer callback or by
++// ButtonManager with interrupts held off, never both at once.
++class DebouncedButton {
++public:
++    static const uint8_t DEBOUNCE_SAMPLES = 40;
++
++    void Begin(uint8_t pin)
++    {
++        _pin = pin;
++        pinMode(_pin, INPUT_PULLUP);
++        // Take the level as it is, with no event: a button already down at
++        // power-on is not a press.
++        _down = digitalRead(_pin) == LOW;
++    }
++
++    // One sample. nowMs = millis() at the time of the sample.
++    void Sample(uint32_t nowMs)
++    {
++        bool raw = digitalRead(_pin) == LOW;
++
++        if (raw == _down)
++        {
++            // the pin agrees with the button's state: nothing to debounce
++            _run     = 0;
++            _runVoid = false;
++            return;
++        }
++
++        _run = _run + 1;
++        if (_run < DEBOUNCE_SAMPLES)
++            return;
++
++        // DEBOUNCE_SAMPLES samples in a row at the new level: it is real.
++        _down = raw;
++        _run  = 0;
++        bool counts = !_runVoid;
++        _runVoid = false;
++
++        if (_down)
++        {
++            _pressSeen = counts;
++            _pressAtMs = nowMs;
++            if (counts)
++                _pressLatch = true;
++        }
++        else
++        {
++            if (_pressSeen)
++            {
++                // Press and release are both seen DEBOUNCE_SAMPLES late, so
++                // the difference is how long the button was held.
++                _heldMs       = (uint32_t)(nowMs - _pressAtMs);
++                _releaseLatch = true;
++            }
++            _pressSeen = false;
++        }
++    }
++
++    // True once per press.
++    bool TakePress()
++    {
++        bool pressed = _pressLatch;
++        _pressLatch = false;
++        return pressed;
++    }
++
++    // True once per release of a press that was seen. heldMs = how long the
++    // button was down.
++    bool TakeRelease(uint32_t &heldMs)
++    {
++        bool released = _releaseLatch;
++        _releaseLatch = false;
++        heldMs = _heldMs;
++        return released;
++    }
++
++    // Forget a press that has been latched, and one that is still being
++    // debounced right now: it will give no event when it completes. The button
++    // must be let go and pressed again.
++    // Known limit: a press whose contacts are still bouncing at this instant
++    // (first contact a few milliseconds ago) can count as a new press.
++    void ForgetPress()
++    {
++        _pressLatch = false;
++        if (!_down && _run > 0)
++            _runVoid = true;
++    }
++
++    // Forget a release that has been latched.
++    void ForgetRelease()
++    {
++        _releaseLatch = false;
++    }
++
++private:
++    uint8_t           _pin          = 0;
++    volatile bool     _down         = false;   // debounced state
++    volatile uint8_t  _run          = 0;       // samples in a row that differ from _down
++    volatile bool     _runVoid      = false;   // the change being debounced gives no event
++    volatile bool     _pressSeen    = false;   // the press now held down was a counted one
++    volatile bool     _pressLatch   = false;
++    volatile bool     _releaseLatch = false;
++    volatile uint32_t _pressAtMs    = 0;
++    volatile uint32_t _heldMs       = 0;
++};
+--- original/DistanceSensorManager.cpp
++++ /dev/null
+@@ -1,69 +0,0 @@
+-#include "DistanceSensorManager.hpp"
+-#include <Arduino.h>
+-
+-#define TRIG_PIN 12
+-#define ECHO_PIN 13
+-
+-void DistanceSensorManager::Start()
+-{
+-    pinMode(TRIG_PIN, OUTPUT);
+-    pinMode(ECHO_PIN, INPUT);
+-
+-    for (int i = 0; i < BUFFER_SIZE; i++)      _buffer[i]     = 200.0f;
+-    for (int i = 0; i < LONG_BUFFER_SIZE; i++) _longBuffer[i] = 200.0f;
+-    _bufferCount     = BUFFER_SIZE;
+-    _longBufferCount = LONG_BUFFER_SIZE;
+-}
+-
+-void DistanceSensorManager::Update()
+-{
+-    timer += TimeManager::Instance().GetDeltaTime();
+-    if (timer >= (1.0 / TICK_RATE))
+-    {
+-        timer = 0.0;
+-        Tick();
+-    }
+-}
+-
+-void DistanceSensorManager::Tick()
+-{
+-    digitalWrite(TRIG_PIN, LOW);
+-    delayMicroseconds(2);
+-    digitalWrite(TRIG_PIN, HIGH);
+-    delayMicroseconds(10);
+-    digitalWrite(TRIG_PIN, LOW);
+-    duration = pulseIn(ECHO_PIN, HIGH);
+-    distance = (duration * 0.0343f) / 2.0f;
+-
+-    if (distance < 2.0f) return;  // no echo / timeout, keep buffer as-is
+-
+-    float sample = (distance > 200.0f) ? 100.0f : distance;
+-
+-    _buffer[_bufferIndex] = sample;
+-    _bufferIndex = (_bufferIndex + 1) % BUFFER_SIZE;
+-    if (_bufferCount < BUFFER_SIZE) _bufferCount++;
+-
+-    _longBuffer[_longBufferIndex] = sample;
+-    _longBufferIndex = (_longBufferIndex + 1) % LONG_BUFFER_SIZE;
+-    if (_longBufferCount < LONG_BUFFER_SIZE) _longBufferCount++;
+-
+-    Serial.print("[Distance] ");
+-    Serial.print(GetAverageDistance());
+-    Serial.println(" cm");
+-}
+-
+-float DistanceSensorManager::GetAverageDistance() const
+-{
+-    if (_bufferCount == 0) return 0.0f;
+-    float sum = 0.0f;
+-    for (int i = 0; i < _bufferCount; i++) sum += _buffer[i];
+-    return sum / _bufferCount;
+-}
+-
+-float DistanceSensorManager::GetLongAverageDistance() const
+-{
+-    if (_longBufferCount == 0) return 0.0f;
+-    float sum = 0.0f;
+-    for (int i = 0; i < _longBufferCount; i++) sum += _longBuffer[i];
+-    return sum / _longBufferCount;
+-}
+--- original/DistanceSensorManager.hpp
++++ /dev/null
+@@ -1,45 +0,0 @@
+-#ifndef DISTANCE_SENSOR_MANAGER_HPP
+-#define DISTANCE_SENSOR_MANAGER_HPP
+-
+-#include "Time.hpp"
+-
+-class DistanceSensorManager {
+-    const double TICK_RATE = 4;
+-    void Tick();
+-
+-public:
+-    static DistanceSensorManager &Instance()
+-    {
+-        static DistanceSensorManager instance;
+-        return instance;
+-    }
+-
+-    DistanceSensorManager(const DistanceSensorManager &) = delete;
+-    DistanceSensorManager &operator=(const DistanceSensorManager &) = delete;
+-
+-    float duration = 0.0;
+-    float distance = 0.0;
+-    // double lastTickTime = 0.0;
+-    float timer = 0.0;
+-
+-    void Start();
+-    void Update();
+-    float GetAverageDistance() const;
+-    float GetLongAverageDistance() const;
+-
+-private:
+-    DistanceSensorManager() = default;
+-
+-    static const int BUFFER_SIZE      = 4;
+-    static const int LONG_BUFFER_SIZE = 12; // 3s at 4Hz
+-
+-    float _buffer[BUFFER_SIZE]           = {};
+-    int   _bufferIndex                   = 0;
+-    int   _bufferCount                   = 0;
+-
+-    float _longBuffer[LONG_BUFFER_SIZE]  = {};
+-    int   _longBufferIndex               = 0;
+-    int   _longBufferCount               = 0;
+-};
+-
+-#endif
+--- original/ExitRoomState.cpp
++++ button/ExitRoomState.cpp
+@@ -1,19 +1,14 @@
+ #include "ExitRoomState.hpp"
+ #include "StateMachine.hpp"
+-#include "CalibrationData.hpp"
+-#include "DistanceSensorManager.hpp"
+ #include "AdafruitAudio.hpp"
+ #include "NeoPixelController.hpp"
+ #include "UVLightController.hpp"
+-#include "SwitchController.hpp"
+ #include "Time.hpp"
+ 
+ void ExitRoomState::OnStateEnter()
+ {
+     Serial.println("[ExitRoom] Entered");
+-    _enterTime       = TimeManager::Instance().GetTime();
+-    _lastRepeatTime  = _enterTime;
+-    _personLeftSince = -1.0;
++    _enterTime = TimeManager::Instance().GetTime();
+     NeoPixels.Ring1Fade(255, 0, 0, 0.0f);
+     NeoPixels.Ring2Fade(255, 255, 255, 0.0f);
+     NeoPixels.Ring3Fade(255, 0, 0, 0.0f);
+@@ -31,11 +26,6 @@
+ void ExitRoomState::OnStateUpdate()
+ {
+     double now = TimeManager::Instance().GetTime();
+-    if (now - _lastRepeatTime >= REPEAT_INTERVAL)
+-    {
+-        _lastRepeatTime = now;
+-        AdafruitAudio::Instance().PlayTrack(2);
+-    }
+ 
+     float t = (float)((now - _enterTime) / FADE_DURATION);
+     if (t > 1.0f) t = 1.0f;
+@@ -49,23 +39,8 @@
+ {
+     double elapsed = TimeManager::Instance().GetTime() - _enterTime;
+ 
+-    float dist       = DistanceSensorManager::Instance().GetAverageDistance();
+-    bool  personLeft = CalibrationData::Instance().HasPersonLeft(dist);
+-    double now       = TimeManager::Instance().GetTime();
+-
+     if (elapsed >= DURATION)
+-    {
+-        if (personLeft)
+-        {
+-            if (_personLeftSince < 0.0) _personLeftSince = now;
+-            if (now - _personLeftSince >= LEFT_DEBOUNCE)
+-                return SwitchState(&context->factory.idleState);
+-        }
+-        else
+-        {
+-            _personLeftSince = -1.0;
+-        }
+-    }
++        return SwitchState(&context->factory.idleState);
+ 
+     return false;
+ }
+--- original/ExitRoomState.hpp
++++ button/ExitRoomState.hpp
+@@ -17,10 +17,6 @@
+ 
+ private:
+     static constexpr double DURATION        = 10.0;
+-    static constexpr double REPEAT_INTERVAL = 10.0;
+     static constexpr float  FADE_DURATION   = 5.0f;
+-    static constexpr double LEFT_DEBOUNCE   = 1.0;
+     double _enterTime       = 0.0;
+-    double _lastRepeatTime  = 0.0;
+-    double _personLeftSince = -1.0;
+ };
+--- original/IdleState.cpp
++++ button/IdleState.cpp
+@@ -1,36 +1,50 @@
+ #include "IdleState.hpp"
+ #include "StateMachine.hpp"
+-#include "DistanceSensorManager.hpp"
+ #include "NeoPixelController.hpp"
+ #include "UVLightController.hpp"
+ #include "Time.hpp"
+ #include "AdafruitAudio.hpp"
++#include "ButtonManager.hpp"
+ 
+ void IdleState::OnStateEnter()
+ {
+     Serial.println("[Idle] Entered");
++    _ready = false;
+     NeoPixels.SetAll(0, 0, 255);
+-    NeoPixels.Ring3SetAll(255, 255, 255);
+     UVLight.SetBrightness(0.0f);
+     AdafruitAudio::Instance().Reset();
++    // Ring 3 (the white "press me" light by the button) is NOT switched on
++    // here: the reset above stops loop() for a second, and at power-on setup()
++    // waits three more. It comes on in OnStateUpdate(), when loop() is running
++    // and can act on a press at once.
+ }
+ 
+ void IdleState::OnStateExit()
+ {
+     Serial.println("[Idle] Exited");
++    _ready = false;
+     NeoPixels.Ring2Off();
+     NeoPixels.Ring3Off();
+ }
+ 
+ void IdleState::OnStateUpdate()
+ {
++    if (!_ready)
++    {
++        // The reset is over and loop() is running. Forget whatever was pressed
++        // while the light was off, then switch the light on. In this order: a
++        // press that begins while the light's data is being sent must count.
++        Buttons.ForgetEarlierPresses();
++        NeoPixels.Ring3SetAll(255, 255, 255);
++        _ready = true;
++    }
+     NeoPixels.Ring2Rainbow();
+ }
+ 
+ bool IdleState::CheckSwitchState()
+ {
+-    if (DistanceSensorManager::Instance().GetAverageDistance() < TRIGGER_DISTANCE_CM)
+-        return SwitchState(&context->factory.introductionState);
++    // Idle never leaves by itself: a button press starts the show
++    // (StateMachine::StartShow).
+     return false;
+ }
+ 
+--- original/IdleState.hpp
++++ button/IdleState.hpp
+@@ -9,6 +9,9 @@
+ 
+     ~IdleState() = default;
+ 
++    // True once the white "press me" light (ring 3) is on.
++    bool IsReady() const { return _ready; }
++
+ protected:
+     void OnStateEnter() override;
+     void OnStateExit() override;
+@@ -18,5 +21,5 @@
+     void InitializeSubState() override;
+ 
+ private:
+-    static constexpr float TRIGGER_DISTANCE_CM = 30.0f;
++    bool _ready = false;
+ };
+--- original/IntroductionState.cpp
++++ button/IntroductionState.cpp
+@@ -2,9 +2,6 @@
+ #include "StateMachine.hpp"
+ #include "AdafruitAudio.hpp"
+ #include "NeoPixelController.hpp"
+-#include "CalibrationData.hpp"
+-#include "DistanceSensorManager.hpp"
+-#include "SwitchController.hpp"
+ #include "Time.hpp"
+ #include "UVLightController.hpp"
+ #include "VisitCounter.hpp"
+@@ -14,8 +11,6 @@
+     Serial.println("[Introduction] Entered");
+     VisitCount.Increment();
+     _enterTime      = TimeManager::Instance().GetTime();
+-    _personLeftTime = -1.0;
+-    _personSeen     = false;
+     NeoPixels.SetAll(255, 0, 0);
+     NeoPixels.Ring2Rainbow();
+     NeoPixels.Ring3Off();
+@@ -46,28 +41,6 @@
+ {
+     double now = TimeManager::Instance().GetTime();
+ 
+-    if (!Switches.IsOn(1))
+-    {
+-        float dist = DistanceSensorManager::Instance().GetAverageDistance();
+-        bool personLeft = CalibrationData::Instance().HasPersonLeft(dist);
+-
+-        if (!personLeft) _personSeen = true;
+-
+-        if (_personSeen)
+-        {
+-            if (personLeft)
+-            {
+-                if (_personLeftTime < 0.0) _personLeftTime = now;
+-                if (now - _personLeftTime >= 10.0)
+-                    return SwitchState(&context->factory.idleState);
+-            }
+-            else
+-            {
+-                _personLeftTime = -1.0;
+-            }
+-        }
+-    }
+-
+     if (now - _enterTime >= DURATION)
+         return SwitchState(&context->factory.presentationState);
+ 
+--- original/IntroductionState.hpp
++++ button/IntroductionState.hpp
+@@ -22,6 +22,4 @@
+     static constexpr double FADE_DURATION          = 10.0;
+     static constexpr double FADE_OFFSET            = 5.0; 
+     double _enterTime       = 0.0;
+-    double _personLeftTime  = -1.0;
+-    bool   _personSeen      = false;
+ };
+--- original/MagicMillipod.ino
++++ button/MagicMillipod.ino
+@@ -1,13 +1,12 @@
+ #include "Time.hpp"
+ #define Time TimeManager::Instance()
+ #include "VisitCounter.hpp"
+-#include "CalibrationData.hpp"
+ #include "UVLightController.hpp"
+ #include "NeoPixelController.hpp"
+ #include "pico/multicore.h"
+ #include "AdafruitAudio.hpp"
+-#include "DistanceSensorManager.hpp"
+ #include "SwitchController.hpp"
++#include "ButtonManager.hpp"
+ #include "StateMachine.hpp"
+ 
+ #define SFX_TRIGGER_0       4
+@@ -15,11 +14,10 @@
+ #define SFX_TRIGGER_2       3
+ #define SFX_RESET           5
+ #define NEOPIXEL3_PIN      16
++#define VISITOR_BUTTON     14
+ #define RESET_BUTTON       15
+ 
+ StateMachine *stateMachine    = nullptr;
+-static bool     _btnWasPressed = false;
+-static uint32_t _btnPressTime  = 0;
+ 
+ void setup()
+ {
+@@ -30,39 +28,41 @@
+ 
+     Serial.begin(115200);
+     pinMode(LED_BUILTIN, OUTPUT);
+-    pinMode(RESET_BUTTON, INPUT_PULLUP);
++    Buttons.Begin(VISITOR_BUTTON, RESET_BUTTON);    // starts the 1 ms button timer
+     Switches.Begin();
+     UVLight.Begin();
+     AdafruitAudio::Instance().Begin(SFX_TRIGGER_0, SFX_TRIGGER_1, SFX_TRIGGER_2, SFX_RESET);
+-    DistanceSensorManager::Instance().Start();
+     NeoPixels.Begin();
+     VisitCount.Begin();
+-    CalibrationData::Instance().Load();
+     stateMachine = new StateMachine();
+     delay(3000);
+ }
+ 
+ void loop()
+ {
+-    Time.Update(millis());
+-    DistanceSensorManager::Instance().Update();
++    uint32_t now = millis();
++    Time.Update(now);
+ 
+-    bool btnDown = digitalRead(RESET_BUTTON) == LOW;
+-    if (btnDown && !_btnWasPressed)
++    // The buttons are sampled by a timer (ButtonManager). loop() only picks
++    // up what the timer has seen. Poll() does nothing unless that timer could
++    // not be started.
++    Buttons.Poll();
++
++    // Visitor button: looked at only while the white "press me" light is on.
++    // One new press starts the show.
++    if (stateMachine->WaitingForPress() && Buttons.TakeVisitorPress())
++        stateMachine->StartShow();
++
++    // Staff button, acted on when it is let go.
++    uint32_t heldMs = 0;
++    if (Buttons.TakeStaffRelease(heldMs))
+     {
+-        _btnPressTime  = millis();
+-        _btnWasPressed = true;
+-    }
+-    else if (!btnDown && _btnWasPressed)
+-    {
+-        uint32_t held = millis() - _btnPressTime;
+-        if (held >= 1000)
++        if (heldMs >= 1000)
+             stateMachine->ResetToIdle();
+         else if (stateMachine->currentState == &stateMachine->factory.idleState)
+-            stateMachine->EnterCalibration();
++            stateMachine->StartShow();
+         else
+             stateMachine->AdvanceToNextState();
+-        _btnWasPressed = false;
+     }
+ 
+     stateMachine->Update();
+--- original/PresentationState.cpp
++++ button/PresentationState.cpp
+@@ -3,9 +3,6 @@
+ #include "AdafruitAudio.hpp"
+ #include "NeoPixelController.hpp"
+ #include "UVLightController.hpp"
+-#include "CalibrationData.hpp"
+-#include "DistanceSensorManager.hpp"
+-#include "SwitchController.hpp"
+ #include "Time.hpp"
+ 
+ void PresentationState::OnStateEnter()
+@@ -13,8 +10,6 @@
+     Serial.println("[Presentation] Entered");
+     _enterTime      = TimeManager::Instance().GetTime();
+     _uvBrightness   = 0.0f;
+-    _personLeftTime = -1.0;
+-    _personSeen     = false;
+     NeoPixels.SetAll(255, 0, 0);
+     NeoPixels.Ring2Off();
+     NeoPixels.Ring3Off();
+@@ -51,28 +46,6 @@
+ {
+     double now = TimeManager::Instance().GetTime();
+ 
+-    if (!Switches.IsOn(1))
+-    {
+-        float dist = DistanceSensorManager::Instance().GetAverageDistance();
+-        bool personLeft = CalibrationData::Instance().HasPersonLeft(dist);
+-
+-        if (!personLeft) _personSeen = true;
+-
+-        if (_personSeen)
+-        {
+-            if (personLeft)
+-            {
+-                if (_personLeftTime < 0.0) _personLeftTime = now;
+-                if (now - _personLeftTime >= 10.0)
+-                    return SwitchState(&context->factory.idleState);
+-            }
+-            else
+-            {
+-                _personLeftTime = -1.0;
+-            }
+-        }
+-    }
+-
+     if (now - _enterTime >= DURATION)
+         return SwitchState(&context->factory.exitRoomState);
+ 
+--- original/PresentationState.hpp
++++ button/PresentationState.hpp
+@@ -24,6 +24,4 @@
+     static constexpr double UV_FADE_START          = 80.0; 
+     double _enterTime      = 0.0;
+     float  _uvBrightness   = 0.0f;
+-    double _personLeftTime = -1.0;
+-    bool   _personSeen     = false;
+ };
+--- original/StateFactory.hpp
++++ button/StateFactory.hpp
+@@ -2,7 +2,6 @@
+ #include "IdleState.hpp"
+ #include "IntroductionState.hpp"
+ #include "PresentationState.hpp"
+-#include "CalibrationState.hpp"
+ #include "ExitRoomState.hpp"
+ 
+ class StateFactory
+@@ -12,12 +11,10 @@
+         : idleState(context),
+           introductionState(context),
+           presentationState(context),
+-          calibrationState(context),
+           exitRoomState(context) {}
+ 
+     IdleState         idleState;
+     IntroductionState introductionState;
+     PresentationState presentationState;
+-    CalibrationState  calibrationState;
+     ExitRoomState     exitRoomState;
+ };
+--- original/StateMachine.cpp
++++ button/StateMachine.cpp
+@@ -23,17 +23,24 @@
+     currentState->Enter();
+ }
+ 
+-void StateMachine::EnterCalibration()
++// True while the exhibit waits in Idle with the white "press me" light on.
++bool StateMachine::WaitingForPress() const
+ {
++    return currentState == &factory.idleState && factory.idleState.IsReady();
++}
++
++void StateMachine::StartShow()
++{
++    if (!WaitingForPress())
++        return; // a press does nothing outside Idle, or before the light is on
++
+     currentState->Exit();
+-    currentState = &factory.calibrationState;
++    currentState = &factory.introductionState;
+     currentState->Enter();
+ }
+ 
+ void StateMachine::AdvanceToNextState()
+ {
+-    AdafruitAudio::Instance().Reset();
+-
+     State *next = nullptr;
+     if      (currentState == &factory.introductionState)  next = &factory.presentationState;
+     else if (currentState == &factory.presentationState)  next = &factory.exitRoomState;
+@@ -41,7 +48,8 @@
+ 
+     if (next)
+     {
+-        currentState->Exit();
++        currentState->Exit();              // old state's lights and UV go off first
++        AdafruitAudio::Instance().Reset(); // then the 1 s sound board reset
+         currentState = next;
+         currentState->Enter();
+     }
+--- original/StateMachine.hpp
++++ button/StateMachine.hpp
+@@ -14,7 +14,8 @@
+ 
+     void Update();
+     void ResetToIdle();
+-    void EnterCalibration();
++    bool WaitingForPress() const;
++    void StartShow();
+     void AdvanceToNextState();
+ 
+ public:
+--- original/Time.hpp
++++ button/Time.hpp
+@@ -1,6 +1,8 @@
+ #ifndef TIME_HPP
+ #define TIME_HPP
+ 
++#include <stdint.h>
++
+ class TimeManager
+ {
+ public:
+@@ -13,11 +15,16 @@
+ 	TimeManager(const TimeManager&) = delete;
+ 	TimeManager& operator=(const TimeManager&) = delete;
+ 
+-	void Update(unsigned long elapsedTimeMs)
++	// Pass millis(). That counter is 32 bits and wraps to 0 after 49.7 days.
++	// The difference of two 32-bit readings is right across the wrap, so the
++	// running total kept here never jumps back.
++	void Update(uint32_t elapsedTimeMs)
+ 	{
+-		_time = (double)elapsedTimeMs / 1000.0;
+-		_deltaTime = (double)(elapsedTimeMs - _previousTime) / 1000.0;
++		uint32_t deltaMs = elapsedTimeMs - _previousTime;
+ 		_previousTime = elapsedTimeMs;
++		_totalMs += deltaMs;
++		_time = (double)_totalMs / 1000.0;
++		_deltaTime = (double)deltaMs / 1000.0;
+ 	}
+ 
+ 	double GetTime() const { return _time; }
+@@ -26,7 +33,8 @@
+ private:
+ 	TimeManager() = default;
+ 
+-	unsigned long _previousTime = 0;
++	uint32_t _previousTime = 0;
++	uint64_t _totalMs = 0;
+ 	double _time = 0.0;
+ 	double _deltaTime = 0.0;
+ };
+--- original/UVLightController.hpp
++++ button/UVLightController.hpp
+@@ -18,7 +18,10 @@
+     void Begin()
+     {
+         pinMode(UV_LIGHT_PIN, OUTPUT);
+-        analogWriteFreq(1000);
++        // PWM at 25 kHz, above hearing. Since board revision B.5 the UV light shares the 12 V adapter with
++        // the amplifier, and at the old 1 kHz its switched current was heard as a whine in the speaker
++        // during the fades (tests/sim/UV_AUDIO_NOISE.md). Same 0-255 range, so the brightness maths is unchanged.
++        analogWriteFreq(25000);
+         analogWriteRange(255);
+         SetBrightness(0.0f);
+     }

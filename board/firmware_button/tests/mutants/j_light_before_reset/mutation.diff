@@ -1,0 +1,11 @@
+--- button/IdleState.cpp
++++ mutant/IdleState.cpp
+@@ -12,6 +12,8 @@
+     _ready = false;
+     NeoPixels.SetAll(0, 0, 255);
+     UVLight.SetBrightness(0.0f);
++    NeoPixels.Ring3SetAll(255, 255, 255);
++    _ready = true;
+     AdafruitAudio::Instance().Reset();
+     // Ring 3 (the white "press me" light by the button) is NOT switched on
+     // here: the reset above stops loop() for a second, and at power-on setup()

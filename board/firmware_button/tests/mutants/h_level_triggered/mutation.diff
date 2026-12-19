@@ -1,0 +1,11 @@
+--- button/DebouncedButton.hpp
++++ mutant/DebouncedButton.hpp
+@@ -74,7 +74,7 @@
+     // True once per press.
+     bool TakePress()
+     {
+-        bool pressed = _pressLatch;
++        bool pressed = _pressLatch || _down;
+         _pressLatch = false;
+         return pressed;
+     }

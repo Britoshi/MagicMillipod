@@ -1,0 +1,23 @@
+--- button/MagicMillipod.ino
++++ mutant/MagicMillipod.ino
+@@ -50,7 +50,7 @@
+ 
+     // Visitor button: looked at only while the white "press me" light is on.
+     // One new press starts the show.
+-    if (stateMachine->WaitingForPress() && Buttons.TakeVisitorPress())
++    if (Buttons.TakeVisitorPress())
+         stateMachine->StartShow();
+ 
+     // Staff button, acted on when it is let go.
+--- button/StateMachine.cpp
++++ mutant/StateMachine.cpp
+@@ -31,9 +31,6 @@
+ 
+ void StateMachine::StartShow()
+ {
+-    if (!WaitingForPress())
+-        return; // a press does nothing outside Idle, or before the light is on
+-
+     currentState->Exit();
+     currentState = &factory.introductionState;
+     currentState->Enter();

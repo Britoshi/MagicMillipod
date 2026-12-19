@@ -1,0 +1,1 @@
+(b) the debounce is removed (a button counts on the first sample at the new level)

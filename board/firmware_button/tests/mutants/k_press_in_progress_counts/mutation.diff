@@ -1,0 +1,11 @@
+--- button/DebouncedButton.hpp
++++ mutant/DebouncedButton.hpp
+@@ -97,8 +97,6 @@
+     void ForgetPress()
+     {
+         _pressLatch = false;
+-        if (!_down && _run > 0)
+-            _runVoid = true;
+     }
+ 
+     // Forget a release that has been latched.

@@ -1,0 +1,114 @@
+{
+ "about": "Board-level settings make_board.py reads besides design/netlist.json, design/placement.json and kicad/pinmap.json: design rules, net classes (with the current each is sized for and where that figure comes from), pads that join the GND pour solid, and silkscreen extras. Lengths in mm.",
+
+ "design_rules": {
+  "source": "JLCPCB standard 2-layer process, as asked in the brief",
+  "copper_oz": 1,
+  "copper_thickness": 0.035,
+  "min_clearance": 0.2,
+  "min_track_width": 0.2,
+  "min_via_diameter": 0.6,
+  "min_via_drill": 0.3,
+  "min_via_annular": 0.15,
+  "min_through_hole": 0.3,
+  "copper_to_edge": 0.5,
+  "hole_to_hole": 0.5,
+  "hole_to_copper": 0.25,
+  "silk_to_silk": 0.0,
+  "min_text_height": 0.8,
+  "min_text_thickness": 0.15
+ },
+
+ "ipc2221": {
+  "formula": "I = k * dT^0.44 * A^0.725, A = cross-section in square mils, k = 0.048 (external layer)",
+  "k": 0.048,
+  "temp_rise_C": 10,
+  "mil_per_oz": 1.378,
+  "round_up_to": 0.05,
+  "check": "with these numbers 5 A gives 2.765 mm, 3 A 1.367 mm and 2.24 A 0.912 mm, the same as tests/numbers/RESULTS.md 13.24, 13.25 and 13.26"
+ },
+
+ "default_netclass": {
+  "track_width": 0.25,
+  "clearance": 0.2,
+  "via_diameter": 0.6,
+  "via_drill": 0.3,
+  "note": "every signal net, and VSYS (about 0.1 A, the Pico alone) and +3V3 (a few mA: RESULTS.md section 8) which carry too little to need more"
+ },
+
+ "netclasses": [
+  {"name": "PWR_IN", "nets": ["VIN_RAW"], "current_A": 8.0, "via_diameter": 0.8, "via_drill": 0.4,
+   "source": "tests/numbers/RESULTS.md 18.24 (revision B.5, 'VIN_RAW currents for copper sizing' row 1): the 12 V input carries board + amplifier + UV light, sized for F1 and F2's hold currents together at 23 C, 3 + 5 = 8 A (normal use at worst 7.18 A; 16 A before a fuse must open, not sized for). Each branch after the split needs less (18.25 F1 3 A, 18.26 UV 5 A): route_power.py's neck gate checks every VIN_RAW path at its own current"},
+  {"name": "PWR12", "nets": ["VIN_FUSED", "+12V"], "current_A": 3.0, "via_diameter": 0.8, "via_drill": 0.4,
+   "source": "tests/numbers/RESULTS.md 13.25: 12 V path after the fuse, sized for F1's 3 A hold current"},
+  {"name": "UV", "nets": ["UV_PSU_P", "UV_LIGHT_P", "UV_LIGHT_N"], "current_A": 5.0, "via_diameter": 0.8, "via_drill": 0.4,
+   "source": "brief: assume 5 A (tests/numbers/RESULTS.md 13.24; B.5 rows 18.26 and 18.27, UV branch out and back, 5 A hold, 10 A before F2 must open)"},
+  {"name": "SPK", "nets": ["SPK_P", "SPK_N"], "current_A": 2.237, "via_diameter": 0.8, "via_drill": 0.4,
+   "source": "tests/numbers/RESULTS.md 13.17 (20 W into 4 ohm, 2.237 A rms; 13.26 rounds it to 2.24 A)"},
+  {"name": "PWR5", "nets": ["+5V"], "current_A": 1.685, "via_diameter": 0.8, "via_drill": 0.4,
+   "source": "tests/numbers/RESULTS.md 8.10: worst listed 5 V total (brightness cap removed, Pico W at radio peak)"},
+  {"name": "GND", "nets": ["GND"], "current_A": 8.0, "via_diameter": 0.8, "via_drill": 0.4, "track_width_override": 1.0,
+   "carried_by": "zones",
+   "source": "the return of PWR_IN: tests/numbers/RESULTS.md 18.24 (row 1 includes the ground return to J1/J1B pin 2)",
+   "note": "GND is the two copper pours. The IPC width is listed, but the class's track width is 1.0 mm for the short stubs a router may add; the pours must give the return at least that much copper width (both layers count) between J1/J1B pin 2 and Q2's source (the UV light's return; since revision B.5 J7's sleeve is UV_LIGHT_N, the switched minus, not ground)"}
+ ],
+
+ "solid_zone_pins": {
+  "pins": [["J1", "2"], ["J1B", "2"], ["Q2", "S"], ["D4", "A"], ["D4", "K"], ["C1", "-"], ["C2", "-"], ["C5", "-"], ["J2", "2"], ["U3", "GND"]],
+  "note": "listed in the brief; C5 (regulator input capacitor, in the regulator's input current loop) added 2026-12-16 so its GND pad joins the pour solidly instead of through a starved thermal plus a 1 mm stub. J7 pin 2 was on this list up to revision B.4 (it was ground then); since B.5 it is UV_LIGHT_N and no GND pour may touch it. D4 has no GND pin (A = UV_LIGHT_N, K = UV_LIGHT_P), so its setting changes nothing; it is kept so a later GND pour on its nets would join solid"
+ },
+
+ "zones": {
+  "net": "GND",
+  "layers": ["F.Cu", "B.Cu"],
+  "clearance": 0.3,
+  "min_thickness": 0.25,
+  "thermal_gap": 0.5,
+  "thermal_spoke": 0.5,
+  "remove_islands": true,
+  "note": "0.3 mm pour clearance (more than the 0.2 rule) to make hand soldering next to the pour easier"
+ },
+
+ "hole_rule_areas": {
+  "layers": ["F.Cu", "B.Cu"],
+  "no_tracks": true, "no_vias": true, "no_zone_fill": true, "no_pads": false, "no_footprints": false,
+  "segments": 32,
+  "note": "one round rule area per mounting hole, the size of placement.json's clear_diameter (the polygon is drawn just outside the circle)"
+ },
+
+ "silk": {
+  "ref_size": 1.0, "ref_thickness": 0.15,
+  "label_size": 1.0, "label_thickness": 0.18,
+  "mark_size": 0.8, "mark_thickness": 0.15,
+  "board_name_size": 1.5, "board_name_thickness": 0.25,
+  "board_name_near": [98.0, 3.8],
+  "edge_margin": 0.6,
+  "gap": 0.2,
+  "text_gap": 0.6,
+  "label_adjacent": 1.5,
+  "ref_adjacent": 1.0,
+  "single_pad_label": [0.0, -2.0],
+  "single_pad_ref": [0.0, 2.0],
+  "search_radius": 9.0,
+  "step": 0.25,
+  "fine_step": 0.1,
+  "fine_radius": 8.0,
+  "multi_line_at": 24,
+  "label_radius": 25.0,
+  "keep_labels_off": "amplifier",
+  "labels_above": ["J5", "J6"],
+  "labels_above_why": "J5 and J6 are the same 3-pin header (RING 1 FRONT, RING 2 BACK), so a label in the 3.25 mm gap between them could be read as either one's; their labels go above them, centred, where there is room. The other south-edge labels sit in the gap to the right of their own connector, and each of those connectors is the only one of its kind (J7 the UV OUT jack, J11 2-pin and J4 4-pin pluggable)"
+ },
+
+ "marks": [
+  {"refs": ["Q1", "Q2", "Q3"], "pin": "G", "text": "G", "note": "gate leg, beside the TO-220's square pad 1"},
+  {"refs": ["JP1", "JP3"], "pin": "B", "text": "MIX", "offset": [0.0, 1.9], "note": "decisions.md: default is a solder bridge C to B (the MIX side)"},
+  {"refs": ["SW2"], "pin": "1A", "text": "1", "note": "switch position 1"},
+  {"refs": ["U1"], "pin": "GP0", "text": "1", "note": "Pico pin 1"},
+  {"refs": ["U2"], "pin": "VIN", "text": "1", "note": "sound board Vin, pad 1"},
+  {"refs": ["J3", "J8"], "pin": "1", "text": "1", "note": "JST pin 1"},
+  {"refs": ["J1B"], "pin": "1", "text": "1", "note": "screw terminal pin 1: the stock MKDS pin-1 triangle falls past the board edge here"}
+ ],
+
+ "amplifier_layer": "F.Fab"
+}

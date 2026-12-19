@@ -1,0 +1,23 @@
+(version 1)
+# Written by make_board.py. Tracks on a power net narrower than its class width are reported (warning),
+# so a router that necks a track down at a pad sees every place it did so.
+(rule "PWR_IN width (8 A)"
+	(severity warning)
+	(condition "A.hasNetclass('PWR_IN')")
+	(constraint track_width (min 5.3mm)))
+(rule "PWR12 width (3 A)"
+	(severity warning)
+	(condition "A.hasNetclass('PWR12')")
+	(constraint track_width (min 1.4mm)))
+(rule "UV width (5 A)"
+	(severity warning)
+	(condition "A.hasNetclass('UV')")
+	(constraint track_width (min 2.8mm)))
+(rule "SPK width (2.24 A)"
+	(severity warning)
+	(condition "A.hasNetclass('SPK')")
+	(constraint track_width (min 0.95mm)))
+(rule "PWR5 width (1.69 A)"
+	(severity warning)
+	(condition "A.hasNetclass('PWR5')")
+	(constraint track_width (min 0.65mm)))

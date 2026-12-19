@@ -1,0 +1,1771 @@
+{
+ "design": {
+  "wall": 2.4,
+  "floor": 2.4,
+  "lid_top": 2.4,
+  "clearance": 0.5,
+  "corner_r": 3.0,
+  "lid_headroom": 2.5,
+  "post_d": 7.0,
+  "post_h": 6.0,
+  "pilot_d": 2.8,
+  "post_pilot_depth": 7.0,
+  "col_d": 11.0,
+  "col_out": 1.5,
+  "col_pilot_depth": 8.6,
+  "col_clear": 3.4,
+  "col_cbore_d": 6.5,
+  "lid_screw_len": 12.0,
+  "screw_seat_z": 5.0,
+  "bridge_layer": 0.2,
+  "notch_min_strip": 4.0,
+  "plug_margin": 1.0,
+  "fit_grow": 0.4,
+  "shaft_notch_rule": true,
+  "aux_w": 8.0,
+  "aux_h": 6.0,
+  "aux_strip": 4.5,
+  "aux_edge_band": 1.7,
+  "aux_centre": null,
+  "col_notch_gap": 4.0,
+  "tab_t": 3.0,
+  "tab_w": 12.0,
+  "tab_hole_d": 4.5,
+  "tab_hole_out": 9.0,
+  "tab_notch_gap": 8.0,
+  "tab_north_x": [
+   30.0,
+   120.0
+  ],
+  "tab_side_y": null,
+  "tabs": null,
+  "vent_w": 2.2,
+  "vent_pitch": 6.0,
+  "vent_margin_amp": 5.0,
+  "vent_margin_u3": 2.0,
+  "vent_pitch_u3": 5.0,
+  "vent_keep": 3.0,
+  "vent_label_keep": 3.0,
+  "vent_q2": true,
+  "vent_pitch_q2": 5.0,
+  "vent_q2_min": 3,
+  "vent_q2_shift": 0.0,
+  "vent_min_len": 10.0,
+  "sw_hole_d": 7.0,
+  "led_hole_d": 5.0,
+  "labels": true,
+  "label_depth": 0.6,
+  "label_cap_h": 4.0,
+  "label_bold": 0.012,
+  "label_inset": 2.5,
+  "label_hole_gap": 2.2,
+  "label_clear": 2.0,
+  "label_yield": true,
+  "tray_relief_margin": 0.5,
+  "tray_relief_min_wall": 4.0,
+  "mock_out": 15.0,
+  "terminal_plug_underside": 0.5,
+  "terminal_plug_nose": [
+   6.8,
+   6.2
+  ],
+  "usb_shell_h": 3.0,
+  "wire_od": 3.6,
+  "aux_cable": 4.0,
+  "bushing_d": 7.0,
+  "bushing_len": 6.0,
+  "seg": 64,
+  "strict": true,
+  "notch_shift": {},
+  "notch_narrow": {},
+  "notch_skip": [],
+  "relief_skip": [],
+  "post_shift": {},
+  "lid_col_shift": {},
+  "pocket_shrink": 0.0,
+  "lid_in_h_delta": 0.0,
+  "vent_w_override": {},
+  "ledge": false
+ },
+ "board": {
+  "w": 150.0,
+  "h": 100.0,
+  "t": 1.6,
+  "r": 2.0
+ },
+ "in": {
+  "x0": -0.5,
+  "x1": 150.5,
+  "y0": -0.5,
+  "y1": 100.5
+ },
+ "out": {
+  "x0": -2.9,
+  "x1": 152.9,
+  "y0": -2.9,
+  "y1": 102.9
+ },
+ "pocket": {
+  "x0": -0.5,
+  "x1": 150.5,
+  "y0": -0.5,
+  "y1": 100.5
+ },
+ "z_split": 0.0,
+ "z_board_bot": -1.6,
+ "z_floor_top": -7.6,
+ "z_floor_bot": -10.0,
+ "tallest": {
+  "what": "amplifier top_height",
+  "z": 32.13
+ },
+ "lid_in_h": 34.63,
+ "z_lid_top": 37.03,
+ "tray_h": 10.0,
+ "lid_h": 37.03,
+ "posts": [
+  {
+   "ref": "H1",
+   "x": 4.0,
+   "y": 4.0,
+   "hole_x": 4.0,
+   "hole_y": 4.0,
+   "d": 7.0,
+   "pilot_d": 2.8,
+   "z_top": -1.6,
+   "z_bot": -7.6,
+   "pilot_depth": 7.0
+  },
+  {
+   "ref": "H2",
+   "x": 146.0,
+   "y": 4.0,
+   "hole_x": 146.0,
+   "hole_y": 4.0,
+   "d": 7.0,
+   "pilot_d": 2.8,
+   "z_top": -1.6,
+   "z_bot": -7.6,
+   "pilot_depth": 7.0
+  },
+  {
+   "ref": "H3",
+   "x": 4.0,
+   "y": 96.0,
+   "hole_x": 4.0,
+   "hole_y": 96.0,
+   "d": 7.0,
+   "pilot_d": 2.8,
+   "z_top": -1.6,
+   "z_bot": -7.6,
+   "pilot_depth": 7.0
+  },
+  {
+   "ref": "H4",
+   "x": 146.0,
+   "y": 96.0,
+   "hole_x": 146.0,
+   "hole_y": 96.0,
+   "d": 7.0,
+   "pilot_d": 2.8,
+   "z_top": -1.6,
+   "z_bot": -7.6,
+   "pilot_depth": 7.0
+  }
+ ],
+ "bushing_d": 7.0,
+ "aux_free": [
+  [
+   42.64,
+   53.785
+  ]
+ ],
+ "notches": [
+  {
+   "refs": [
+    "U2-USB"
+   ],
+   "labels": [
+    "SOUND USB"
+   ],
+   "edge": "W",
+   "a0": 13.82,
+   "a1": 26.82,
+   "z0": 0.0,
+   "z1": 19.49,
+   "plug_w": 11.0,
+   "widened": false,
+   "shaft_rule": null,
+   "need_below": 0.0,
+   "name": "U2-USB"
+  },
+  {
+   "refs": [
+    "U1-USB"
+   ],
+   "labels": [
+    "PICO USB"
+   ],
+   "edge": "W",
+   "a0": 50.65,
+   "a1": 63.65,
+   "z0": 0.0,
+   "z1": 18.790000000000003,
+   "plug_w": 11.0,
+   "widened": false,
+   "shaft_rule": null,
+   "need_below": 0.0,
+   "name": "U1-USB"
+  },
+  {
+   "refs": [
+    "J1"
+   ],
+   "labels": [
+    "12V IN"
+   ],
+   "edge": "W",
+   "a0": 68.63000000000001,
+   "a1": 81.23,
+   "z0": 0.0,
+   "z1": 12.9,
+   "plug_w": 11.0,
+   "widened": false,
+   "shaft_rule": null,
+   "need_below": 0.09999999999999998,
+   "name": "J1"
+  },
+  {
+   "refs": [
+    "J1B"
+   ],
+   "labels": [
+    "12V IN"
+   ],
+   "edge": "S",
+   "a0": 8.27,
+   "a1": 19.67,
+   "z0": 0.0,
+   "z1": 8.0,
+   "plug_w": null,
+   "widened": false,
+   "shaft_rule": null,
+   "need_below": 0.0,
+   "name": "J1B"
+  },
+  {
+   "refs": [
+    "AUX"
+   ],
+   "labels": [
+    "AUX"
+   ],
+   "edge": "S",
+   "a0": 44.2125,
+   "a1": 52.2125,
+   "z0": 0.0,
+   "z1": 6.0,
+   "plug_w": null,
+   "widened": false,
+   "shaft_rule": null,
+   "need_below": 0.0,
+   "name": "AUX"
+  },
+  {
+   "refs": [
+    "J7"
+   ],
+   "labels": [
+    "UV OUT"
+   ],
+   "edge": "S",
+   "a0": 63.55,
+   "a1": 76.14999999999999,
+   "z0": 0.0,
+   "z1": 12.9,
+   "plug_w": 11.0,
+   "widened": false,
+   "shaft_rule": null,
+   "need_below": 0.09999999999999998,
+   "name": "J7"
+  },
+  {
+   "refs": [
+    "J11",
+    "J4",
+    "J5",
+    "J6"
+   ],
+   "labels": [
+    "SPEAKER",
+    "BUTTON",
+    "RING 1 FRONT",
+    "RING 2 BACK"
+   ],
+   "edge": "S",
+   "a0": 80.52,
+   "a1": 142.165,
+   "z0": 0.0,
+   "z1": 13.0,
+   "plug_w": 7.62,
+   "widened": false,
+   "shaft_rule": null,
+   "need_below": 0.5,
+   "name": "J11+J4+J5+J6"
+  },
+  {
+   "refs": [
+    "VOL"
+   ],
+   "labels": [
+    "VOLUME"
+   ],
+   "edge": "E",
+   "a0": 12.9,
+   "a1": 26.700000000000003,
+   "z0": 0.0,
+   "z1": 27.1,
+   "plug_w": 7.0,
+   "widened": true,
+   "shaft_rule": {
+    "bushing_d": 7.0,
+    "shaft_tolerance": 1.5,
+    "amplifier_tolerance": 1.0,
+    "grow": 0.4,
+    "margin": 1.0,
+    "width": 13.8,
+    "plain_width": 11.0,
+    "used": true
+   },
+   "need_below": 0.0,
+   "name": "VOL"
+  }
+ ],
+ "reliefs": [
+  {
+   "refs": [
+    "J1"
+   ],
+   "edge": "W",
+   "a0": 68.63000000000001,
+   "a1": 81.23,
+   "band": 0.09999999999999998,
+   "depth": 0.6,
+   "name": "J1",
+   "wall_left": 9.4
+  },
+  {
+   "refs": [
+    "J7"
+   ],
+   "edge": "S",
+   "a0": 63.55,
+   "a1": 76.14999999999999,
+   "band": 0.09999999999999998,
+   "depth": 0.6,
+   "name": "J7",
+   "wall_left": 9.4
+  },
+  {
+   "refs": [
+    "J11",
+    "J4",
+    "J5",
+    "J6"
+   ],
+   "edge": "S",
+   "a0": 80.52,
+   "a1": 142.165,
+   "band": 0.5,
+   "depth": 1.0,
+   "name": "J11+J4+J5+J6",
+   "wall_left": 9.0
+  }
+ ],
+ "columns": [
+  {
+   "name": "NW",
+   "x": -4.4,
+   "y": -4.4,
+   "lid_x": -4.4,
+   "lid_y": -4.4,
+   "d": 11.0,
+   "pilot_d": 2.8,
+   "pilot_depth": 8.6,
+   "clear": 3.4,
+   "cbore_d": 6.5,
+   "seat_z": 5.0
+  },
+  {
+   "name": "NE",
+   "x": 154.4,
+   "y": -4.4,
+   "lid_x": 154.4,
+   "lid_y": -4.4,
+   "d": 11.0,
+   "pilot_d": 2.8,
+   "pilot_depth": 8.6,
+   "clear": 3.4,
+   "cbore_d": 6.5,
+   "seat_z": 5.0
+  },
+  {
+   "name": "SW",
+   "x": -4.4,
+   "y": 104.4,
+   "lid_x": -4.4,
+   "lid_y": 104.4,
+   "d": 11.0,
+   "pilot_d": 2.8,
+   "pilot_depth": 8.6,
+   "clear": 3.4,
+   "cbore_d": 6.5,
+   "seat_z": 5.0
+  },
+  {
+   "name": "SE",
+   "x": 154.4,
+   "y": 104.4,
+   "lid_x": 154.4,
+   "lid_y": 104.4,
+   "d": 11.0,
+   "pilot_d": 2.8,
+   "pilot_depth": 8.6,
+   "clear": 3.4,
+   "cbore_d": 6.5,
+   "seat_z": 5.0
+  }
+ ],
+ "screw_reach": 7.0,
+ "cbore_depth": 32.03,
+ "tabs": [
+  {
+   "side": "N",
+   "pos": 30.0,
+   "hole_x": 30.0,
+   "hole_y": -11.9,
+   "w": 12.0,
+   "hole_d": 4.5,
+   "t": 3.0,
+   "name": "N30"
+  },
+  {
+   "side": "N",
+   "pos": 120.0,
+   "hole_x": 120.0,
+   "hole_y": -11.9,
+   "w": 12.0,
+   "hole_d": 4.5,
+   "t": 3.0,
+   "name": "N120"
+  },
+  {
+   "side": "W",
+   "pos": 95.5,
+   "hole_x": -11.9,
+   "hole_y": 95.5,
+   "w": 12.0,
+   "hole_d": 4.5,
+   "t": 3.0,
+   "name": "W95.5"
+  },
+  {
+   "side": "E",
+   "pos": 95.5,
+   "hole_x": 161.9,
+   "hole_y": 95.5,
+   "w": 12.0,
+   "hole_d": 4.5,
+   "t": 3.0,
+   "name": "E95.5"
+  }
+ ],
+ "top_holes": [
+  {
+   "name": "STAFF",
+   "ref": "SW1",
+   "x": 59.129999999999995,
+   "y": 66.385,
+   "d": 7.0
+  },
+  {
+   "name": "PWR",
+   "ref": "LED1",
+   "x": 139.065,
+   "y": 66.04,
+   "d": 5.0
+  }
+ ],
+ "label_plan": [
+  {
+   "text": "12V IN",
+   "ref": "J1",
+   "rot": 0,
+   "anchor": "left",
+   "x": 2.0,
+   "y": 74.93
+  },
+  {
+   "text": "SOUND USB",
+   "ref": "U2-USB",
+   "rot": 0,
+   "anchor": "left",
+   "x": 2.0,
+   "y": 20.32
+  },
+  {
+   "text": "PICO USB",
+   "ref": "U1-USB",
+   "rot": 0,
+   "anchor": "left",
+   "x": 2.0,
+   "y": 57.15
+  },
+  {
+   "text": "12V IN",
+   "ref": "J1B",
+   "rot": 90,
+   "anchor": "south",
+   "x": 13.97,
+   "y": 98.0
+  },
+  {
+   "text": "UV OUT",
+   "ref": "J7",
+   "rot": 90,
+   "anchor": "south",
+   "x": 69.85,
+   "y": 98.0
+  },
+  {
+   "text": "SPEAKER",
+   "ref": "J11",
+   "rot": 90,
+   "anchor": "south",
+   "x": 85.725,
+   "y": 98.0
+  },
+  {
+   "text": "BUTTON",
+   "ref": "J4",
+   "rot": 90,
+   "anchor": "south",
+   "x": 101.6,
+   "y": 98.0
+  },
+  {
+   "text": "RING 1",
+   "ref": "J5",
+   "rot": 90,
+   "anchor": "south",
+   "x": 119.38,
+   "y": 98.0
+  },
+  {
+   "text": "RING 2",
+   "ref": "J6",
+   "rot": 90,
+   "anchor": "south",
+   "x": 135.255,
+   "y": 98.0
+  },
+  {
+   "text": "VOLUME",
+   "ref": "VOL",
+   "rot": 0,
+   "anchor": "right",
+   "x": 148.0,
+   "y": 19.8
+  },
+  {
+   "text": "AUX",
+   "ref": "AUX",
+   "rot": 90,
+   "anchor": "south",
+   "x": 48.2125,
+   "y": 98.0
+  },
+  {
+   "text": "STAFF",
+   "ref": "SW1",
+   "rot": 0,
+   "anchor": "above_hole",
+   "x": 59.129999999999995,
+   "y": 60.685
+  },
+  {
+   "text": "PWR",
+   "ref": "LED1",
+   "rot": 0,
+   "anchor": "above_hole",
+   "x": 139.065,
+   "y": 61.34
+  }
+ ],
+ "hot_zones": [
+  {
+   "owner": "Q2",
+   "x0": 82.915,
+   "x1": 93.615,
+   "y0": 68.475,
+   "y1": 82.175
+  }
+ ],
+ "hot_vents": [
+  {
+   "zone": "Q2",
+   "x0": 82.915,
+   "x1": 85.11500000000001,
+   "y0": 68.475,
+   "y1": 82.175
+  },
+  {
+   "zone": "Q2",
+   "x0": 87.165,
+   "x1": 89.36500000000001,
+   "y0": 68.475,
+   "y1": 82.175
+  },
+  {
+   "zone": "Q2",
+   "x0": 91.41499999999999,
+   "x1": 93.615,
+   "y0": 68.475,
+   "y1": 82.175
+  }
+ ],
+ "vent_q2": [
+  {
+   "owner": "Q2",
+   "zone": [
+    82.915,
+    93.615,
+    68.475,
+    82.175
+   ],
+   "pitch": 4.249999999999995,
+   "slots": 3,
+   "full_length": true,
+   "area": 90.42000000000014
+  }
+ ],
+ "labels": [
+  {
+   "text": "12V IN",
+   "ref": "J1",
+   "rot": 0,
+   "anchor": "left",
+   "moved": "",
+   "box": [
+    2.0,
+    17.0708,
+    72.8874,
+    76.9726
+   ]
+  },
+  {
+   "text": "SOUND USB",
+   "ref": "U2-USB",
+   "rot": 0,
+   "anchor": "left",
+   "moved": "",
+   "box": [
+    2.0,
+    33.1121,
+    18.2685,
+    22.3715
+   ]
+  },
+  {
+   "text": "PICO USB",
+   "ref": "U1-USB",
+   "rot": 0,
+   "anchor": "left",
+   "moved": "",
+   "box": [
+    2.0,
+    25.9778,
+    55.0985,
+    59.2015
+   ]
+  },
+  {
+   "text": "12V IN",
+   "ref": "J1B",
+   "rot": 90,
+   "anchor": "south",
+   "moved": "",
+   "box": [
+    11.9274,
+    16.0126,
+    82.9292,
+    98.0
+   ]
+  },
+  {
+   "text": "UV OUT",
+   "ref": "J7",
+   "rot": 90,
+   "anchor": "south",
+   "moved": "",
+   "box": [
+    67.7985,
+    71.9015,
+    77.2011,
+    98.0
+   ]
+  },
+  {
+   "text": "SPEAKER",
+   "ref": "J11",
+   "rot": 0,
+   "anchor": "flat_south",
+   "moved": "laid flat along its wall: reading north it would be 0.00 mm from the vent slots over Q2",
+   "box": [
+    74.7032,
+    96.7468,
+    93.8977,
+    98.0
+   ]
+  },
+  {
+   "text": "BUTTON",
+   "ref": "J4",
+   "rot": 90,
+   "anchor": "south",
+   "moved": "",
+   "box": [
+    99.5485,
+    103.6515,
+    75.5807,
+    98.0
+   ]
+  },
+  {
+   "text": "RING 1",
+   "ref": "J5",
+   "rot": 90,
+   "anchor": "south",
+   "moved": "",
+   "box": [
+    117.3289,
+    121.4311,
+    81.5694,
+    98.0
+   ]
+  },
+  {
+   "text": "RING 2",
+   "ref": "J6",
+   "rot": 90,
+   "anchor": "south",
+   "moved": "",
+   "box": [
+    133.2038,
+    137.3062,
+    80.6289,
+    98.0
+   ]
+  },
+  {
+   "text": "VOLUME",
+   "ref": "VOL",
+   "rot": 0,
+   "anchor": "right",
+   "moved": "",
+   "box": [
+    125.8629,
+    148.0,
+    17.7485,
+    21.8515
+   ]
+  },
+  {
+   "text": "AUX",
+   "ref": "AUX",
+   "rot": 90,
+   "anchor": "south",
+   "moved": "",
+   "box": [
+    46.1755,
+    50.2495,
+    85.9625,
+    98.0
+   ]
+  },
+  {
+   "text": "STAFF",
+   "ref": "SW1",
+   "rot": 0,
+   "anchor": "above_hole",
+   "moved": "",
+   "box": [
+    51.7017,
+    66.5583,
+    56.5827,
+    60.685
+   ]
+  },
+  {
+   "text": "PWR",
+   "ref": "LED1",
+   "rot": 0,
+   "anchor": "above_hole",
+   "moved": "",
+   "box": [
+    133.0551,
+    145.0749,
+    57.306,
+    61.34
+   ]
+  }
+ ],
+ "vents": [
+  {
+   "zone": "amplifier",
+   "x0": 71.94500000000001,
+   "x1": 74.14500000000001,
+   "y0": 13.0,
+   "y1": 53.8,
+   "index": 0,
+   "area": 89.7600000000001
+  },
+  {
+   "zone": "amplifier",
+   "x0": 77.94500000000001,
+   "x1": 80.14500000000001,
+   "y0": 13.0,
+   "y1": 53.8,
+   "index": 1,
+   "area": 89.7600000000001
+  },
+  {
+   "zone": "amplifier",
+   "x0": 83.94500000000001,
+   "x1": 86.14500000000001,
+   "y0": 13.0,
+   "y1": 53.8,
+   "index": 2,
+   "area": 89.7600000000001
+  },
+  {
+   "zone": "amplifier",
+   "x0": 89.94500000000001,
+   "x1": 92.14500000000001,
+   "y0": 13.0,
+   "y1": 53.8,
+   "index": 3,
+   "area": 89.7600000000001
+  },
+  {
+   "zone": "amplifier",
+   "x0": 95.94500000000001,
+   "x1": 98.14500000000001,
+   "y0": 13.0,
+   "y1": 53.8,
+   "index": 4,
+   "area": 89.7600000000001
+  },
+  {
+   "zone": "amplifier",
+   "x0": 101.94500000000001,
+   "x1": 104.14500000000001,
+   "y0": 13.0,
+   "y1": 53.8,
+   "index": 5,
+   "area": 89.7600000000001
+  },
+  {
+   "zone": "amplifier",
+   "x0": 107.94500000000001,
+   "x1": 110.14500000000001,
+   "y0": 13.0,
+   "y1": 53.8,
+   "index": 6,
+   "area": 89.7600000000001
+  },
+  {
+   "zone": "amplifier",
+   "x0": 113.94500000000001,
+   "x1": 116.14500000000001,
+   "y0": 13.0,
+   "y1": 53.8,
+   "index": 7,
+   "area": 89.7600000000001
+  },
+  {
+   "zone": "amplifier",
+   "x0": 119.94500000000001,
+   "x1": 122.14500000000001,
+   "y0": 13.0,
+   "y1": 53.8,
+   "index": 8,
+   "area": 89.7600000000001
+  },
+  {
+   "zone": "amplifier",
+   "x0": 125.94500000000001,
+   "x1": 128.145,
+   "y0": 24.8515,
+   "y1": 53.8,
+   "index": 9,
+   "area": 63.68670000000007
+  },
+  {
+   "zone": "amplifier",
+   "x0": 131.945,
+   "x1": 134.14499999999998,
+   "y0": 24.8515,
+   "y1": 53.8,
+   "index": 10,
+   "area": 63.68669999999966
+  },
+  {
+   "zone": "amplifier",
+   "x0": 137.945,
+   "x1": 140.14499999999998,
+   "y0": 24.8515,
+   "y1": 53.8,
+   "index": 11,
+   "area": 63.68669999999966
+  },
+  {
+   "zone": "U3",
+   "x0": 24.435000000000002,
+   "x1": 26.635,
+   "y0": 82.645,
+   "y1": 96.425,
+   "index": 12,
+   "area": 30.315999999999992
+  },
+  {
+   "zone": "U3",
+   "x0": 29.435000000000002,
+   "x1": 31.635,
+   "y0": 82.645,
+   "y1": 96.425,
+   "index": 13,
+   "area": 30.315999999999992
+  },
+  {
+   "zone": "U3",
+   "x0": 34.435,
+   "x1": 36.635000000000005,
+   "y0": 82.645,
+   "y1": 96.425,
+   "index": 14,
+   "area": 30.31600000000004
+  },
+  {
+   "zone": "Q2",
+   "x0": 82.915,
+   "x1": 85.11500000000001,
+   "y0": 68.475,
+   "y1": 82.175,
+   "index": 15,
+   "area": 30.140000000000047
+  },
+  {
+   "zone": "Q2",
+   "x0": 87.165,
+   "x1": 89.36500000000001,
+   "y0": 68.475,
+   "y1": 82.175,
+   "index": 16,
+   "area": 30.140000000000047
+  },
+  {
+   "zone": "Q2",
+   "x0": 91.41499999999999,
+   "x1": 93.615,
+   "y0": 68.475,
+   "y1": 82.175,
+   "index": 17,
+   "area": 30.140000000000047
+  }
+ ],
+ "bridges": [
+  {
+   "name": "lid screw NW counterbore roof, layer 1 (two bridges beside the slot)",
+   "box": [
+    -7.65,
+    -1.1500000000000004,
+    -7.65,
+    -1.1500000000000004,
+    4.99,
+    5.01
+   ],
+   "span": 5.54
+  },
+  {
+   "name": "lid screw NW counterbore roof, layer 2 (closes the slot to the square hole)",
+   "box": [
+    -7.65,
+    -1.1500000000000004,
+    -7.65,
+    -1.1500000000000004,
+    4.79,
+    4.81
+   ],
+   "span": 3.4
+  },
+  {
+   "name": "lid screw NE counterbore roof, layer 1 (two bridges beside the slot)",
+   "box": [
+    151.15,
+    157.65,
+    -7.65,
+    -1.1500000000000004,
+    4.99,
+    5.01
+   ],
+   "span": 5.54
+  },
+  {
+   "name": "lid screw NE counterbore roof, layer 2 (closes the slot to the square hole)",
+   "box": [
+    151.15,
+    157.65,
+    -7.65,
+    -1.1500000000000004,
+    4.79,
+    4.81
+   ],
+   "span": 3.4
+  },
+  {
+   "name": "lid screw SW counterbore roof, layer 1 (two bridges beside the slot)",
+   "box": [
+    -7.65,
+    -1.1500000000000004,
+    101.15,
+    107.65,
+    4.99,
+    5.01
+   ],
+   "span": 5.54
+  },
+  {
+   "name": "lid screw SW counterbore roof, layer 2 (closes the slot to the square hole)",
+   "box": [
+    -7.65,
+    -1.1500000000000004,
+    101.15,
+    107.65,
+    4.79,
+    4.81
+   ],
+   "span": 3.4
+  },
+  {
+   "name": "lid screw SE counterbore roof, layer 1 (two bridges beside the slot)",
+   "box": [
+    151.15,
+    157.65,
+    101.15,
+    107.65,
+    4.99,
+    5.01
+   ],
+   "span": 5.54
+  },
+  {
+   "name": "lid screw SE counterbore roof, layer 2 (closes the slot to the square hole)",
+   "box": [
+    151.15,
+    157.65,
+    101.15,
+    107.65,
+    4.79,
+    4.81
+   ],
+   "span": 3.4
+  },
+  {
+   "name": "label '12V IN' recess roof (bridges one stroke width)",
+   "box": [
+    1.95,
+    17.1208,
+    72.8374,
+    77.0226,
+    36.42,
+    36.44
+   ],
+   "span": null
+  },
+  {
+   "name": "label 'SOUND USB' recess roof (bridges one stroke width)",
+   "box": [
+    1.95,
+    33.162099999999995,
+    18.2185,
+    22.4215,
+    36.42,
+    36.44
+   ],
+   "span": null
+  },
+  {
+   "name": "label 'PICO USB' recess roof (bridges one stroke width)",
+   "box": [
+    1.95,
+    26.0278,
+    55.048500000000004,
+    59.2515,
+    36.42,
+    36.44
+   ],
+   "span": null
+  },
+  {
+   "name": "label '12V IN' recess roof (bridges one stroke width)",
+   "box": [
+    11.8774,
+    16.0626,
+    82.8792,
+    98.05,
+    36.42,
+    36.44
+   ],
+   "span": null
+  },
+  {
+   "name": "label 'UV OUT' recess roof (bridges one stroke width)",
+   "box": [
+    67.7485,
+    71.9515,
+    77.1511,
+    98.05,
+    36.42,
+    36.44
+   ],
+   "span": null
+  },
+  {
+   "name": "label 'SPEAKER' recess roof (bridges one stroke width)",
+   "box": [
+    74.6532,
+    96.79679999999999,
+    93.8477,
+    98.05,
+    36.42,
+    36.44
+   ],
+   "span": null
+  },
+  {
+   "name": "label 'BUTTON' recess roof (bridges one stroke width)",
+   "box": [
+    99.4985,
+    103.7015,
+    75.5307,
+    98.05,
+    36.42,
+    36.44
+   ],
+   "span": null
+  },
+  {
+   "name": "label 'RING 1' recess roof (bridges one stroke width)",
+   "box": [
+    117.27890000000001,
+    121.4811,
+    81.5194,
+    98.05,
+    36.42,
+    36.44
+   ],
+   "span": null
+  },
+  {
+   "name": "label 'RING 2' recess roof (bridges one stroke width)",
+   "box": [
+    133.1538,
+    137.3562,
+    80.5789,
+    98.05,
+    36.42,
+    36.44
+   ],
+   "span": null
+  },
+  {
+   "name": "label 'VOLUME' recess roof (bridges one stroke width)",
+   "box": [
+    125.8129,
+    148.05,
+    17.6985,
+    21.901500000000002,
+    36.42,
+    36.44
+   ],
+   "span": null
+  },
+  {
+   "name": "label 'AUX' recess roof (bridges one stroke width)",
+   "box": [
+    46.1255,
+    50.299499999999995,
+    85.91250000000001,
+    98.05,
+    36.42,
+    36.44
+   ],
+   "span": null
+  },
+  {
+   "name": "label 'STAFF' recess roof (bridges one stroke width)",
+   "box": [
+    51.651700000000005,
+    66.6083,
+    56.532700000000006,
+    60.735,
+    36.42,
+    36.44
+   ],
+   "span": null
+  },
+  {
+   "name": "label 'PWR' recess roof (bridges one stroke width)",
+   "box": [
+    133.0051,
+    145.12490000000003,
+    57.256,
+    61.39,
+    36.42,
+    36.44
+   ],
+   "span": null
+  }
+ ],
+ "vent_area": 1180.2681000000005,
+ "labels_in_mesh": true,
+ "mock_primitives": [
+  {
+   "name": "board",
+   "group": "board"
+  },
+  {
+   "name": "U2",
+   "group": "part"
+  },
+  {
+   "name": "U2 USB socket",
+   "group": "part"
+  },
+  {
+   "name": "U2 USB plug tongue",
+   "group": "plug"
+  },
+  {
+   "name": "U2 USB plug body and cable",
+   "group": "plug"
+  },
+  {
+   "name": "U1",
+   "group": "part"
+  },
+  {
+   "name": "U1 USB socket",
+   "group": "part"
+  },
+  {
+   "name": "U1 USB plug tongue",
+   "group": "plug"
+  },
+  {
+   "name": "U1 USB plug body and cable",
+   "group": "plug"
+  },
+  {
+   "name": "R5",
+   "group": "part"
+  },
+  {
+   "name": "R6",
+   "group": "part"
+  },
+  {
+   "name": "J3",
+   "group": "part"
+  },
+  {
+   "name": "J2",
+   "group": "part"
+  },
+  {
+   "name": "J10",
+   "group": "part"
+  },
+  {
+   "name": "D3",
+   "group": "part"
+  },
+  {
+   "name": "R22",
+   "group": "part"
+  },
+  {
+   "name": "R19",
+   "group": "part"
+  },
+  {
+   "name": "R20",
+   "group": "part"
+  },
+  {
+   "name": "R21",
+   "group": "part"
+  },
+  {
+   "name": "R4",
+   "group": "part"
+  },
+  {
+   "name": "R1",
+   "group": "part"
+  },
+  {
+   "name": "R2",
+   "group": "part"
+  },
+  {
+   "name": "R3",
+   "group": "part"
+  },
+  {
+   "name": "SW2",
+   "group": "part"
+  },
+  {
+   "name": "J8",
+   "group": "part"
+  },
+  {
+   "name": "R28",
+   "group": "part"
+  },
+  {
+   "name": "D6",
+   "group": "part"
+  },
+  {
+   "name": "SW1",
+   "group": "part"
+  },
+  {
+   "name": "J9",
+   "group": "part"
+  },
+  {
+   "name": "J1",
+   "group": "part"
+  },
+  {
+   "name": "J1 barrel plug body and cable",
+   "group": "plug"
+  },
+  {
+   "name": "J1 barrel plug sleeve",
+   "group": "plug"
+  },
+  {
+   "name": "F1",
+   "group": "part"
+  },
+  {
+   "name": "Q1",
+   "group": "part"
+  },
+  {
+   "name": "D1",
+   "group": "part"
+  },
+  {
+   "name": "R23",
+   "group": "part"
+  },
+  {
+   "name": "C1",
+   "group": "part"
+  },
+  {
+   "name": "C5",
+   "group": "part"
+  },
+  {
+   "name": "U3",
+   "group": "part"
+  },
+  {
+   "name": "J1B",
+   "group": "part"
+  },
+  {
+   "name": "J1B wires",
+   "group": "plug"
+  },
+  {
+   "name": "C2",
+   "group": "part"
+  },
+  {
+   "name": "R29",
+   "group": "part"
+  },
+  {
+   "name": "TP1",
+   "group": "part"
+  },
+  {
+   "name": "TP2",
+   "group": "part"
+  },
+  {
+   "name": "TP4",
+   "group": "part"
+  },
+  {
+   "name": "J7",
+   "group": "part"
+  },
+  {
+   "name": "J7 barrel plug body and cable",
+   "group": "plug"
+  },
+  {
+   "name": "J7 barrel plug sleeve",
+   "group": "plug"
+  },
+  {
+   "name": "F2",
+   "group": "part"
+  },
+  {
+   "name": "Q3",
+   "group": "part"
+  },
+  {
+   "name": "D2",
+   "group": "part"
+  },
+  {
+   "name": "R24",
+   "group": "part"
+  },
+  {
+   "name": "D4",
+   "group": "part"
+  },
+  {
+   "name": "Q2",
+   "group": "part"
+  },
+  {
+   "name": "R18",
+   "group": "part"
+  },
+  {
+   "name": "R13",
+   "group": "part"
+  },
+  {
+   "name": "J11",
+   "group": "part"
+  },
+  {
+   "name": "J11 plug nose",
+   "group": "plug"
+  },
+  {
+   "name": "J11 plug body",
+   "group": "plug"
+  },
+  {
+   "name": "J11 cable",
+   "group": "plug"
+  },
+  {
+   "name": "J4",
+   "group": "part"
+  },
+  {
+   "name": "J4 plug nose",
+   "group": "plug"
+  },
+  {
+   "name": "J4 plug body",
+   "group": "plug"
+  },
+  {
+   "name": "J4 cable",
+   "group": "plug"
+  },
+  {
+   "name": "J5",
+   "group": "part"
+  },
+  {
+   "name": "J5 plug nose",
+   "group": "plug"
+  },
+  {
+   "name": "J5 plug body",
+   "group": "plug"
+  },
+  {
+   "name": "J5 cable",
+   "group": "plug"
+  },
+  {
+   "name": "J6",
+   "group": "part"
+  },
+  {
+   "name": "J6 plug nose",
+   "group": "plug"
+  },
+  {
+   "name": "J6 plug body",
+   "group": "plug"
+  },
+  {
+   "name": "J6 cable",
+   "group": "plug"
+  },
+  {
+   "name": "R12",
+   "group": "part"
+  },
+  {
+   "name": "R27",
+   "group": "part"
+  },
+  {
+   "name": "R26",
+   "group": "part"
+  },
+  {
+   "name": "D5",
+   "group": "part"
+  },
+  {
+   "name": "C4",
+   "group": "part"
+  },
+  {
+   "name": "TP3",
+   "group": "part"
+  },
+  {
+   "name": "R17",
+   "group": "part"
+  },
+  {
+   "name": "R16",
+   "group": "part"
+  },
+  {
+   "name": "C3",
+   "group": "part"
+  },
+  {
+   "name": "U4",
+   "group": "part"
+  },
+  {
+   "name": "R14",
+   "group": "part"
+  },
+  {
+   "name": "R10",
+   "group": "part"
+  },
+  {
+   "name": "R15",
+   "group": "part"
+  },
+  {
+   "name": "R11",
+   "group": "part"
+  },
+  {
+   "name": "LED1",
+   "group": "part"
+  },
+  {
+   "name": "R25",
+   "group": "part"
+  },
+  {
+   "name": "AUX cable (inside end, on the board)",
+   "group": "plug"
+  },
+  {
+   "name": "AUX cable",
+   "group": "plug"
+  },
+  {
+   "name": "amplifier",
+   "group": "amp"
+  },
+  {
+   "name": "standoff H5",
+   "group": "standoff"
+  },
+  {
+   "name": "standoff H6",
+   "group": "standoff"
+  },
+  {
+   "name": "standoff H7",
+   "group": "standoff"
+  },
+  {
+   "name": "standoff H8",
+   "group": "standoff"
+  },
+  {
+   "name": "volume bushing",
+   "group": "shaft"
+  },
+  {
+   "name": "volume shaft",
+   "group": "shaft"
+  }
+ ],
+ "stl_frames": {
+  "tray.stl": [
+   [
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    -10.0
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ]
+  ],
+  "lid.stl": [
+   [
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    -1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    -1,
+    37.03
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ]
+  ],
+  "board_mock.stl": [
+   [
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ]
+  ]
+ },
+ "stl_summary": {
+  "tray.stl": {
+   "triangles": 6246,
+   "vertices": 3117,
+   "edges_not_2": 0,
+   "zero_area": 0,
+   "volume": 54402.30893301844,
+   "bbox_min": [
+    -17.9,
+    -109.9,
+    0.0
+   ],
+   "bbox_max": [
+    167.9,
+    17.9,
+    10.0
+   ]
+  },
+  "lid.stl": {
+   "triangles": 11774,
+   "vertices": 5841,
+   "edges_not_2": 0,
+   "zero_area": 0,
+   "volume": 82049.48996545622,
+   "bbox_min": [
+    -9.9,
+    -9.9,
+    0.0
+   ],
+   "bbox_max": [
+    159.9,
+    109.9,
+    37.03
+   ]
+  },
+  "board_mock.stl": {
+   "triangles": 3494,
+   "vertices": 1743,
+   "edges_not_2": 0,
+   "zero_area": 0,
+   "volume": 212376.58772835703,
+   "bbox_min": [
+    -17.9,
+    -117.9,
+    -1.6
+   ],
+   "bbox_max": [
+    162.08,
+    0.0,
+    32.13
+   ]
+  }
+ },
+ "placement_revision": "B.5"
+}

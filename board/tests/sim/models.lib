@@ -1,0 +1,216 @@
+* =============================================================================
+* MagicMillipod carrier rev B.5: device and outside-world models for ngspice
+* (KiCad 10.0.9's bundled libngspice, ngspice-45.2).
+*
+* Written from datasheet figures, NOT from vendor SPICE downloads. Every number
+* carries its source. Tags:
+*   DS   = the figure as recorded in this project: design/parts_mechanical.md (PM),
+*          design/decisions.md (DEC) or the constants of tests/numbers/test_numbers.py
+*          (TN, which cites the datasheet table it was read from).
+*   FIT  = solved by tests/sim so that the model reproduces the DS figures named;
+*          run_sim.py's "M" self-tests re-check every one of them on every run.
+*   ASSUMED = not in any datasheet this project read (listed in RESULTS.md).
+*
+* run_sim.py reads this file and pastes it into every netlist (no .include, because
+* the project path contains a space). Temperatures: tnom = 25 C, as the datasheets: every
+* fitted figure is met at 25 C (self-tests M.xx). Schottky diodes: eg 0.69 eV, xti 2,
+* the usual SPICE Schottky values (ASSUMED; they only set how VF moves with temperature).
+* =============================================================================
+
+* ---------------------------------------------------------------------------
+* IRF4905 P-MOSFET (Q1, Q3). Infineon IRF4905PbF rev 2.2 (TN PF_*, PM 6e)
+*   vto   -4.0     DS: VGS(th) -2.0 to -4.0 V; the MAXIMUM magnitude is used so the
+*                  on-state is never better than the worst part (advisor's rule)
+*   ksubthres 0.04 ASSUMED: ngspice's default 0.1 V subthreshold smoothing would put
+*                  |VGS| at 250 uA (the datasheet's VGS(th) test) at 3.7 V; 0.04 puts it
+*                  at 3.92 V, near vto (self-test M.10). No effect on the on-state.
+*                  Smaller values overflow ngspice's exp() once |VGS - vto| passes about
+*                  700 x ksubthres (14 V at 0.02), and a fault case (D1 missing, 24 V in)
+*                  puts 25 V on this gate; 0.04 is good to 30 V
+*   kp/rd 17.39 / 0.010   FIT: RDS(on) 0.020 ohm max at VGS -10 V, ID -38 A.
+*                  The split between channel and rd is ASSUMED (half each); the
+*                  datasheet gives only this one row
+*   mu/texp0 -1.47/1.47   FIT: (T/298)^1.47 matches Fig. 4 normalised RDS(on):
+*                  1.18 at 60 C, 1.40 at 100 C, 1.82 at 175 C (TN PF_K)
+*   cgs 2760p      DS: Ciss 3400 pF - Crss 640 pF (typical, VDS -25 V)
+*   cgdmin/cgdmax/a 300p/4000p/0.1662  cgdmin, cgdmax ASSUMED; a FIT so Cgd = Crss
+*                  = 640 pF at 25 V (typical)
+*   cjo 4320p vj 0.8 m 0.5   Coss 1400 pF typical at 25 V is ASSUMED (from memory;
+*                  not in the project files): Cds(25 V) = 1400 - 640 = 760 pF
+*   is 1e-11 n 1 (ASSUMED) and rb 0.0218  FIT: body diode VSD 1.6 V max at 38 A (TN PF_VSD)
+*   bv 55          DS: V(BR)DSS -55 V
+* ---------------------------------------------------------------------------
+.model IRF4905 vdmos(pchan vto=-4.0 ksubthres=0.04 kp=17.39 rd=0.010 tnom=25 mu=-1.47 texp0=1.47
++ cgs=2760p cgdmin=300p cgdmax=4000p a=0.1662 cjo=4320p vj=0.8 m=0.5
++ is=1e-11 n=1 rb=0.0218 bv=55 ibv=250u)
+
+* ---------------------------------------------------------------------------
+* IRLZ44N N-MOSFET (Q2). Infineon IRLZ44NPbF rev 2.1 (TN NF_*, PM 6e)
+*   vto   2.0      DS: VGS(th) 1.0 to 2.0 V; the MAXIMUM is used for the on-state.
+*                  Off-state checks are judged on the gate voltage against the
+*                  1.0 V MINIMUM, never on this model's drain current
+*   ksubthres 0.02 ASSUMED: with ngspice's default 0.1, VGS at 250 uA (the datasheet
+*                  VGS(th) test) is 1.70 V; with 0.02 it is 1.97 V (self-test M.05).
+*                  Good to VGS 16 V (the absolute maximum); above that ngspice's exp()
+*                  overflows and the run is an ERROR, never a silent pass
+*   kp/rd 22.43 / 0.00891  FIT: RDS(on) max 0.025 ohm at VGS 5 V, ID 25 A AND
+*                  0.035 ohm at VGS 4 V, ID 21 A (both rows met exactly; the model
+*                  then gives 0.0146 ohm at 10 V, inside the 0.022 ohm maximum)
+*   mu/texp0 -1.93/1.93   FIT: (T/298)^1.93 matches Fig. 4: 1.22 at 60 C, 1.50 at
+*                  100 C, 2.20 at 175 C (TN NF_K)
+*   cgs 1550p      DS: Ciss 1700 pF - Crss 150 pF (typical, VDS 25 V)
+*   cgdmin/cgdmax/a 100p/1500p/0.4344  cgdmin, cgdmax ASSUMED; a FIT so Cgd = Crss
+*                  = 150 pF at 25 V. Gate charge is checked against Qg 48 nC and
+*                  Qgd 25 nC maximum (TN NF_QG, NF_QGD) by self-tests M.06, M.07
+*   cjo 1420p      Coss 400 pF typical at 25 V is ASSUMED (from memory; TN has only
+*                  Ciss and Crss): Cds(25 V) = 400 - 150 = 250 pF
+*   is 1e-11 n 1 (ASSUMED), rb 0.0218 (ASSUMED: same body-diode shape as the IRF4905)
+*   bv 55          DS: V(BR)DSS 55 V
+* ---------------------------------------------------------------------------
+.model IRLZ44N vdmos(vto=2.0 ksubthres=0.02 kp=22.43 rd=0.00891 tnom=25 mu=-1.93 texp0=1.93
++ cgs=1550p cgdmin=100p cgdmax=1500p a=0.4344 cjo=1420p vj=0.8 m=0.5
++ is=1e-11 n=1 rb=0.0218 bv=55 ibv=250u)
+
+* ---------------------------------------------------------------------------
+* 1N5819 Schottky (D3), with its reverse leakage as a separate element.
+*   is 7.6e-7 n 1.05 rs 0.22  FIT to VF max 0.34 V at 0.1 A (TN D3_VF_0A1) and
+*                  0.60 V at 1 A (ASSUMED: onsemi table, from memory). n is fixed
+*                  at 1.05 (ASSUMED, normal for a Schottky) so the diode equation
+*                  itself leaks under 1 uA and the leakage below is what counts
+*   bv 40          DS: VRRM 40 V
+*   ileak          the reverse current at a few volts, set per check:
+*                  40 uA typical 25 C, 0.6 mA typical 75 C (TN, ASSUMED readings of
+*                  Fig. 9 at 5 V), 1 mA = the table maximum at 40 V, 25 C (TN)
+*                  It flows only when the diode is reverse biased by more than ~0.5 V.
+* ---------------------------------------------------------------------------
+.model D1N5819_J D(is=7.6e-7 n=1.05 rs=0.22 bv=40 ibv=1m cjo=110p tnom=25 eg=0.69 xti=2)
+.subckt D1N5819 a k params: ileak=40u
+D1 a k D1N5819_J
+Bleak k a I={ileak}*0.5*(1+tanh((V(k,a)-0.3)/0.1))
+.ends D1N5819
+
+* ---------------------------------------------------------------------------
+* SB560 Schottky (D4). Vishay SB520-SB560 (TN SB560_*)
+*   VF max 0.65 V at 5 A (DS). n 1.0 and rs 0.03 ASSUMED; is FIT to that point.
+*   bv 60 (DS VRRM).
+* ---------------------------------------------------------------------------
+.model DSB560 D(is=1.77e-8 n=1.0 rs=0.03 bv=60 ibv=0.5m cjo=500p tnom=25 eg=0.69 xti=2)
+
+* ---------------------------------------------------------------------------
+* BAT85 small-signal Schottky (D5, D6). Vishay BAT85S (PM 6m, TN D5_VF)
+*   is 7.2e-9 n 1.0 rs 3.75  FIT (least squares) to the MAXIMUM VF table:
+*                  0.24 V at 0.1 mA, 0.32 V at 1 mA, 0.40 V at 10 mA, 0.50 V at
+*                  30 mA, 0.80 V at 100 mA (model within 12 mV of every row)
+*   cjo 10p        DS: 10 pF max at VR 1 V;  bv 30: DS VR 30 V
+*   ileak          reverse leakage, set per check: 2 uA = the datasheet maximum
+*                  (25 V, 25 C); 20 uA = the pessimistic warm-box budget used by the
+*                  hand calculation (TN D5_IR_BUDGET)
+* ---------------------------------------------------------------------------
+.model BAT85_J D(is=7.2e-9 n=1.0 rs=3.75 bv=30 ibv=10u cjo=10p tnom=25 eg=0.69 xti=2)
+.subckt BAT85 a k params: ileak=2u
+D1 a k BAT85_J
+Bleak k a I={ileak}*0.5*(1+tanh((V(k,a)-0.3)/0.1))
+.ends BAT85
+
+* ---------------------------------------------------------------------------
+* 12 V zener, 0.5 W (D1, D2), taken as the BZX55C12 (PM 6i; TN ZENER_*)
+*   bv 12 ibv 5m   DS: Vz 11.4 to 12.7 V at 5 mA; the nominal 12 V is used
+*   nbv 3.4        ASSUMED soft knee: 0.4 V below Vz at about 50 uA (the same
+*                  assumption as TN ZENER_EXPECT_MIN). It gives 17.5 ohm dynamic
+*                  resistance at 5 mA and still blocks (under 0.1 uA) at 9.1 V (DS)
+*   is/n/rs        ASSUMED forward: 1.0 V at 200 mA, inside the 1.5 V maximum (DS)
+* ---------------------------------------------------------------------------
+.model DZ12 D(is=1e-14 n=1 rs=1 bv=12 ibv=5m nbv=3.4 cjo=50p tnom=25)
+
+* ---------------------------------------------------------------------------
+* LED1 "green LED": no part number exists. ASSUMED: 2.0 V at 1 mA, n = 2.
+* ---------------------------------------------------------------------------
+.model DLED_GREEN D(is=1.5e-20 n=2 rs=10 tnom=25)
+
+* ---------------------------------------------------------------------------
+* Bourns MF-R polymer fuses as plain resistors (no trip model).
+*   MF-R300 (F1): r 0.035 ohm typical = ASSUMED midpoint of the initial resistance
+*                 0.020 min and 0.05 max (TN FUSE_RMIN, FUSE_RMAX). Checks that copy
+*                 a hand-calculation corner override it (0.020 or 0.08 = R1max).
+*   MF-R500 (F2): r 0.03 ohm typical ASSUMED (TN gives only R1max 0.05).
+* ---------------------------------------------------------------------------
+.subckt MFR300 1 2 params: r=0.035
+R1 1 2 {r}
+.ends MFR300
+.subckt MFR500 1 2 params: r=0.03
+R1 1 2 {r}
+.ends MFR500
+
+* ---------------------------------------------------------------------------
+* Capacitor ESR (series resistance put in every capacitor by run_sim.py)
+*   470 uF 35 V electrolytic (C1): 0.07 ohm = the hand calculation's own figure
+*                 (RESULTS.md section 16: "C1's own resistance about 0.07")
+*   22 uF 50 V electrolytic (C5): 0.5 ohm ASSUMED (small general-purpose can)
+*   470 uF 16 V general purpose (C2): 0.1 ohm = TN C2_ESR_LOW
+*   100 nF 50 V ceramic (C3, C4): 0.02 ohm ASSUMED
+*   amplifier board's own input capacitance (outside world, run_sim.py):
+*                 1000 uF ASSUMED (as RESULTS.md section 16), 0.07 ohm ASSUMED
+* ---------------------------------------------------------------------------
+.param ESR_ELEC_470U_35V=0.07 ESR_ELEC_22U_50V=0.5 ESR_ELEC_470U_16V=0.1 ESR_CER_100N=0.02
+
+* ---------------------------------------------------------------------------
+* 74AHCT125 one channel (U4), output = its own VCC pin through an output resistance.
+*   rh 87.5 ohm   DS: VOH min 3.8 V at IOH -8 mA, VCC 4.5 V  -> (4.5-3.8)/8 mA (TN)
+*   rl 55 ohm     DS: VOL max 0.44 V at IOL 8 mA            -> 0.44/8 mA     (TN)
+*   vth 1.4 V     ASSUMED switching point; the datasheet guarantees only VIL 0.8 V
+*                 and VIH 2.0 V (TN U4_VIL, U4_VIH)
+*   The high side draws its current from the VCC pin, so a dead +5V rail is loaded
+*   exactly as the hand calculation's upper bound (output = supply).
+* ---------------------------------------------------------------------------
+.subckt AHCT125_CH a y vcc gnd params: rh=87.5 rl=55 vth=1.4
+Bs s 0 V=0.5*(1+tanh((V(a,gnd)-{vth})/0.05))
+BH vcc y I=V(s)*V(vcc,y)/{rh}
+BL y gnd I=(1-V(s))*V(y,gnd)/{rl}
+.ends AHCT125_CH
+
+* ---------------------------------------------------------------------------
+* U3 5 V regulator, Murata OKI-78SR-5/1.5 (PM 4, TN REG_*), behavioural:
+*   vset 5.0 V (DS 4.8 to 5.2 V), ilim 2.5 A (DS current-limit inception min),
+*   vmin 7 V (DS minimum input), eff 0.85 (TN REG_EFF_LIGHT, ASSUMED).
+*   Sources current only (cannot sink: ASSUMED). Below its minimum input it is
+*   OPEN: an unpowered regulator neither loads nor feeds the 5 V rail (ASSUMED,
+*   the same as the hand calculation). It has no reverse-polarity model (DS: none).
+*   Built from smooth functions (softplus and tanh) so Newton converges:
+*   x = (vset x on) - vout; I = on x ilim x tanh(softplus(x) / (rout x ilim)),
+*   softplus(x) = k (max(x/k, 0) + ln(1 + exp(-|x/k|))), k = 1 mV, rout = 0.05 ohm
+*   (ASSUMED: 25 mV droop at 0.5 A, inside the 4.8 to 5.2 V band).
+* ---------------------------------------------------------------------------
+.subckt OKI78SR5 vin gnd vout params: vset=5.0 ilim=2.5 eff=0.85 vmin=7 rout=0.05 k=1m
+Bon on 0 V=0.5*(1+tanh((V(vin,gnd)-{vmin})/0.25))
+Bx x 0 V=({vset}*V(on)-V(vout,gnd))/{k}
+Bsp sp 0 V={k}*(max(V(x),0)+ln(1+exp(-abs(V(x)))))
+Biout io 0 V=V(on)*{ilim}*tanh(V(sp)/({rout}*{ilim}))
+Bout gnd vout I=V(io)
+Bin vin gnd I=V(vout,gnd)*V(io)/({eff}*max(V(vin,gnd),1))
+.ends OKI78SR5
+
+* ---------------------------------------------------------------------------
+* Raspberry Pi Pico / Pico 2 GPIO (PM 7, 8; TN RP_*, P2_*). run_sim.py builds the
+* pin from these figures: driven = a resistance to its own 3.3 V rail or to ground;
+* input = optional pull-up / pull-down, 1 uA leakage, and the RP2350-E9 erratum.
+*   PICO_RH 170 ohm   derived (3.3 - VOH 2.62 V) / 4 mA default drive (TN RP_ROUT_HIGH)
+*   PICO_RL 125 ohm   derived VOL 0.5 V / 4 mA (TN RP_ROUT_LOW)
+*   pull-up 50k to 80k (RP2040), 32k to 86k (RP2350); pull-down 50k to 80k, 36k to 113k
+*   leakage 1 uA max (both chips)
+* RP2350-E9 erratum, two models:
+*   pessimistic: a constant 120 uA out of the pin ("typically around 120 uA", PM 8)
+*   curve: PM 8's reading of datasheet Fig. 153 (typical chip, Schmitt on): nothing
+*          below 1.2 V, 115 uA peak at 1.3 V, back to nothing by about 2.45 V
+* ---------------------------------------------------------------------------
+.param PICO_RH=170 PICO_RL=125
+.subckt RP2350_E9_CONST pin gnd params: i=120u
+I1 gnd pin DC {i}
+.ends RP2350_E9_CONST
+.subckt RP2350_E9_CURVE pin gnd
+B1 gnd pin I=pwl(V(pin,gnd), -1,0, 1.2,0, 1.3,115u, 2.45,0, 6,0)
+.ends RP2350_E9_CURVE
+
+* ---------------------------------------------------------------------------
+* Switch models for buttons in transients (100 ohm cable + contact, TN BUTTON_R)
+* ---------------------------------------------------------------------------
+.model SW_BTN sw(vt=0.5 vh=0 ron=100 roff=1e12)

@@ -1,0 +1,30 @@
+--- button/ExitRoomState.cpp
++++ mutant/ExitRoomState.cpp
+@@ -9,6 +9,7 @@
+ {
+     Serial.println("[ExitRoom] Entered");
+     _enterTime = TimeManager::Instance().GetTime();
++    _lastRepeatTime = _enterTime;
+     NeoPixels.Ring1Fade(255, 0, 0, 0.0f);
+     NeoPixels.Ring2Fade(255, 255, 255, 0.0f);
+     NeoPixels.Ring3Fade(255, 0, 0, 0.0f);
+@@ -26,6 +27,11 @@
+ void ExitRoomState::OnStateUpdate()
+ {
+     double now = TimeManager::Instance().GetTime();
++    if (now - _lastRepeatTime >= 10.0)
++    {
++        _lastRepeatTime = now;
++        AdafruitAudio::Instance().PlayTrack(2);
++    }
+ 
+     float t = (float)((now - _enterTime) / FADE_DURATION);
+     if (t > 1.0f) t = 1.0f;
+--- button/ExitRoomState.hpp
++++ mutant/ExitRoomState.hpp
+@@ -19,4 +19,5 @@
+     static constexpr double DURATION        = 10.0;
+     static constexpr float  FADE_DURATION   = 5.0f;
+     double _enterTime       = 0.0;
++    double _lastRepeatTime  = 0.0;
+ };

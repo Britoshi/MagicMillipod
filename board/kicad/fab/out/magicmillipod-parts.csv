@@ -1,0 +1,36 @@
+Reference,Value,Footprint,Quantity
+C1,470 uF 35V electrolytic,MagicMillipod:CP_Radial_D10.0mm_P5.08mm,1
+C2,470 uF 16V general-purpose electrolytic,MagicMillipod:CP_Radial_D10.0mm_P5.08mm,1
+"C3, C4",100 nF 50V,MagicMillipod:C_Disc_D6.0mm_W3.2mm_P5.08mm,2
+C5,22 uF 50V electrolytic,MagicMillipod:CP_Radial_D6.3mm_P2.54mm,1
+"D1, D2","12V zener, 0.5 W",Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,2
+D3,1N5819 Schottky,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,1
+D4,SB560 Schottky,Diode_THT:D_DO-201AD_P15.24mm_Horizontal,1
+"D5, D6",BAT85,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,2
+F1,"Resettable PTC fuse, 3 A hold, rated 30V or more",MagicMillipod:Fuse_PTC_Radial_P5.08mm_L12.0mm_W3.0mm,1
+F2,"Resettable PTC fuse, 5 A hold (placeholder), rated 30V or more",MagicMillipod:Fuse_PTC_Radial_P5.08mm_P10.16mm_L17.6mm_W4.0mm,1
+J1,"DC barrel jack 5.5 x 2.1 mm, centre positive",MagicMillipod:BarrelJack_Wuerth_694106301002,1
+"J1B, J2",Screw terminal 2-pin 5.08 mm,"MagicMillipod:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal_Drill1.5mm",2
+J3,JST-XH 3-pin,MagicMillipod:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical_Drill1.15mm,1
+J4,Pluggable terminal block 4-pin 3.81 mm,MagicMillipod:TerminalBlock_Wuerth_691322310004_1x04_P3.81mm_Horizontal,1
+"J5, J6",Pluggable terminal block 3-pin 3.81 mm,MagicMillipod:TerminalBlock_Wuerth_691322310003_1x03_P3.81mm_Horizontal,2
+J7,"DC barrel jack 5.5 x 2.5 mm, centre positive (Wurth 694108301002)",MagicMillipod:BarrelJack_Wuerth_694108301002,1
+J8,JST-XH 2-pin,MagicMillipod:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical_Drill1.15mm,1
+J10,Screw terminal 2-pin 5.08 mm,"MagicMillipod:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal_Pin1Right_Drill1.5mm",1
+J11,Pluggable terminal block 2-pin 3.81 mm,MagicMillipod:TerminalBlock_Wuerth_691322310002_1x02_P3.81mm_Horizontal,1
+LED1,green LED,LED_THT:LED_D5.0mm,1
+"Q1, Q3",IRF4905 P-MOSFET,MagicMillipod:TO-220-3_Vertical_Drill1.4mm,2
+Q2,IRLZ44N N-MOSFET,MagicMillipod:TO-220-3_Vertical_Drill1.4mm,1
+"R1, R2, R3, R4, R18, R23, R24, R26",10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,8
+"R5, R6, R19, R20, R21, R22, R25",1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,7
+"R10, R11, R12",330 ohm,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,3
+R13,100 ohm,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+"R14, R15, R16, R17",4.7k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,4
+"R27, R28",2.2k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,2
+R29,470 ohm,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,1
+SW1,6 mm tactile button,Button_Switch_THT:SW_PUSH_6mm,1
+SW2,"DIP switch, 4 positions",MagicMillipod:SW_DIP_x04_Wuerth_418117270904_W7.62mm_P2.54mm,1
+U1,Raspberry Pi Pico,Module:RaspberryPi_Pico_Common_THT,1
+U2,Adafruit Audio FX Mini Sound Board 16MB,MagicMillipod:AudioFX_Mini_2x11_P2.54mm_Socketed,1
+U3,5V switching regulator: Murata OKI-78SR-5/1.5-W36-C (3-pin) or Pololu D24V22F5 (5-pin),MagicMillipod:Regulator_5Hole_PG-EN-VIN-GND-VOUT_P2.54mm,1
+U4,"74AHCT125, DIP-14",MagicMillipod:DIP-14_W7.62mm_Socket_Drill1.0mm,1

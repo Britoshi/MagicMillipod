@@ -1,0 +1,11 @@
+--- button/MagicMillipod.ino
++++ mutant/MagicMillipod.ino
+@@ -49,7 +49,7 @@
+     // The visitor button only listens while the white "press me" light is on.
+     // A press that began with the light off never counts, even if the button
+     // is still held when the light comes on.
+-    visitorButton.Update(now, stateMachine->WaitingForPress());
++    visitorButton.Update(now);
+     staffButton.Update(now);
+     stateMachine->factory.idleState.ButtonsRead();
+ 

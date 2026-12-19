@@ -1,0 +1,7098 @@
+{
+ "revision": "B.5",
+ "generated_by": "design/placement.py",
+ "units": "mm",
+ "origin": "top-left, x right, y down, top view",
+ "rotation": "degrees, counter-clockwise positive as seen on screen",
+ "heights": "measured upward from the board's top surface",
+ "confirmed_means": "true only if pin positions, outline AND height all come from parts_mechanical.md with no NOT CONFIRMED mark (or the part is a copper feature of the board); confirmed_detail says which one is not",
+ "board": {
+  "width": 150.0,
+  "height": 100.0,
+  "thickness": 1.6,
+  "corner_radius": 2.0
+ },
+ "grid": {
+  "pitch": 0.635,
+  "module_pitch": 2.54,
+  "module_origin": [
+   0.635,
+   0.0
+  ],
+  "note": "module socket pins sit at x = 0.635 + n x 2.54, y = n x 2.54"
+ },
+ "holes": [
+  {
+   "ref": "H1",
+   "x": 4.0,
+   "y": 4.0,
+   "diameter": 3.2,
+   "purpose": "board to case, M3",
+   "clear_diameter": 7.0,
+   "plated": false
+  },
+  {
+   "ref": "H2",
+   "x": 146.0,
+   "y": 4.0,
+   "diameter": 3.2,
+   "purpose": "board to case, M3",
+   "clear_diameter": 7.0,
+   "plated": false
+  },
+  {
+   "ref": "H3",
+   "x": 4.0,
+   "y": 96.0,
+   "diameter": 3.2,
+   "purpose": "board to case, M3",
+   "clear_diameter": 7.0,
+   "plated": false
+  },
+  {
+   "ref": "H4",
+   "x": 146.0,
+   "y": 96.0,
+   "diameter": 3.2,
+   "purpose": "board to case, M3",
+   "clear_diameter": 7.0,
+   "plated": false
+  },
+  {
+   "ref": "H5",
+   "x": 67.945,
+   "y": 11.43,
+   "diameter": 2.7,
+   "purpose": "amplifier standoff, M2.5",
+   "clear_diameter": 6.0,
+   "plated": false
+  },
+  {
+   "ref": "H6",
+   "x": 144.145,
+   "y": 11.43,
+   "diameter": 2.7,
+   "purpose": "amplifier standoff, M2.5",
+   "clear_diameter": 6.0,
+   "plated": false
+  },
+  {
+   "ref": "H7",
+   "x": 67.945,
+   "y": 55.37,
+   "diameter": 2.7,
+   "purpose": "amplifier standoff, M2.5",
+   "clear_diameter": 6.0,
+   "plated": false
+  },
+  {
+   "ref": "H8",
+   "x": 144.145,
+   "y": 55.37,
+   "diameter": 2.7,
+   "purpose": "amplifier standoff, M2.5",
+   "clear_diameter": 6.0,
+   "plated": false
+  }
+ ],
+ "parts": [
+  {
+   "ref": "U2",
+   "what": "Adafruit Audio FX Mini 16MB sound board in two 1x11 sockets",
+   "family": "audiofx_mini",
+   "x": 8.255,
+   "y": 10.16,
+   "rotation": 0,
+   "origin_is": "top-row position 1 (Vin)",
+   "rotation_0_means": "micro-USB connector at the left (west); the row Vin, Gnd, BUS, TX, RX, UG, CS, Gnd, R, L, Gnd along the top (north); the row Rst, 0..7, Act, G along the bottom.",
+   "outline": [
+    [
+     1.016,
+     8.89
+    ],
+    [
+     39.116,
+     8.89
+    ],
+    [
+     39.116,
+     31.75
+    ],
+    [
+     1.016,
+     31.75
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 1.016,
+    "y0": 8.89,
+    "x1": 39.116,
+    "y1": 31.75
+   },
+   "height": 16.0,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": false
+   },
+   "source": "parts_mechanical.md section 2",
+   "note": "Pin order and outline are from Adafruit's board file, fab print and photo. NOT CONFIRMED: the board's thickness (1.6 assumed), so its height in the sockets (16 mm allowed), and how far the USB connector sticks out past the board edge (0 to 0.5 mm; 0.25 used). Measure the USB overhang and the height of the USB connector's centre above the carrier.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "VIN",
+     "x": 8.255,
+     "y": 10.16,
+     "drill": 1.0,
+     "pad": 1.7,
+     "pin1": true,
+     "number": "top 1"
+    },
+    {
+     "name": "GND_1",
+     "x": 10.795,
+     "y": 10.16,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "top 2"
+    },
+    {
+     "name": "BUS",
+     "x": 13.335,
+     "y": 10.16,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "top 3"
+    },
+    {
+     "name": "TX",
+     "x": 15.875,
+     "y": 10.16,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "top 4"
+    },
+    {
+     "name": "RX",
+     "x": 18.415,
+     "y": 10.16,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "top 5"
+    },
+    {
+     "name": "UG",
+     "x": 20.955,
+     "y": 10.16,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "top 6"
+    },
+    {
+     "name": "CS",
+     "x": 23.495,
+     "y": 10.16,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "top 7"
+    },
+    {
+     "name": "GND_2",
+     "x": 26.035,
+     "y": 10.16,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "top 8"
+    },
+    {
+     "name": "R",
+     "x": 28.575,
+     "y": 10.16,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "top 9"
+    },
+    {
+     "name": "L",
+     "x": 31.115,
+     "y": 10.16,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "top 10"
+    },
+    {
+     "name": "GND_3",
+     "x": 33.655,
+     "y": 10.16,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "top 11"
+    },
+    {
+     "name": "RST",
+     "x": 8.255,
+     "y": 30.48,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "bottom 1"
+    },
+    {
+     "name": "T0",
+     "x": 10.795,
+     "y": 30.48,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "bottom 2"
+    },
+    {
+     "name": "T1",
+     "x": 13.335,
+     "y": 30.48,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "bottom 3"
+    },
+    {
+     "name": "T2",
+     "x": 15.875,
+     "y": 30.48,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "bottom 4"
+    },
+    {
+     "name": "T3",
+     "x": 18.415,
+     "y": 30.48,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "bottom 5"
+    },
+    {
+     "name": "T4",
+     "x": 20.955,
+     "y": 30.48,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "bottom 6"
+    },
+    {
+     "name": "T5",
+     "x": 23.495,
+     "y": 30.48,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "bottom 7"
+    },
+    {
+     "name": "T6",
+     "x": 26.035,
+     "y": 30.48,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "bottom 8"
+    },
+    {
+     "name": "T7",
+     "x": 28.575,
+     "y": 30.48,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "bottom 9"
+    },
+    {
+     "name": "ACT",
+     "x": 31.115,
+     "y": 30.48,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "bottom 10"
+    },
+    {
+     "name": "GND_4",
+     "x": 33.655,
+     "y": 30.48,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": "bottom 11"
+    }
+   ],
+   "label": "SOUND USB",
+   "edge": "W",
+   "grid_pin": "VIN",
+   "usb": {
+    "edge": "W",
+    "centre_along_edge": 20.32,
+    "width": 8.0,
+    "face_coord": 0.766,
+    "inside_board_edge": 0.766,
+    "inside_board_edge_range": [
+     0.516,
+     1.016
+    ],
+    "module_pcb_edge_coord": 1.016,
+    "overhang_past_module_pcb": 0.25,
+    "module_pcb_top_z": 12.64,
+    "connector_centre_z": 13.74
+   },
+   "module_pcb": {
+    "type": "rect",
+    "x0": 1.016,
+    "y0": 8.89,
+    "x1": 39.116,
+    "y1": 31.75
+   },
+   "underside_clearance": 11.04
+  },
+  {
+   "ref": "U1",
+   "what": "Raspberry Pi Pico in two 1x20 sockets",
+   "family": "pico",
+   "x": 3.175,
+   "y": 66.04,
+   "rotation": 90,
+   "origin_is": "pin 1 (GP0)",
+   "rotation_0_means": "USB connector at the top (north), pin 1 (GP0) at the top-left, exactly as on the Pico datasheet drawing. Placed at rotation 90, which points the USB connector west.",
+   "outline": [
+    [
+     1.655,
+     46.65
+    ],
+    [
+     52.955,
+     46.65
+    ],
+    [
+     52.955,
+     67.65
+    ],
+    [
+     1.655,
+     67.65
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 1.655,
+    "y0": 46.65,
+    "x1": 52.955,
+    "y1": 67.65
+   },
+   "height": 16.0,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": false
+   },
+   "source": "parts_mechanical.md section 1 and 6-L",
+   "note": "Pin positions and outline are from the Raspberry Pi drawing. HEIGHT is an estimate: the Pico's top surface is 12.04 mm up (8.5 socket + 2.54 pin-strip body + 1.0 board, derived); the tallest part on it is not on any drawing, 16 mm is allowed. Measure the plugged-in height, and the height of the USB connector's centre above the carrier.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "GP0",
+     "x": 3.175,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "pin1": true,
+     "number": 1
+    },
+    {
+     "name": "GP1",
+     "x": 5.715,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 2
+    },
+    {
+     "name": "GND_3",
+     "x": 8.255,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 3
+    },
+    {
+     "name": "GP2",
+     "x": 10.795,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 4
+    },
+    {
+     "name": "GP3",
+     "x": 13.335,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 5
+    },
+    {
+     "name": "GP4",
+     "x": 15.875,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 6
+    },
+    {
+     "name": "GP5",
+     "x": 18.415,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 7
+    },
+    {
+     "name": "GND_8",
+     "x": 20.955,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 8
+    },
+    {
+     "name": "GP6",
+     "x": 23.495,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 9
+    },
+    {
+     "name": "GP7",
+     "x": 26.035,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 10
+    },
+    {
+     "name": "GP8",
+     "x": 28.575,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 11
+    },
+    {
+     "name": "GP9",
+     "x": 31.115,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 12
+    },
+    {
+     "name": "GND_13",
+     "x": 33.655,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 13
+    },
+    {
+     "name": "GP10",
+     "x": 36.195,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 14
+    },
+    {
+     "name": "GP11",
+     "x": 38.735,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 15
+    },
+    {
+     "name": "GP12",
+     "x": 41.275,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 16
+    },
+    {
+     "name": "GP13",
+     "x": 43.815,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 17
+    },
+    {
+     "name": "GND_18",
+     "x": 46.355,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 18
+    },
+    {
+     "name": "GP14",
+     "x": 48.895,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 19
+    },
+    {
+     "name": "GP15",
+     "x": 51.435,
+     "y": 66.04,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 20
+    },
+    {
+     "name": "GP16",
+     "x": 51.435,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 21
+    },
+    {
+     "name": "GP17",
+     "x": 48.895,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 22
+    },
+    {
+     "name": "GND_23",
+     "x": 46.355,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 23
+    },
+    {
+     "name": "GP18",
+     "x": 43.815,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 24
+    },
+    {
+     "name": "GP19",
+     "x": 41.275,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 25
+    },
+    {
+     "name": "GP20",
+     "x": 38.735,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 26
+    },
+    {
+     "name": "GP21",
+     "x": 36.195,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 27
+    },
+    {
+     "name": "GND_28",
+     "x": 33.655,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 28
+    },
+    {
+     "name": "GP22",
+     "x": 31.115,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 29
+    },
+    {
+     "name": "RUN",
+     "x": 28.575,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 30
+    },
+    {
+     "name": "GP26",
+     "x": 26.035,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 31
+    },
+    {
+     "name": "GP27",
+     "x": 23.495,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 32
+    },
+    {
+     "name": "AGND",
+     "x": 20.955,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 33
+    },
+    {
+     "name": "GP28",
+     "x": 18.415,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 34
+    },
+    {
+     "name": "ADC_VREF",
+     "x": 15.875,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 35
+    },
+    {
+     "name": "3V3",
+     "x": 13.335,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 36
+    },
+    {
+     "name": "3V3_EN",
+     "x": 10.795,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 37
+    },
+    {
+     "name": "GND_38",
+     "x": 8.255,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 38
+    },
+    {
+     "name": "VSYS",
+     "x": 5.715,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 39
+    },
+    {
+     "name": "VBUS",
+     "x": 3.175,
+     "y": 48.26,
+     "drill": 1.0,
+     "pad": 1.7,
+     "number": 40
+    }
+   ],
+   "label": "PICO USB",
+   "edge": "W",
+   "grid_pin": "GP0",
+   "usb": {
+    "edge": "W",
+    "centre_along_edge": 57.15,
+    "width": 8.0,
+    "face_coord": 0.505,
+    "inside_board_edge": 0.505,
+    "inside_board_edge_range": [
+     0.505,
+     0.505
+    ],
+    "module_pcb_edge_coord": 1.805,
+    "overhang_past_module_pcb": 1.3,
+    "module_pcb_top_z": 12.04,
+    "connector_centre_z": 13.44
+   },
+   "module_pcb": {
+    "type": "rect",
+    "x0": 1.805,
+    "y0": 46.65,
+    "x1": 52.805,
+    "y1": 67.65
+   },
+   "underside_clearance": 11.04
+  },
+  {
+   "ref": "R5",
+   "what": "1k mix resistor, left",
+   "family": "resistor_axial",
+   "x": 41.91,
+   "y": 6.35,
+   "rotation": 0,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     41.01,
+     5.1
+    ],
+    [
+     52.97,
+     5.1
+    ],
+    [
+     52.97,
+     7.6
+    ],
+    [
+     41.01,
+     7.6
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 41.01,
+    "y0": 5.1,
+    "x1": 52.97,
+    "y1": 7.6
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 41.91,
+     "y": 6.35,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 52.07,
+     "y": 6.35,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "R6",
+   "what": "1k mix resistor, right",
+   "family": "resistor_axial",
+   "x": 41.91,
+   "y": 9.525,
+   "rotation": 0,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     41.01,
+     8.275
+    ],
+    [
+     52.97,
+     8.275
+    ],
+    [
+     52.97,
+     10.775
+    ],
+    [
+     41.01,
+     10.775
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 41.01,
+    "y0": 8.275,
+    "x1": 52.97,
+    "y1": 10.775
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 41.91,
+     "y": 9.525,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 52.07,
+     "y": 9.525,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "JP3",
+   "what": "3-pad solder jumper, amp input B: stereo or mix",
+   "family": "solder_jumper_3",
+   "x": 43.18,
+   "y": 13.335,
+   "rotation": 0,
+   "origin_is": "pad A",
+   "rotation_0_means": "three copper pads in a row: A at the left, C (common) in the middle, B at the right.",
+   "outline": [
+    [
+     42.68,
+     12.585
+    ],
+    [
+     46.22,
+     12.585
+    ],
+    [
+     46.22,
+     14.085
+    ],
+    [
+     42.68,
+     14.085
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 42.68,
+    "y0": 12.585,
+    "x1": 46.22,
+    "y1": 14.085
+   },
+   "height": 0.0,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "board feature (copper pads on the top side, no holes); decisions.md 2.3",
+   "note": "Pads 1.0 x 1.5 mm at 1.27 mm pitch. As built: C bridged to B with solder.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "A",
+     "x": 43.18,
+     "y": 13.335,
+     "drill": 0.0,
+     "pad": 1.5,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.0,
+      1.5
+     ],
+     "pin1": true
+    },
+    {
+     "name": "C",
+     "x": 44.45,
+     "y": 13.335,
+     "drill": 0.0,
+     "pad": 1.5,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.0,
+      1.5
+     ]
+    },
+    {
+     "name": "B",
+     "x": 45.72,
+     "y": 13.335,
+     "drill": 0.0,
+     "pad": 1.5,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.0,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "JP1",
+   "what": "3-pad solder jumper, amp input A: stereo or mix",
+   "family": "solder_jumper_3",
+   "x": 49.53,
+   "y": 13.335,
+   "rotation": 0,
+   "origin_is": "pad A",
+   "rotation_0_means": "three copper pads in a row: A at the left, C (common) in the middle, B at the right.",
+   "outline": [
+    [
+     49.03,
+     12.585
+    ],
+    [
+     52.57,
+     12.585
+    ],
+    [
+     52.57,
+     14.085
+    ],
+    [
+     49.03,
+     14.085
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 49.03,
+    "y0": 12.585,
+    "x1": 52.57,
+    "y1": 14.085
+   },
+   "height": 0.0,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "board feature (copper pads on the top side, no holes); decisions.md 2.3",
+   "note": "Pads 1.0 x 1.5 mm at 1.27 mm pitch. As built: C bridged to B with solder.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "A",
+     "x": 49.53,
+     "y": 13.335,
+     "drill": 0.0,
+     "pad": 1.5,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.0,
+      1.5
+     ],
+     "pin1": true
+    },
+    {
+     "name": "C",
+     "x": 50.8,
+     "y": 13.335,
+     "drill": 0.0,
+     "pad": 1.5,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.0,
+      1.5
+     ]
+    },
+    {
+     "name": "B",
+     "x": 52.07,
+     "y": 13.335,
+     "drill": 0.0,
+     "pad": 1.5,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.0,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "J3",
+   "what": "JST-XH 3-pin, AMP IN",
+   "family": "jst_xh_2.50",
+   "x": 50.76,
+   "y": 19.685,
+   "rotation": 0,
+   "origin_is": "pin 1 (No. 1 circuit)",
+   "rotation_0_means": "the slotted face (the one with the JST lettering) toward the bottom of the page (south); No. 1 circuit is the right-hand (east) pin.",
+   "outline": [
+    [
+     43.31,
+     16.285
+    ],
+    [
+     53.21,
+     16.285
+    ],
+    [
+     53.21,
+     23.085
+    ],
+    [
+     43.31,
+     23.085
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 43.31,
+    "y0": 16.285,
+    "x1": 53.21,
+    "y1": 23.085
+   },
+   "height": 7.0,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6d",
+   "note": "Pitch, length and pin 1 are from the JST catalogue. Which long face sits 2.35 mm from the pin row is derived, not labelled, so the outline is drawn 3.4 mm on both sides. Check on a real header which way round the slotted face goes. 9.8 mm tall with its plug in.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 50.76,
+     "y": 19.685,
+     "drill": 1.0,
+     "pad": 1.7,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 48.26,
+     "y": 19.685,
+     "drill": 1.0,
+     "pad": 1.7
+    },
+    {
+     "name": "3",
+     "x": 45.76,
+     "y": 19.685,
+     "drill": 1.0,
+     "pad": 1.7
+    }
+   ],
+   "label": "AMP IN",
+   "grid_pin": "2",
+   "mated_height": 9.8,
+   "slotted_face": "S"
+  },
+  {
+   "ref": "J2",
+   "what": "screw terminal 2-pin 5.08, AMP PWR",
+   "family": "screw_terminal_5.08",
+   "x": 46.355,
+   "y": 31.75,
+   "rotation": 90,
+   "origin_is": "the left-hand pin",
+   "rotation_0_means": "wire-entry face toward the bottom of the page (south), screws on top, pin 1 at the left.",
+   "outline": [
+    [
+     41.155,
+     24.13
+    ],
+    [
+     51.555,
+     24.13
+    ],
+    [
+     51.555,
+     34.29
+    ],
+    [
+     41.155,
+     34.29
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 41.155,
+    "y0": 24.13,
+    "x1": 51.555,
+    "y1": 34.29
+   },
+   "height": 13.8,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6b",
+   "note": "Outline allows 5.2 mm on both sides of the pin row (the drawing does not label which face the 4.6 mm is measured from); the wire-entry face is taken as 4.6 mm from the row. Pin 2 (GND) is the north screw, facing the amplifier's PWR- screw; pin 1 (+12V) faces PWR+.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 46.355,
+     "y": 31.75,
+     "drill": 1.3,
+     "pad": 2.5,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 46.355,
+     "y": 26.67,
+     "drill": 1.3,
+     "pad": 2.5
+    }
+   ],
+   "label": "AMP PWR",
+   "ganged_with": "J10",
+   "wire_entry": {
+    "side": "E",
+    "face": [
+     [
+      50.955,
+      34.29
+     ],
+     [
+      50.955,
+      24.13
+     ]
+    ],
+    "face_coord": 50.955,
+    "face_coord_worst": 51.555,
+    "wire_z": [
+     2.3,
+     5.1
+    ]
+   }
+  },
+  {
+   "ref": "J10",
+   "what": "screw terminal 2-pin 5.08, FROM AMP",
+   "family": "screw_terminal_5.08",
+   "x": 46.355,
+   "y": 41.91,
+   "rotation": 90,
+   "origin_is": "the left-hand pin",
+   "rotation_0_means": "wire-entry face toward the bottom of the page (south), screws on top, pin 1 at the RIGHT (numbering reversed on purpose, see the part's note).",
+   "outline": [
+    [
+     41.155,
+     34.29
+    ],
+    [
+     51.555,
+     34.29
+    ],
+    [
+     51.555,
+     44.45
+    ],
+    [
+     41.155,
+     44.45
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 41.155,
+    "y0": 34.29,
+    "x1": 51.555,
+    "y1": 44.45
+   },
+   "height": 13.8,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6b",
+   "note": "Outline allows 5.2 mm on both sides of the pin row (the drawing does not label which face the 4.6 mm is measured from); the wire-entry face is taken as 4.6 mm from the row. Numbered the other way round from J2 on purpose: pin 1 (SPK_P) is the north screw, facing the amplifier's R+ screw, and pin 2 (SPK_N) faces R-, so the two jumper wires do not cross. A screw terminal has no pin-1 mark of its own.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "2",
+     "x": 46.355,
+     "y": 41.91,
+     "drill": 1.3,
+     "pad": 2.5
+    },
+    {
+     "name": "1",
+     "x": 46.355,
+     "y": 36.83,
+     "drill": 1.3,
+     "pad": 2.5,
+     "pin1": true
+    }
+   ],
+   "label": "FROM AMP",
+   "ganged_with": "J2",
+   "wire_entry": {
+    "side": "E",
+    "face": [
+     [
+      50.955,
+      44.45
+     ],
+     [
+      50.955,
+      34.29
+     ]
+    ],
+    "face_coord": 50.955,
+    "face_coord_worst": 51.555,
+    "wire_z": [
+     2.3,
+     5.1
+    ]
+   }
+  },
+  {
+   "ref": "JP2",
+   "what": "2-pad solder jumper, sound board ACT to GP20 (open)",
+   "family": "solder_jumper_2",
+   "x": 41.275,
+   "y": 20.955,
+   "rotation": 270,
+   "origin_is": "pad 1",
+   "rotation_0_means": "two copper pads: 1 at the left, 2 at the right.",
+   "outline": [
+    [
+     40.525,
+     20.455
+    ],
+    [
+     42.025,
+     20.455
+    ],
+    [
+     42.025,
+     22.725
+    ],
+    [
+     40.525,
+     22.725
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 40.525,
+    "y0": 20.455,
+    "x1": 42.025,
+    "y1": 22.725
+   },
+   "height": 0.0,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "board feature (copper pads on the top side, no holes); decisions.md 2.3",
+   "note": "Pads 1.0 x 1.5 mm at 1.27 mm pitch. As built: open. Stands in the pocket east of the sound board and north of J2: pad 1 (from the sound board's ACT pin) north, pad 2 (to GP20) south.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 41.275,
+     "y": 20.955,
+     "drill": 0.0,
+     "pad": 1.5,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.5,
+      1.0
+     ],
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 41.275,
+     "y": 22.225,
+     "drill": 0.0,
+     "pad": 1.5,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.5,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "D3",
+   "what": "1N5819, +5V to the Pico's VSYS",
+   "family": "diode_do41",
+   "x": 2.54,
+   "y": 33.655,
+   "rotation": 270,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, anode (A) at the left, cathode (K, banded end) 10.16 mm to the right.",
+   "outline": [
+    [
+     1.19,
+     32.655
+    ],
+    [
+     3.89,
+     32.655
+    ],
+    [
+     3.89,
+     44.815
+    ],
+    [
+     1.19,
+     44.815
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 1.19,
+    "y0": 32.655,
+    "x1": 3.89,
+    "y1": 44.815
+   },
+   "height": 2.7,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6i",
+   "note": "1N5819 in DO-41: body up to 5.2 x 2.7, leads up to 0.86. The band is the cathode (K).",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "A",
+     "x": 2.54,
+     "y": 33.655,
+     "drill": 1.1,
+     "pad": 2.0,
+     "pin1": true
+    },
+    {
+     "name": "K",
+     "x": 2.54,
+     "y": 43.815,
+     "drill": 1.1,
+     "pad": 2.0
+    }
+   ]
+  },
+  {
+   "ref": "R22",
+   "what": "1k series, reset",
+   "family": "resistor_axial",
+   "x": 5.715,
+   "y": 44.45,
+   "rotation": 90,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     4.465,
+     33.39
+    ],
+    [
+     6.965,
+     33.39
+    ],
+    [
+     6.965,
+     45.35
+    ],
+    [
+     4.465,
+     45.35
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 4.465,
+    "y0": 33.39,
+    "x1": 6.965,
+    "y1": 45.35
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 5.715,
+     "y": 44.45,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 5.715,
+     "y": 34.29,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "R19",
+   "what": "1k series, trigger 0",
+   "family": "resistor_axial",
+   "x": 8.89,
+   "y": 44.45,
+   "rotation": 90,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     7.64,
+     33.39
+    ],
+    [
+     10.14,
+     33.39
+    ],
+    [
+     10.14,
+     45.35
+    ],
+    [
+     7.64,
+     45.35
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 7.64,
+    "y0": 33.39,
+    "x1": 10.14,
+    "y1": 45.35
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 8.89,
+     "y": 44.45,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 8.89,
+     "y": 34.29,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "R20",
+   "what": "1k series, trigger 1",
+   "family": "resistor_axial",
+   "x": 12.065,
+   "y": 44.45,
+   "rotation": 90,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     10.815,
+     33.39
+    ],
+    [
+     13.315,
+     33.39
+    ],
+    [
+     13.315,
+     45.35
+    ],
+    [
+     10.815,
+     45.35
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 10.815,
+    "y0": 33.39,
+    "x1": 13.315,
+    "y1": 45.35
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 12.065,
+     "y": 44.45,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 12.065,
+     "y": 34.29,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "R21",
+   "what": "1k series, trigger 2",
+   "family": "resistor_axial",
+   "x": 15.24,
+   "y": 44.45,
+   "rotation": 90,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     13.99,
+     33.39
+    ],
+    [
+     16.49,
+     33.39
+    ],
+    [
+     16.49,
+     45.35
+    ],
+    [
+     13.99,
+     45.35
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 13.99,
+    "y0": 33.39,
+    "x1": 16.49,
+    "y1": 45.35
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 15.24,
+     "y": 44.45,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 15.24,
+     "y": 34.29,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "R4",
+   "what": "10k pull-up, reset",
+   "family": "resistor_axial",
+   "x": 18.415,
+   "y": 44.45,
+   "rotation": 90,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     17.165,
+     33.39
+    ],
+    [
+     19.665,
+     33.39
+    ],
+    [
+     19.665,
+     45.35
+    ],
+    [
+     17.165,
+     45.35
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 17.165,
+    "y0": 33.39,
+    "x1": 19.665,
+    "y1": 45.35
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 18.415,
+     "y": 44.45,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 18.415,
+     "y": 34.29,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "R1",
+   "what": "10k pull-up, trigger 0",
+   "family": "resistor_axial",
+   "x": 21.59,
+   "y": 44.45,
+   "rotation": 90,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     20.34,
+     33.39
+    ],
+    [
+     22.84,
+     33.39
+    ],
+    [
+     22.84,
+     45.35
+    ],
+    [
+     20.34,
+     45.35
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 20.34,
+    "y0": 33.39,
+    "x1": 22.84,
+    "y1": 45.35
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 21.59,
+     "y": 44.45,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 21.59,
+     "y": 34.29,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "R2",
+   "what": "10k pull-up, trigger 1",
+   "family": "resistor_axial",
+   "x": 24.765,
+   "y": 44.45,
+   "rotation": 90,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     23.515,
+     33.39
+    ],
+    [
+     26.015,
+     33.39
+    ],
+    [
+     26.015,
+     45.35
+    ],
+    [
+     23.515,
+     45.35
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 23.515,
+    "y0": 33.39,
+    "x1": 26.015,
+    "y1": 45.35
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 24.765,
+     "y": 44.45,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 24.765,
+     "y": 34.29,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "R3",
+   "what": "10k pull-up, trigger 2",
+   "family": "resistor_axial",
+   "x": 27.94,
+   "y": 44.45,
+   "rotation": 90,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     26.69,
+     33.39
+    ],
+    [
+     29.19,
+     33.39
+    ],
+    [
+     29.19,
+     45.35
+    ],
+    [
+     26.69,
+     45.35
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 26.69,
+    "y0": 33.39,
+    "x1": 29.19,
+    "y1": 45.35
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 27.94,
+     "y": 44.45,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 27.94,
+     "y": 34.29,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "SW2",
+   "what": "DIP switch, 4 positions",
+   "family": "dip_switch_4",
+   "x": 31.115,
+   "y": 35.56,
+   "rotation": 270,
+   "origin_is": "hole 1A",
+   "rotation_0_means": "positions 1 to 4 from left to right; row A (to the Pico) along the bottom (south), row B (to ground) along the top. Each position joins the A and B holes opposite each other.",
+   "outline": [
+    [
+     29.975,
+     33.79
+    ],
+    [
+     39.875,
+     33.79
+    ],
+    [
+     39.875,
+     44.95
+    ],
+    [
+     29.975,
+     44.95
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 29.975,
+    "y0": 33.79,
+    "x1": 39.875,
+    "y1": 44.95
+   },
+   "height": 7.0,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6f",
+   "note": "Same hole pattern as a DIP-8 chip. Fit it with the ON marking toward row B. Turned a quarter turn clockwise from rotation 0: row A (to the Pico) is the WEST column, row B (to ground) the EAST column, position 1 at the north end, and the ON marking points east, toward J2/J10. Turned so that J2/J10 fit 1.27 mm further west.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1A",
+     "x": 31.115,
+     "y": 35.56,
+     "drill": 0.8,
+     "pad": 1.5,
+     "pin1": true
+    },
+    {
+     "name": "2A",
+     "x": 31.115,
+     "y": 38.1,
+     "drill": 0.8,
+     "pad": 1.5
+    },
+    {
+     "name": "3A",
+     "x": 31.115,
+     "y": 40.64,
+     "drill": 0.8,
+     "pad": 1.5
+    },
+    {
+     "name": "4A",
+     "x": 31.115,
+     "y": 43.18,
+     "drill": 0.8,
+     "pad": 1.5
+    },
+    {
+     "name": "1B",
+     "x": 38.735,
+     "y": 35.56,
+     "drill": 0.8,
+     "pad": 1.5
+    },
+    {
+     "name": "2B",
+     "x": 38.735,
+     "y": 38.1,
+     "drill": 0.8,
+     "pad": 1.5
+    },
+    {
+     "name": "3B",
+     "x": 38.735,
+     "y": 40.64,
+     "drill": 0.8,
+     "pad": 1.5
+    },
+    {
+     "name": "4B",
+     "x": 38.735,
+     "y": 43.18,
+     "drill": 0.8,
+     "pad": 1.5
+    }
+   ]
+  },
+  {
+   "ref": "J8",
+   "what": "JST-XH 2-pin, STAFF BTN",
+   "family": "jst_xh_2.50",
+   "x": 57.15,
+   "y": 54.57,
+   "rotation": 270,
+   "origin_is": "pin 1 (No. 1 circuit)",
+   "rotation_0_means": "the slotted face (the one with the JST lettering) toward the bottom of the page (south); No. 1 circuit is the right-hand (east) pin.",
+   "outline": [
+    [
+     53.75,
+     49.62
+    ],
+    [
+     60.55,
+     49.62
+    ],
+    [
+     60.55,
+     57.02
+    ],
+    [
+     53.75,
+     57.02
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 53.75,
+    "y0": 49.62,
+    "x1": 60.55,
+    "y1": 57.02
+   },
+   "height": 7.0,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6d",
+   "note": "Pitch, length and pin 1 are from the JST catalogue. Which long face sits 2.35 mm from the pin row is derived, not labelled, so the outline is drawn 3.4 mm on both sides. Check on a real header which way round the slotted face goes. 9.8 mm tall with its plug in. Turned half a turn in its own two holes (slotted face WEST, pin 1 at the SOUTH end), so that the deep side of the header, and with it the footprint's courtyard, lies away from the Pico.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 57.15,
+     "y": 54.57,
+     "drill": 1.0,
+     "pad": 1.7,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 57.15,
+     "y": 52.07,
+     "drill": 1.0,
+     "pad": 1.7
+    }
+   ],
+   "label": "STAFF BTN",
+   "grid_pin": "2",
+   "mated_height": 9.8,
+   "slotted_face": "W"
+  },
+  {
+   "ref": "R28",
+   "what": "2.2k series, staff-button plug",
+   "family": "resistor_axial",
+   "x": 62.865,
+   "y": 48.26,
+   "rotation": 270,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     61.615,
+     47.36
+    ],
+    [
+     64.115,
+     47.36
+    ],
+    [
+     64.115,
+     59.32
+    ],
+    [
+     61.615,
+     59.32
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 61.615,
+    "y0": 47.36,
+    "x1": 64.115,
+    "y1": 59.32
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 62.865,
+     "y": 48.26,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 62.865,
+     "y": 58.42,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "D6",
+   "what": "BAT85 clamp, GP15 to 3V3",
+   "family": "diode_do35",
+   "x": 62.865,
+   "y": 60.96,
+   "rotation": 180,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, anode (A) at the left, cathode (K, banded end) 7.62 mm to the right.",
+   "outline": [
+    [
+     54.445,
+     60.11
+    ],
+    [
+     63.665,
+     60.11
+    ],
+    [
+     63.665,
+     61.81
+    ],
+    [
+     54.445,
+     61.81
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 54.445,
+    "y0": 60.11,
+    "x1": 63.665,
+    "y1": 61.81
+   },
+   "height": 1.7,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6m",
+   "note": "BAT85 (Vishay BAT85S) in DO-35 glass: body up to 3.9 x 1.7, leads up to 0.6; same footprint as the DO-35 zeners. The band is the cathode (K). NOT a DO-41 part.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "A",
+     "x": 62.865,
+     "y": 60.96,
+     "drill": 0.8,
+     "pad": 1.6,
+     "pin1": true
+    },
+    {
+     "name": "K",
+     "x": 55.245,
+     "y": 60.96,
+     "drill": 0.8,
+     "pad": 1.6
+    }
+   ]
+  },
+  {
+   "ref": "SW1",
+   "what": "6 mm tactile button (staff)",
+   "family": "tact_6x6",
+   "x": 55.88,
+   "y": 64.135,
+   "rotation": 0,
+   "origin_is": "the top-left hole",
+   "rotation_0_means": "the two holes named 1 along the top (north), 6.5 mm apart; the two holes named 2 along the bottom, 4.5 mm below. Holes with the same name are joined inside the switch; pressing joins 1 to 2.",
+   "outline": [
+    [
+     54.98,
+     63.385
+    ],
+    [
+     63.28,
+     63.385
+    ],
+    [
+     63.28,
+     69.385
+    ],
+    [
+     54.98,
+     69.385
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 54.98,
+    "y0": 63.385,
+    "x1": 63.28,
+    "y1": 69.385
+   },
+   "height": 4.5,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6f",
+   "note": "Four holes on a 6.5 x 4.5 rectangle; the netlist's two pin names each get two holes.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 55.88,
+     "y": 64.135,
+     "drill": 1.0,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "1",
+     "x": 62.38,
+     "y": 64.135,
+     "drill": 1.0,
+     "pad": 1.8
+    },
+    {
+     "name": "2",
+     "x": 55.88,
+     "y": 68.635,
+     "drill": 1.0,
+     "pad": 1.8
+    },
+    {
+     "name": "2",
+     "x": 62.38,
+     "y": 68.635,
+     "drill": 1.0,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "J9",
+   "what": "pin header 1x10 SPARE (holes only, not fitted)",
+   "family": "pin_header_2.54",
+   "x": 20.955,
+   "y": 71.12,
+   "rotation": 0,
+   "origin_is": "pin 1",
+   "rotation_0_means": "pin 1 at the left, the row running to the right (east).",
+   "outline": [
+    [
+     19.685,
+     69.85
+    ],
+    [
+     45.085,
+     69.85
+    ],
+    [
+     45.085,
+     72.39
+    ],
+    [
+     19.685,
+     72.39
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 19.685,
+    "y0": 69.85,
+    "x1": 45.085,
+    "y1": 72.39
+   },
+   "height": 0.0,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6-L",
+   "note": "NOT fitted: holes only, height 0. A pin strip, if ever fitted, is 8.54 mm tall (2.54 body + 6.0 pin).",
+   "fitted": false,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 20.955,
+     "y": 71.12,
+     "drill": 1.0,
+     "pad": 1.7,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 23.495,
+     "y": 71.12,
+     "drill": 1.0,
+     "pad": 1.7
+    },
+    {
+     "name": "3",
+     "x": 26.035,
+     "y": 71.12,
+     "drill": 1.0,
+     "pad": 1.7
+    },
+    {
+     "name": "4",
+     "x": 28.575,
+     "y": 71.12,
+     "drill": 1.0,
+     "pad": 1.7
+    },
+    {
+     "name": "5",
+     "x": 31.115,
+     "y": 71.12,
+     "drill": 1.0,
+     "pad": 1.7
+    },
+    {
+     "name": "6",
+     "x": 33.655,
+     "y": 71.12,
+     "drill": 1.0,
+     "pad": 1.7
+    },
+    {
+     "name": "7",
+     "x": 36.195,
+     "y": 71.12,
+     "drill": 1.0,
+     "pad": 1.7
+    },
+    {
+     "name": "8",
+     "x": 38.735,
+     "y": 71.12,
+     "drill": 1.0,
+     "pad": 1.7
+    },
+    {
+     "name": "9",
+     "x": 41.275,
+     "y": 71.12,
+     "drill": 1.0,
+     "pad": 1.7
+    },
+    {
+     "name": "10",
+     "x": 43.815,
+     "y": 71.12,
+     "drill": 1.0,
+     "pad": 1.7
+    }
+   ],
+   "label": "SPARE",
+   "height_if_fitted": 8.54
+  },
+  {
+   "ref": "J1",
+   "what": "DC barrel jack 5.5 x 2.1, 12V IN",
+   "family": "barrel_jack",
+   "x": 0.0,
+   "y": 74.93,
+   "rotation": 270,
+   "origin_is": "the centre of the plug-entry face",
+   "rotation_0_means": "plug-entry face toward the bottom of the page (south), on the line y = 0; terminal 3 (the switch contact) on the right.",
+   "outline": [
+    [
+     0.0,
+     69.43
+    ],
+    [
+     14.5,
+     69.43
+    ],
+    [
+     14.5,
+     80.58
+    ],
+    [
+     0.0,
+     80.58
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 0.0,
+    "y0": 69.43,
+    "x1": 14.5,
+    "y1": 80.58
+   },
+   "height": 11.0,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": false,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6a",
+   "note": "Footprint is the Wurth 694106301002 (5.5 x 2.0 mm, three plated slots). NOT CONFIRMED: that terminal 2 is the sleeve (it rests on the datasheet's circuit diagram): check with a meter that pin 2 reaches the plug's outer sleeve with a plug IN. The CUI PJ-102AH was not read and may not fit. Placed with its front face flush with the board edge (overhang is not on the drawing).",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 13.5,
+     "y": 74.93,
+     "drill": 0.7,
+     "pad": 4.2,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.7,
+      4.2
+     ],
+     "slot": [
+      0.7,
+      3.2
+     ],
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 7.7,
+     "y": 74.93,
+     "drill": 0.7,
+     "pad": 3.8,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.7,
+      3.8
+     ],
+     "slot": [
+      0.7,
+      2.8
+     ]
+    },
+    {
+     "name": "3",
+     "x": 10.55,
+     "y": 79.73,
+     "drill": 0.7,
+     "pad": 3.8,
+     "pad_shape": "rect",
+     "pad_size": [
+      3.8,
+      1.7
+     ],
+     "slot": [
+      2.8,
+      0.7
+     ]
+    }
+   ],
+   "label": "12V IN",
+   "edge": "W",
+   "off_grid": "front face flush with the board edge; the slot positions are the maker's",
+   "mating": {
+    "side": "W",
+    "face": [
+     [
+      0.0,
+      70.43
+     ],
+     [
+      0.0,
+      79.43
+     ]
+    ],
+    "face_coord": 0.0,
+    "axis_z": 6.4,
+    "plug_diameter": 11.0,
+    "centre_pin": 2.0,
+    "part": "Wurth 694106301002"
+   }
+  },
+  {
+   "ref": "F1",
+   "what": "resettable fuse 3 A (Bourns MF-R300)",
+   "family": "ptc_fuse",
+   "x": 17.145,
+   "y": 73.025,
+   "rotation": 270,
+   "origin_is": "lead 1",
+   "rotation_0_means": "the two leads on a horizontal line, lead 1 at the left; the disc stands on edge.",
+   "outline": [
+    [
+     15.645,
+     69.565
+    ],
+    [
+     18.645,
+     69.565
+    ],
+    [
+     18.645,
+     81.565
+    ],
+    [
+     15.645,
+     81.565
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 15.645,
+    "y0": 69.565,
+    "x1": 18.645,
+    "y1": 81.565
+   },
+   "height": 21.0,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": false
+   },
+   "source": "parts_mechanical.md section 6h",
+   "note": "Body and lead spacing from the Bourns drawing. Height: 18.3 body maximum plus 2.7 allowed for the kinked leads (the stand-off is not on the drawing).",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 17.145,
+     "y": 73.025,
+     "drill": 1.0,
+     "pad": 2.0,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 17.145,
+     "y": 78.105,
+     "drill": 1.0,
+     "pad": 2.0
+    }
+   ]
+  },
+  {
+   "ref": "Q1",
+   "what": "IRF4905 reverse-polarity guard, upright",
+   "family": "to220_upright",
+   "x": 27.305,
+   "y": 76.2,
+   "rotation": 180,
+   "origin_is": "the gate pin",
+   "rotation_0_means": "printed plastic face toward the bottom of the page (south), metal tab at the back (north); pins read G, D, S from left to right.",
+   "outline": [
+    [
+     19.415,
+     73.4
+    ],
+    [
+     30.115,
+     73.4
+    ],
+    [
+     30.115,
+     79.1
+    ],
+    [
+     19.415,
+     79.1
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 19.415,
+    "y0": 73.4,
+    "x1": 30.115,
+    "y1": 79.1
+   },
+   "height": 21.0,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": false
+   },
+   "source": "parts_mechanical.md section 6e",
+   "note": "Pin order and outline from the Infineon datasheets. Height depends on how far the leads are pushed in (17.8 to 20.6 derived); 21 allowed. The tab is the DRAIN.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "G",
+     "x": 27.305,
+     "y": 76.2,
+     "drill": 1.3,
+     "pad": 2.8,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.9,
+      2.8
+     ],
+     "pin1": true
+    },
+    {
+     "name": "D",
+     "x": 24.765,
+     "y": 76.2,
+     "drill": 1.3,
+     "pad": 2.8,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.9,
+      2.8
+     ]
+    },
+    {
+     "name": "S",
+     "x": 22.225,
+     "y": 76.2,
+     "drill": 1.3,
+     "pad": 2.8,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.9,
+      2.8
+     ]
+    }
+   ],
+   "tab": {
+    "side": "S",
+    "face": [
+     [
+      30.115,
+      79.1
+     ],
+     [
+      19.415,
+      79.1
+     ]
+    ],
+    "net_is": "drain"
+   }
+  },
+  {
+   "ref": "D1",
+   "what": "12V zener across Q1's gate",
+   "family": "diode_do35",
+   "x": 31.75,
+   "y": 74.295,
+   "rotation": 0,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, anode (A) at the left, cathode (K, banded end) 7.62 mm to the right.",
+   "outline": [
+    [
+     30.95,
+     73.445
+    ],
+    [
+     40.17,
+     73.445
+    ],
+    [
+     40.17,
+     75.145
+    ],
+    [
+     30.95,
+     75.145
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 30.95,
+    "y0": 73.445,
+    "x1": 40.17,
+    "y1": 75.145
+   },
+   "height": 1.7,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6i",
+   "note": "BZX55C12 in DO-35: body up to 3.9 x 1.7, leads up to 0.6. The band is the cathode (K).",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "A",
+     "x": 31.75,
+     "y": 74.295,
+     "drill": 0.8,
+     "pad": 1.6,
+     "pin1": true
+    },
+    {
+     "name": "K",
+     "x": 39.37,
+     "y": 74.295,
+     "drill": 0.8,
+     "pad": 1.6
+    }
+   ]
+  },
+  {
+   "ref": "R23",
+   "what": "10k, Q1 gate to ground",
+   "family": "resistor_axial",
+   "x": 31.75,
+   "y": 77.47,
+   "rotation": 0,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     30.85,
+     76.22
+    ],
+    [
+     42.81,
+     76.22
+    ],
+    [
+     42.81,
+     78.72
+    ],
+    [
+     30.85,
+     78.72
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 30.85,
+    "y0": 76.22,
+    "x1": 42.81,
+    "y1": 78.72
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 31.75,
+     "y": 77.47,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 41.91,
+     "y": 77.47,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "C1",
+   "what": "470 uF 35V, 12V rail",
+   "family": "cap_radial",
+   "x": 46.355,
+   "y": 77.47,
+   "rotation": 0,
+   "origin_is": "the + lead",
+   "rotation_0_means": "the + lead at the origin, the - lead to the right (east).",
+   "outline": [
+    [
+     54.145,
+     77.47
+    ],
+    [
+     53.9661,
+     78.8288
+    ],
+    [
+     53.4416,
+     80.095
+    ],
+    [
+     52.6073,
+     81.1823
+    ],
+    [
+     51.52,
+     82.0166
+    ],
+    [
+     50.2538,
+     82.5411
+    ],
+    [
+     48.895,
+     82.72
+    ],
+    [
+     47.5362,
+     82.5411
+    ],
+    [
+     46.27,
+     82.0166
+    ],
+    [
+     45.1827,
+     81.1823
+    ],
+    [
+     44.3484,
+     80.095
+    ],
+    [
+     43.8239,
+     78.8288
+    ],
+    [
+     43.645,
+     77.47
+    ],
+    [
+     43.8239,
+     76.1112
+    ],
+    [
+     44.3484,
+     74.845
+    ],
+    [
+     45.1827,
+     73.7577
+    ],
+    [
+     46.27,
+     72.9234
+    ],
+    [
+     47.5362,
+     72.3989
+    ],
+    [
+     48.895,
+     72.22
+    ],
+    [
+     50.2538,
+     72.3989
+    ],
+    [
+     51.52,
+     72.9234
+    ],
+    [
+     52.6073,
+     73.7577
+    ],
+    [
+     53.4416,
+     74.845
+    ],
+    [
+     53.9661,
+     76.1112
+    ]
+   ],
+   "shape": {
+    "type": "circle",
+    "cx": 48.895,
+    "cy": 77.47,
+    "r": 5.25
+   },
+   "height": 17.5,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6g",
+   "note": "470 uF 35 V, 10 x 16 can with tolerance (10.5 x 17.5); leads 5.0 +/-0.5, holes at 5.08.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "+",
+     "x": 46.355,
+     "y": 77.47,
+     "drill": 0.9,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "-",
+     "x": 51.435,
+     "y": 77.47,
+     "drill": 0.9,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "C5",
+   "what": "22 uF 50V at the regulator's input",
+   "family": "cap_radial",
+   "x": 14.605,
+   "y": 85.09,
+   "rotation": 180,
+   "origin_is": "the + lead",
+   "rotation_0_means": "the + lead at the origin, the - lead to the right (east).",
+   "outline": [
+    [
+     16.735,
+     85.09
+    ],
+    [
+     16.6191,
+     85.97
+    ],
+    [
+     16.2795,
+     86.79
+    ],
+    [
+     15.7392,
+     87.4942
+    ],
+    [
+     15.035,
+     88.0345
+    ],
+    [
+     14.215,
+     88.3741
+    ],
+    [
+     13.335,
+     88.49
+    ],
+    [
+     12.455,
+     88.3741
+    ],
+    [
+     11.635,
+     88.0345
+    ],
+    [
+     10.9308,
+     87.4942
+    ],
+    [
+     10.3905,
+     86.79
+    ],
+    [
+     10.0509,
+     85.97
+    ],
+    [
+     9.935,
+     85.09
+    ],
+    [
+     10.0509,
+     84.21
+    ],
+    [
+     10.3905,
+     83.39
+    ],
+    [
+     10.9308,
+     82.6858
+    ],
+    [
+     11.635,
+     82.1455
+    ],
+    [
+     12.455,
+     81.8059
+    ],
+    [
+     13.335,
+     81.69
+    ],
+    [
+     14.215,
+     81.8059
+    ],
+    [
+     15.035,
+     82.1455
+    ],
+    [
+     15.7392,
+     82.6858
+    ],
+    [
+     16.2795,
+     83.39
+    ],
+    [
+     16.6191,
+     84.21
+    ]
+   ],
+   "shape": {
+    "type": "circle",
+    "cx": 13.335,
+    "cy": 85.09,
+    "r": 3.4
+   },
+   "height": 12.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": false,
+    "outline": false,
+    "height": false
+   },
+   "source": "not in parts_mechanical.md (22 uF 50 V); size assumed",
+   "note": "22 uF 50 V: no size in parts_mechanical.md. Drawn as a 6.3 x 11 can with tolerance (6.8 x 12.5), holes 2.54 apart (takes 2.0 or 2.5 mm leads). Check the chosen part.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "+",
+     "x": 14.605,
+     "y": 85.09,
+     "drill": 0.9,
+     "pad": 1.6,
+     "pin1": true
+    },
+    {
+     "name": "-",
+     "x": 12.065,
+     "y": 85.09,
+     "drill": 0.9,
+     "pad": 1.6
+    }
+   ]
+  },
+  {
+   "ref": "U3",
+   "what": "5V regulator on five holes (Murata OKI-78SR or Pololu D24V22F5)",
+   "family": "regulator_row",
+   "x": 24.13,
+   "y": 81.915,
+   "rotation": 270,
+   "origin_is": "the PG hole",
+   "rotation_0_means": "the five holes in a row reading PG, EN, VIN, GND, VOUT from left to right; the Murata's front (label and inductor) faces the bottom of the page (south); the Pololu, lying flat with its parts up, reaches up the page (north).",
+   "outline": [
+    [
+     20.43,
+     80.645
+    ],
+    [
+     40.64,
+     80.645
+    ],
+    [
+     40.64,
+     98.425
+    ],
+    [
+     20.43,
+     98.425
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 20.43,
+    "y0": 80.645,
+    "x1": 40.64,
+    "y1": 98.425
+   },
+   "height": 25.0,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 3 and 4",
+   "note": "Outline is the box round BOTH regulators (Murata 10.9 x 9.3 keep-out, Pololu 17.8 x 17.8 flat). Height 25.0 is the worst case, the Murata (16.5) in an 8.5 mm socket strip; the Pololu flat on pins is about 9.6.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "PG",
+     "x": 24.13,
+     "y": 81.915,
+     "drill": 1.1,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "EN",
+     "x": 24.13,
+     "y": 84.455,
+     "drill": 1.1,
+     "pad": 1.8
+    },
+    {
+     "name": "VIN",
+     "x": 24.13,
+     "y": 86.995,
+     "drill": 1.1,
+     "pad": 1.8
+    },
+    {
+     "name": "GND",
+     "x": 24.13,
+     "y": 89.535,
+     "drill": 1.1,
+     "pad": 1.8
+    },
+    {
+     "name": "VOUT",
+     "x": 24.13,
+     "y": 92.075,
+     "drill": 1.1,
+     "pad": 1.8
+    }
+   ],
+   "murata_body": {
+    "type": "rect",
+    "x0": 20.43,
+    "y0": 84.085,
+    "x1": 29.73,
+    "y1": 94.985
+   },
+   "pololu_body": {
+    "type": "rect",
+    "x0": 22.86,
+    "y0": 80.645,
+    "x1": 40.64,
+    "y1": 98.425
+   }
+  },
+  {
+   "ref": "J1B",
+   "what": "screw terminal 2-pin 5.08, 12V IN (alternative to J1)",
+   "family": "screw_terminal_5.08",
+   "x": 11.43,
+   "y": 94.615,
+   "rotation": 0,
+   "origin_is": "the left-hand pin",
+   "rotation_0_means": "wire-entry face toward the bottom of the page (south), screws on top, pin 1 at the left.",
+   "outline": [
+    [
+     8.89,
+     89.415
+    ],
+    [
+     19.05,
+     89.415
+    ],
+    [
+     19.05,
+     99.815
+    ],
+    [
+     8.89,
+     99.815
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 8.89,
+    "y0": 89.415,
+    "x1": 19.05,
+    "y1": 99.815
+   },
+   "height": 13.8,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6b",
+   "note": "Outline allows 5.2 mm on both sides of the pin row (the drawing does not label which face the 4.6 mm is measured from); the wire-entry face is taken as 4.6 mm from the row.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 11.43,
+     "y": 94.615,
+     "drill": 1.3,
+     "pad": 2.5,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 16.51,
+     "y": 94.615,
+     "drill": 1.3,
+     "pad": 2.5
+    }
+   ],
+   "label": "12V IN",
+   "edge": "S",
+   "wire_entry": {
+    "side": "S",
+    "face": [
+     [
+      8.89,
+      99.215
+     ],
+     [
+      19.05,
+      99.215
+     ]
+    ],
+    "face_coord": 99.215,
+    "face_coord_worst": 99.815,
+    "wire_z": [
+     2.3,
+     5.1
+    ]
+   }
+  },
+  {
+   "ref": "C2",
+   "what": "470 uF 16V, 5V rail",
+   "family": "cap_radial",
+   "x": 46.99,
+   "y": 90.17,
+   "rotation": 270,
+   "origin_is": "the + lead",
+   "rotation_0_means": "the + lead at the origin, the - lead to the right (east).",
+   "outline": [
+    [
+     52.24,
+     92.71
+    ],
+    [
+     52.0611,
+     94.0688
+    ],
+    [
+     51.5366,
+     95.335
+    ],
+    [
+     50.7023,
+     96.4223
+    ],
+    [
+     49.615,
+     97.2566
+    ],
+    [
+     48.3488,
+     97.7811
+    ],
+    [
+     46.99,
+     97.96
+    ],
+    [
+     45.6312,
+     97.7811
+    ],
+    [
+     44.365,
+     97.2566
+    ],
+    [
+     43.2777,
+     96.4223
+    ],
+    [
+     42.4434,
+     95.335
+    ],
+    [
+     41.9189,
+     94.0688
+    ],
+    [
+     41.74,
+     92.71
+    ],
+    [
+     41.9189,
+     91.3512
+    ],
+    [
+     42.4434,
+     90.085
+    ],
+    [
+     43.2777,
+     88.9977
+    ],
+    [
+     44.365,
+     88.1634
+    ],
+    [
+     45.6312,
+     87.6389
+    ],
+    [
+     46.99,
+     87.46
+    ],
+    [
+     48.3488,
+     87.6389
+    ],
+    [
+     49.615,
+     88.1634
+    ],
+    [
+     50.7023,
+     88.9977
+    ],
+    [
+     51.5366,
+     90.085
+    ],
+    [
+     52.0611,
+     91.3512
+    ]
+   ],
+   "shape": {
+    "type": "circle",
+    "cx": 46.99,
+    "cy": 92.71,
+    "r": 5.25
+   },
+   "height": 17.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": false,
+    "outline": false,
+    "height": false
+   },
+   "source": "not in parts_mechanical.md (470 uF 16 V is not in its table); size assumed",
+   "note": "470 uF 16 V general-purpose: no size in parts_mechanical.md. Drawn as the largest likely can (10 x 16 with tolerance, leads 5.0). An 8 mm can with 3.5 mm leads also fits with the leads spread. Check the chosen part: diameter up to 10.5, lead spacing.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "+",
+     "x": 46.99,
+     "y": 90.17,
+     "drill": 0.9,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "-",
+     "x": 46.99,
+     "y": 95.25,
+     "drill": 0.9,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "R29",
+   "what": "470 ohm, 5V rail to ground (keeps a dead 5V rail low)",
+   "family": "resistor_axial",
+   "x": 42.545,
+   "y": 85.09,
+   "rotation": 0,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     41.645,
+     83.84
+    ],
+    [
+     53.605,
+     83.84
+    ],
+    [
+     53.605,
+     86.34
+    ],
+    [
+     41.645,
+     86.34
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 41.645,
+    "y0": 83.84,
+    "x1": 53.605,
+    "y1": 86.34
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 42.545,
+     "y": 85.09,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 52.705,
+     "y": 85.09,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "TP1",
+   "what": "test point +12V",
+   "family": "test_point",
+   "x": 5.08,
+   "y": 88.9,
+   "rotation": 0,
+   "origin_is": "the hole",
+   "rotation_0_means": "one plated hole; rotation has no effect.",
+   "outline": [
+    [
+     6.08,
+     88.9
+    ],
+    [
+     6.0459,
+     89.1588
+    ],
+    [
+     5.946,
+     89.4
+    ],
+    [
+     5.7871,
+     89.6071
+    ],
+    [
+     5.58,
+     89.766
+    ],
+    [
+     5.3388,
+     89.8659
+    ],
+    [
+     5.08,
+     89.9
+    ],
+    [
+     4.8212,
+     89.8659
+    ],
+    [
+     4.58,
+     89.766
+    ],
+    [
+     4.3729,
+     89.6071
+    ],
+    [
+     4.214,
+     89.4
+    ],
+    [
+     4.1141,
+     89.1588
+    ],
+    [
+     4.08,
+     88.9
+    ],
+    [
+     4.1141,
+     88.6412
+    ],
+    [
+     4.214,
+     88.4
+    ],
+    [
+     4.3729,
+     88.1929
+    ],
+    [
+     4.58,
+     88.034
+    ],
+    [
+     4.8212,
+     87.9341
+    ],
+    [
+     5.08,
+     87.9
+    ],
+    [
+     5.3388,
+     87.9341
+    ],
+    [
+     5.58,
+     88.034
+    ],
+    [
+     5.7871,
+     88.1929
+    ],
+    [
+     5.946,
+     88.4
+    ],
+    [
+     6.0459,
+     88.6412
+    ]
+   ],
+   "shape": {
+    "type": "circle",
+    "cx": 5.08,
+    "cy": 88.9,
+    "r": 1.0
+   },
+   "height": 6.0,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "board feature (plated hole for a probe or a wire loop); not a purchased part; decisions.md 2.1",
+   "note": "1.0 mm hole, 2.0 mm pad. Height 6 allows for a wire loop; a bare hole is flat.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 5.08,
+     "y": 88.9,
+     "drill": 1.0,
+     "pad": 2.0,
+     "pin1": true
+    }
+   ],
+   "label": "12V"
+  },
+  {
+   "ref": "TP2",
+   "what": "test point +5V",
+   "family": "test_point",
+   "x": 6.985,
+   "y": 85.09,
+   "rotation": 0,
+   "origin_is": "the hole",
+   "rotation_0_means": "one plated hole; rotation has no effect.",
+   "outline": [
+    [
+     7.985,
+     85.09
+    ],
+    [
+     7.9509,
+     85.3488
+    ],
+    [
+     7.851,
+     85.59
+    ],
+    [
+     7.6921,
+     85.7971
+    ],
+    [
+     7.485,
+     85.956
+    ],
+    [
+     7.2438,
+     86.0559
+    ],
+    [
+     6.985,
+     86.09
+    ],
+    [
+     6.7262,
+     86.0559
+    ],
+    [
+     6.485,
+     85.956
+    ],
+    [
+     6.2779,
+     85.7971
+    ],
+    [
+     6.119,
+     85.59
+    ],
+    [
+     6.0191,
+     85.3488
+    ],
+    [
+     5.985,
+     85.09
+    ],
+    [
+     6.0191,
+     84.8312
+    ],
+    [
+     6.119,
+     84.59
+    ],
+    [
+     6.2779,
+     84.3829
+    ],
+    [
+     6.485,
+     84.224
+    ],
+    [
+     6.7262,
+     84.1241
+    ],
+    [
+     6.985,
+     84.09
+    ],
+    [
+     7.2438,
+     84.1241
+    ],
+    [
+     7.485,
+     84.224
+    ],
+    [
+     7.6921,
+     84.3829
+    ],
+    [
+     7.851,
+     84.59
+    ],
+    [
+     7.9509,
+     84.8312
+    ]
+   ],
+   "shape": {
+    "type": "circle",
+    "cx": 6.985,
+    "cy": 85.09,
+    "r": 1.0
+   },
+   "height": 6.0,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "board feature (plated hole for a probe or a wire loop); not a purchased part; decisions.md 2.1",
+   "note": "1.0 mm hole, 2.0 mm pad. Height 6 allows for a wire loop; a bare hole is flat.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 6.985,
+     "y": 85.09,
+     "drill": 1.0,
+     "pad": 2.0,
+     "pin1": true
+    }
+   ],
+   "label": "5V"
+  },
+  {
+   "ref": "TP4",
+   "what": "test point GND",
+   "family": "test_point",
+   "x": 3.175,
+   "y": 85.09,
+   "rotation": 0,
+   "origin_is": "the hole",
+   "rotation_0_means": "one plated hole; rotation has no effect.",
+   "outline": [
+    [
+     4.175,
+     85.09
+    ],
+    [
+     4.1409,
+     85.3488
+    ],
+    [
+     4.041,
+     85.59
+    ],
+    [
+     3.8821,
+     85.7971
+    ],
+    [
+     3.675,
+     85.956
+    ],
+    [
+     3.4338,
+     86.0559
+    ],
+    [
+     3.175,
+     86.09
+    ],
+    [
+     2.9162,
+     86.0559
+    ],
+    [
+     2.675,
+     85.956
+    ],
+    [
+     2.4679,
+     85.7971
+    ],
+    [
+     2.309,
+     85.59
+    ],
+    [
+     2.2091,
+     85.3488
+    ],
+    [
+     2.175,
+     85.09
+    ],
+    [
+     2.2091,
+     84.8312
+    ],
+    [
+     2.309,
+     84.59
+    ],
+    [
+     2.4679,
+     84.3829
+    ],
+    [
+     2.675,
+     84.224
+    ],
+    [
+     2.9162,
+     84.1241
+    ],
+    [
+     3.175,
+     84.09
+    ],
+    [
+     3.4338,
+     84.1241
+    ],
+    [
+     3.675,
+     84.224
+    ],
+    [
+     3.8821,
+     84.3829
+    ],
+    [
+     4.041,
+     84.59
+    ],
+    [
+     4.1409,
+     84.8312
+    ]
+   ],
+   "shape": {
+    "type": "circle",
+    "cx": 3.175,
+    "cy": 85.09,
+    "r": 1.0
+   },
+   "height": 6.0,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "board feature (plated hole for a probe or a wire loop); not a purchased part; decisions.md 2.1",
+   "note": "1.0 mm hole, 2.0 mm pad. Height 6 allows for a wire loop; a bare hole is flat.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 3.175,
+     "y": 85.09,
+     "drill": 1.0,
+     "pad": 2.0,
+     "pin1": true
+    }
+   ],
+   "label": "GND"
+  },
+  {
+   "ref": "J7",
+   "what": "DC barrel jack 5.5 x 2.5 (Wurth 694108301002), UV OUT",
+   "family": "barrel_jack",
+   "x": 69.85,
+   "y": 100.0,
+   "rotation": 0,
+   "origin_is": "the centre of the plug-entry face",
+   "rotation_0_means": "plug-entry face toward the bottom of the page (south), on the line y = 0; terminal 3 (the switch contact) on the right.",
+   "outline": [
+    [
+     64.35,
+     85.5
+    ],
+    [
+     75.5,
+     85.5
+    ],
+    [
+     75.5,
+     100.0
+    ],
+    [
+     64.35,
+     100.0
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 64.35,
+    "y0": 85.5,
+    "x1": 75.5,
+    "y1": 100.0
+   },
+   "height": 11.0,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": false,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6a-2",
+   "note": "Footprint is the Wurth 694108301002 (5.5 x 2.5 mm, three plated slots). NOT CONFIRMED: that terminal 2 is the sleeve (it rests on the datasheet's circuit diagram): check with a meter that pin 2 reaches the plug's outer sleeve with a plug IN. The CUI PJ-102AH was not read and may not fit. Placed with its front face flush with the board edge (overhang is not on the drawing). UV OUT: centre pin = UV_LIGHT_P (switched-on +12V), sleeve = UV_LIGHT_N (the switched minus from Q2, NOT ground). The 2.5 mm centre pin means the 12 V adapter's 2.1 mm plug cannot be pushed into UV OUT by mistake.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 69.85,
+     "y": 86.5,
+     "drill": 0.7,
+     "pad": 4.2,
+     "pad_shape": "rect",
+     "pad_size": [
+      4.2,
+      1.7
+     ],
+     "slot": [
+      3.2,
+      0.7
+     ],
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 69.85,
+     "y": 92.3,
+     "drill": 0.7,
+     "pad": 3.8,
+     "pad_shape": "rect",
+     "pad_size": [
+      3.8,
+      1.7
+     ],
+     "slot": [
+      2.8,
+      0.7
+     ]
+    },
+    {
+     "name": "3",
+     "x": 74.65,
+     "y": 89.45,
+     "drill": 0.7,
+     "pad": 3.8,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.7,
+      3.8
+     ],
+     "slot": [
+      0.7,
+      2.8
+     ]
+    }
+   ],
+   "label": "UV OUT",
+   "edge": "S",
+   "off_grid": "front face flush with the board edge; the slot positions are the maker's",
+   "mating": {
+    "side": "S",
+    "face": [
+     [
+      65.35,
+      100.0
+     ],
+     [
+      74.35,
+      100.0
+     ]
+    ],
+    "face_coord": 100.0,
+    "axis_z": 6.4,
+    "plug_diameter": 11.0,
+    "centre_pin": 2.5,
+    "part": "Wurth 694108301002"
+   }
+  },
+  {
+   "ref": "F2",
+   "what": "resettable fuse, UV supply (5 A placeholder)",
+   "family": "ptc_fuse",
+   "x": 57.785,
+   "y": 95.25,
+   "rotation": 90,
+   "origin_is": "lead 1",
+   "rotation_0_means": "lead 1 at the left; TWO holes named 2, at 5.08 and at 10.16 mm to the right of it, joined in copper: use whichever suits the fuse's lead spacing.",
+   "outline": [
+    [
+     55.785,
+     81.35
+    ],
+    [
+     59.785,
+     81.35
+    ],
+    [
+     59.785,
+     98.95
+    ],
+    [
+     55.785,
+     98.95
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 55.785,
+    "y0": 81.35,
+    "x1": 59.785,
+    "y1": 98.95
+   },
+   "height": 26.0,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": false,
+    "outline": false,
+    "height": false
+   },
+   "source": "not in parts_mechanical.md (only the 3 A MF-R300 is); size assumed",
+   "note": "The 5 A fuse is a placeholder and has no drawing in parts_mechanical.md. Holes are given at 5.08 and 10.16 mm from lead 1 so either a 5.1 mm or a 10.2 mm lead spacing fits; outline 17.6 x 4.0 and height 26 are allowances for a larger disc. Check the chosen fuse, or fit a wire link. Stands north-south in the column W1 used to have (revision B.5): lead 1 (from VIN_RAW) at the south end, where the 12V strip along the south edge arrives; the two holes named 2 north of it, toward Q3.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 57.785,
+     "y": 95.25,
+     "drill": 1.2,
+     "pad": 2.6,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 57.785,
+     "y": 90.17,
+     "drill": 1.2,
+     "pad": 2.6
+    },
+    {
+     "name": "2",
+     "x": 57.785,
+     "y": 85.09,
+     "drill": 1.2,
+     "pad": 2.6
+    }
+   ]
+  },
+  {
+   "ref": "Q3",
+   "what": "IRF4905 reverse guard for the UV supply, upright",
+   "family": "to220_upright",
+   "x": 63.5,
+   "y": 80.645,
+   "rotation": 0,
+   "origin_is": "the gate pin",
+   "rotation_0_means": "printed plastic face toward the bottom of the page (south), metal tab at the back (north); pins read G, D, S from left to right.",
+   "outline": [
+    [
+     60.69,
+     77.745
+    ],
+    [
+     71.39,
+     77.745
+    ],
+    [
+     71.39,
+     83.445
+    ],
+    [
+     60.69,
+     83.445
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 60.69,
+    "y0": 77.745,
+    "x1": 71.39,
+    "y1": 83.445
+   },
+   "height": 21.0,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": false
+   },
+   "source": "parts_mechanical.md section 6e",
+   "note": "Pin order and outline from the Infineon datasheets. Height depends on how far the leads are pushed in (17.8 to 20.6 derived); 21 allowed. The tab is the DRAIN.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "G",
+     "x": 63.5,
+     "y": 80.645,
+     "drill": 1.3,
+     "pad": 2.8,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.9,
+      2.8
+     ],
+     "pin1": true
+    },
+    {
+     "name": "D",
+     "x": 66.04,
+     "y": 80.645,
+     "drill": 1.3,
+     "pad": 2.8,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.9,
+      2.8
+     ]
+    },
+    {
+     "name": "S",
+     "x": 68.58,
+     "y": 80.645,
+     "drill": 1.3,
+     "pad": 2.8,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.9,
+      2.8
+     ]
+    }
+   ],
+   "tab": {
+    "side": "N",
+    "face": [
+     [
+      60.69,
+      77.745
+     ],
+     [
+      71.39,
+      77.745
+     ]
+    ],
+    "net_is": "drain"
+   }
+  },
+  {
+   "ref": "D2",
+   "what": "12V zener across Q3's gate",
+   "family": "diode_do35",
+   "x": 63.5,
+   "y": 75.565,
+   "rotation": 0,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, anode (A) at the left, cathode (K, banded end) 7.62 mm to the right.",
+   "outline": [
+    [
+     62.7,
+     74.715
+    ],
+    [
+     71.92,
+     74.715
+    ],
+    [
+     71.92,
+     76.415
+    ],
+    [
+     62.7,
+     76.415
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 62.7,
+    "y0": 74.715,
+    "x1": 71.92,
+    "y1": 76.415
+   },
+   "height": 1.7,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6i",
+   "note": "BZX55C12 in DO-35: body up to 3.9 x 1.7, leads up to 0.6. The band is the cathode (K).",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "A",
+     "x": 63.5,
+     "y": 75.565,
+     "drill": 0.8,
+     "pad": 1.6,
+     "pin1": true
+    },
+    {
+     "name": "K",
+     "x": 71.12,
+     "y": 75.565,
+     "drill": 0.8,
+     "pad": 1.6
+    }
+   ]
+  },
+  {
+   "ref": "R24",
+   "what": "10k, Q3 gate to ground",
+   "family": "resistor_axial",
+   "x": 62.865,
+   "y": 72.39,
+   "rotation": 0,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     61.965,
+     71.14
+    ],
+    [
+     73.925,
+     71.14
+    ],
+    [
+     73.925,
+     73.64
+    ],
+    [
+     61.965,
+     73.64
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 61.965,
+    "y0": 71.14,
+    "x1": 73.925,
+    "y1": 73.64
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 62.865,
+     "y": 72.39,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 73.025,
+     "y": 72.39,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "D4",
+   "what": "SB560 across the UV light",
+   "family": "diode_do201ad",
+   "x": 78.74,
+   "y": 86.36,
+   "rotation": 90,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, anode (A) at the left, cathode (K, banded end) 15.24 mm to the right.",
+   "outline": [
+    [
+     76.09,
+     69.82
+    ],
+    [
+     81.39,
+     69.82
+    ],
+    [
+     81.39,
+     87.66
+    ],
+    [
+     76.09,
+     87.66
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 76.09,
+    "y0": 69.82,
+    "x1": 81.39,
+    "y1": 87.66
+   },
+   "height": 5.3,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6i",
+   "note": "SB560 in DO-201AD: body up to 9.5 x 5.3, leads up to 1.32. The band is the cathode (K).",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "A",
+     "x": 78.74,
+     "y": 86.36,
+     "drill": 1.6,
+     "pad": 2.6,
+     "pin1": true
+    },
+    {
+     "name": "K",
+     "x": 78.74,
+     "y": 71.12,
+     "drill": 1.6,
+     "pad": 2.6
+    }
+   ]
+  },
+  {
+   "ref": "Q2",
+   "what": "IRLZ44N UV switch, upright, room for a clip-on heatsink",
+   "family": "to220_upright",
+   "x": 85.725,
+   "y": 79.375,
+   "rotation": 0,
+   "origin_is": "the gate pin",
+   "rotation_0_means": "printed plastic face toward the bottom of the page (south), metal tab at the back (north); pins read G, D, S from left to right.",
+   "outline": [
+    [
+     82.915,
+     76.475
+    ],
+    [
+     93.615,
+     76.475
+    ],
+    [
+     93.615,
+     82.175
+    ],
+    [
+     82.915,
+     82.175
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 82.915,
+    "y0": 76.475,
+    "x1": 93.615,
+    "y1": 82.175
+   },
+   "height": 21.0,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": false
+   },
+   "source": "parts_mechanical.md section 6e",
+   "note": "Pin order and outline from the Infineon datasheets. Height depends on how far the leads are pushed in (17.8 to 20.6 derived); 21 allowed. The tab is the DRAIN. Stays cool up to about 3 A of UV light; above that it needs a clip-on heatsink (its tab reaches about 160 C at 5 A), so the 8 mm behind the tab is kept empty. Keep it 10 mm or more from any case wall. The heatsink's own height is not known: allow 30 mm.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "G",
+     "x": 85.725,
+     "y": 79.375,
+     "drill": 1.3,
+     "pad": 2.8,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.9,
+      2.8
+     ],
+     "pin1": true
+    },
+    {
+     "name": "D",
+     "x": 88.265,
+     "y": 79.375,
+     "drill": 1.3,
+     "pad": 2.8,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.9,
+      2.8
+     ]
+    },
+    {
+     "name": "S",
+     "x": 90.805,
+     "y": 79.375,
+     "drill": 1.3,
+     "pad": 2.8,
+     "pad_shape": "rect",
+     "pad_size": [
+      1.9,
+      2.8
+     ]
+    }
+   ],
+   "tab": {
+    "side": "N",
+    "face": [
+     [
+      82.915,
+      76.475
+     ],
+     [
+      93.615,
+      76.475
+     ]
+    ],
+    "net_is": "drain"
+   },
+   "heatsink_clear": 8.0
+  },
+  {
+   "ref": "R18",
+   "what": "10k, Q2 gate to ground",
+   "family": "resistor_axial",
+   "x": 84.455,
+   "y": 84.455,
+   "rotation": 0,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     83.555,
+     83.205
+    ],
+    [
+     95.515,
+     83.205
+    ],
+    [
+     95.515,
+     85.705
+    ],
+    [
+     83.555,
+     85.705
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 83.555,
+    "y0": 83.205,
+    "x1": 95.515,
+    "y1": 85.705
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 84.455,
+     "y": 84.455,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 94.615,
+     "y": 84.455,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "R13",
+   "what": "100 ohm, Q2 gate",
+   "family": "resistor_axial",
+   "x": 94.615,
+   "y": 87.63,
+   "rotation": 180,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     83.555,
+     86.38
+    ],
+    [
+     95.515,
+     86.38
+    ],
+    [
+     95.515,
+     88.88
+    ],
+    [
+     83.555,
+     88.88
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 83.555,
+    "y0": 86.38,
+    "x1": 95.515,
+    "y1": 88.88
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 94.615,
+     "y": 87.63,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 84.455,
+     "y": 87.63,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "J11",
+   "what": "pluggable terminal 2-pin 3.81, SPEAKER",
+   "family": "pluggable_3.81",
+   "x": 83.82,
+   "y": 91.44,
+   "rotation": 0,
+   "origin_is": "pin 1",
+   "rotation_0_means": "open (mating) face toward the bottom of the page (south), pin 1 at the left.",
+   "outline": [
+    [
+     81.32,
+     90.24
+    ],
+    [
+     90.13,
+     90.24
+    ],
+    [
+     90.13,
+     99.44
+    ],
+    [
+     81.32,
+     99.44
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 81.32,
+    "y0": 90.24,
+    "x1": 90.13,
+    "y1": 99.44
+   },
+   "height": 7.2,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6c",
+   "note": "Header only. The mating plug sticks out 9.0 mm past the open face and is taken as 12.5 mm tall (estimate) and 7.62 mm wide. Only the 3-way and 4-way headers were read; this 2-way body length (8.81) is derived as first-to-last pin plus 2 x 2.5: check the part.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 83.82,
+     "y": 91.44,
+     "drill": 1.4,
+     "pad": 2.4,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 87.63,
+     "y": 91.44,
+     "drill": 1.4,
+     "pad": 2.4
+    }
+   ],
+   "label": "SPEAKER",
+   "edge": "S",
+   "mating": {
+    "side": "S",
+    "face": [
+     [
+      81.32,
+      99.44
+     ],
+     [
+      90.13,
+      99.44
+     ]
+    ],
+    "face_coord": 99.44,
+    "plug_width": 7.62,
+    "plug_top_z": 12.5,
+    "plug_protrusion": 9.0
+   }
+  },
+  {
+   "ref": "J4",
+   "what": "pluggable terminal 4-pin 3.81, BUTTON",
+   "family": "pluggable_3.81",
+   "x": 95.885,
+   "y": 91.44,
+   "rotation": 0,
+   "origin_is": "pin 1",
+   "rotation_0_means": "open (mating) face toward the bottom of the page (south), pin 1 at the left.",
+   "outline": [
+    [
+     93.385,
+     90.24
+    ],
+    [
+     109.815,
+     90.24
+    ],
+    [
+     109.815,
+     99.44
+    ],
+    [
+     93.385,
+     99.44
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 93.385,
+    "y0": 90.24,
+    "x1": 109.815,
+    "y1": 99.44
+   },
+   "height": 7.2,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6c",
+   "note": "Header only. The mating plug sticks out 9.0 mm past the open face and is taken as 12.5 mm tall (estimate) and 15.24 mm wide.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 95.885,
+     "y": 91.44,
+     "drill": 1.4,
+     "pad": 2.4,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 99.695,
+     "y": 91.44,
+     "drill": 1.4,
+     "pad": 2.4
+    },
+    {
+     "name": "3",
+     "x": 103.505,
+     "y": 91.44,
+     "drill": 1.4,
+     "pad": 2.4
+    },
+    {
+     "name": "4",
+     "x": 107.315,
+     "y": 91.44,
+     "drill": 1.4,
+     "pad": 2.4
+    }
+   ],
+   "label": "BUTTON",
+   "edge": "S",
+   "mating": {
+    "side": "S",
+    "face": [
+     [
+      93.385,
+      99.44
+     ],
+     [
+      109.815,
+      99.44
+     ]
+    ],
+    "face_coord": 99.44,
+    "plug_width": 15.24,
+    "plug_top_z": 12.5,
+    "plug_protrusion": 9.0
+   }
+  },
+  {
+   "ref": "J5",
+   "what": "pluggable terminal 3-pin 3.81, RING 1 FRONT",
+   "family": "pluggable_3.81",
+   "x": 115.57,
+   "y": 91.44,
+   "rotation": 0,
+   "origin_is": "pin 1",
+   "rotation_0_means": "open (mating) face toward the bottom of the page (south), pin 1 at the left.",
+   "outline": [
+    [
+     113.07,
+     90.24
+    ],
+    [
+     125.69,
+     90.24
+    ],
+    [
+     125.69,
+     99.44
+    ],
+    [
+     113.07,
+     99.44
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 113.07,
+    "y0": 90.24,
+    "x1": 125.69,
+    "y1": 99.44
+   },
+   "height": 7.2,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6c",
+   "note": "Header only. The mating plug sticks out 9.0 mm past the open face and is taken as 12.5 mm tall (estimate) and 11.43 mm wide.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 115.57,
+     "y": 91.44,
+     "drill": 1.4,
+     "pad": 2.4,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 119.38,
+     "y": 91.44,
+     "drill": 1.4,
+     "pad": 2.4
+    },
+    {
+     "name": "3",
+     "x": 123.19,
+     "y": 91.44,
+     "drill": 1.4,
+     "pad": 2.4
+    }
+   ],
+   "label": "RING 1 FRONT",
+   "edge": "S",
+   "mating": {
+    "side": "S",
+    "face": [
+     [
+      113.07,
+      99.44
+     ],
+     [
+      125.69,
+      99.44
+     ]
+    ],
+    "face_coord": 99.44,
+    "plug_width": 11.43,
+    "plug_top_z": 12.5,
+    "plug_protrusion": 9.0
+   }
+  },
+  {
+   "ref": "J6",
+   "what": "pluggable terminal 3-pin 3.81, RING 2 BACK",
+   "family": "pluggable_3.81",
+   "x": 131.445,
+   "y": 91.44,
+   "rotation": 0,
+   "origin_is": "pin 1",
+   "rotation_0_means": "open (mating) face toward the bottom of the page (south), pin 1 at the left.",
+   "outline": [
+    [
+     128.945,
+     90.24
+    ],
+    [
+     141.565,
+     90.24
+    ],
+    [
+     141.565,
+     99.44
+    ],
+    [
+     128.945,
+     99.44
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 128.945,
+    "y0": 90.24,
+    "x1": 141.565,
+    "y1": 99.44
+   },
+   "height": 7.2,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6c",
+   "note": "Header only. The mating plug sticks out 9.0 mm past the open face and is taken as 12.5 mm tall (estimate) and 11.43 mm wide.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 131.445,
+     "y": 91.44,
+     "drill": 1.4,
+     "pad": 2.4,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 135.255,
+     "y": 91.44,
+     "drill": 1.4,
+     "pad": 2.4
+    },
+    {
+     "name": "3",
+     "x": 139.065,
+     "y": 91.44,
+     "drill": 1.4,
+     "pad": 2.4
+    }
+   ],
+   "label": "RING 2 BACK",
+   "edge": "S",
+   "mating": {
+    "side": "S",
+    "face": [
+     [
+      128.945,
+      99.44
+     ],
+     [
+      141.565,
+      99.44
+     ]
+    ],
+    "face_coord": 99.44,
+    "plug_width": 11.43,
+    "plug_top_z": 12.5,
+    "plug_protrusion": 9.0
+   }
+  },
+  {
+   "ref": "R12",
+   "what": "330 ohm, ring 3 data to J4",
+   "family": "resistor_axial",
+   "x": 99.695,
+   "y": 77.47,
+   "rotation": 270,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     98.445,
+     76.57
+    ],
+    [
+     100.945,
+     76.57
+    ],
+    [
+     100.945,
+     88.53
+    ],
+    [
+     98.445,
+     88.53
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 98.445,
+    "y0": 76.57,
+    "x1": 100.945,
+    "y1": 88.53
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 99.695,
+     "y": 77.47,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 99.695,
+     "y": 87.63,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "R27",
+   "what": "2.2k, button pin to GP14",
+   "family": "resistor_axial",
+   "x": 104.14,
+   "y": 87.63,
+   "rotation": 90,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     102.89,
+     76.57
+    ],
+    [
+     105.39,
+     76.57
+    ],
+    [
+     105.39,
+     88.53
+    ],
+    [
+     102.89,
+     88.53
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 102.89,
+    "y0": 76.57,
+    "x1": 105.39,
+    "y1": 88.53
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 104.14,
+     "y": 87.63,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 104.14,
+     "y": 77.47,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "R26",
+   "what": "10k pull-up on the button pin",
+   "family": "resistor_axial",
+   "x": 107.315,
+   "y": 87.63,
+   "rotation": 90,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     106.065,
+     76.57
+    ],
+    [
+     108.565,
+     76.57
+    ],
+    [
+     108.565,
+     88.53
+    ],
+    [
+     106.065,
+     88.53
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 106.065,
+    "y0": 76.57,
+    "x1": 108.565,
+    "y1": 88.53
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 107.315,
+     "y": 87.63,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 107.315,
+     "y": 77.47,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "D5",
+   "what": "BAT85 clamp, GP14 to 3V3",
+   "family": "diode_do35",
+   "x": 102.87,
+   "y": 73.66,
+   "rotation": 0,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, anode (A) at the left, cathode (K, banded end) 7.62 mm to the right.",
+   "outline": [
+    [
+     102.07,
+     72.81
+    ],
+    [
+     111.29,
+     72.81
+    ],
+    [
+     111.29,
+     74.51
+    ],
+    [
+     102.07,
+     74.51
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 102.07,
+    "y0": 72.81,
+    "x1": 111.29,
+    "y1": 74.51
+   },
+   "height": 1.7,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "parts_mechanical.md section 6m",
+   "note": "BAT85 (Vishay BAT85S) in DO-35 glass: body up to 3.9 x 1.7, leads up to 0.6; same footprint as the DO-35 zeners. The band is the cathode (K). NOT a DO-41 part.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "A",
+     "x": 102.87,
+     "y": 73.66,
+     "drill": 0.8,
+     "pad": 1.6,
+     "pin1": true
+    },
+    {
+     "name": "K",
+     "x": 110.49,
+     "y": 73.66,
+     "drill": 0.8,
+     "pad": 1.6
+    }
+   ]
+  },
+  {
+   "ref": "C4",
+   "what": "100 nF on GP14",
+   "family": "cap_ceramic",
+   "x": 100.33,
+   "y": 69.85,
+   "rotation": 0,
+   "origin_is": "lead 1",
+   "rotation_0_means": "lead 1 at the left, lead 2 5.08 mm to the right.",
+   "outline": [
+    [
+     99.53,
+     68.25
+    ],
+    [
+     106.21,
+     68.25
+    ],
+    [
+     106.21,
+     71.45
+    ],
+    [
+     99.53,
+     71.45
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 99.53,
+    "y0": 68.25,
+    "x1": 106.21,
+    "y1": 71.45
+   },
+   "height": 6.0,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": false,
+    "outline": false,
+    "height": false
+   },
+   "source": "not in parts_mechanical.md (100 nF 50 V ceramic); size assumed",
+   "note": "Radial ceramic disc/MLCC assumed: 5.08 mm leads, body up to 6.0 x 3.2, 6 mm tall. A 2.54 mm part fits with its leads spread. Nothing critical to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 100.33,
+     "y": 69.85,
+     "drill": 0.8,
+     "pad": 1.6,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 105.41,
+     "y": 69.85,
+     "drill": 0.8,
+     "pad": 1.6
+    }
+   ]
+  },
+  {
+   "ref": "TP3",
+   "what": "test point +3V3",
+   "family": "test_point",
+   "x": 111.125,
+   "y": 80.01,
+   "rotation": 0,
+   "origin_is": "the hole",
+   "rotation_0_means": "one plated hole; rotation has no effect.",
+   "outline": [
+    [
+     112.125,
+     80.01
+    ],
+    [
+     112.0909,
+     80.2688
+    ],
+    [
+     111.991,
+     80.51
+    ],
+    [
+     111.8321,
+     80.7171
+    ],
+    [
+     111.625,
+     80.876
+    ],
+    [
+     111.3838,
+     80.9759
+    ],
+    [
+     111.125,
+     81.01
+    ],
+    [
+     110.8662,
+     80.9759
+    ],
+    [
+     110.625,
+     80.876
+    ],
+    [
+     110.4179,
+     80.7171
+    ],
+    [
+     110.259,
+     80.51
+    ],
+    [
+     110.1591,
+     80.2688
+    ],
+    [
+     110.125,
+     80.01
+    ],
+    [
+     110.1591,
+     79.7512
+    ],
+    [
+     110.259,
+     79.51
+    ],
+    [
+     110.4179,
+     79.3029
+    ],
+    [
+     110.625,
+     79.144
+    ],
+    [
+     110.8662,
+     79.0441
+    ],
+    [
+     111.125,
+     79.01
+    ],
+    [
+     111.3838,
+     79.0441
+    ],
+    [
+     111.625,
+     79.144
+    ],
+    [
+     111.8321,
+     79.3029
+    ],
+    [
+     111.991,
+     79.51
+    ],
+    [
+     112.0909,
+     79.7512
+    ]
+   ],
+   "shape": {
+    "type": "circle",
+    "cx": 111.125,
+    "cy": 80.01,
+    "r": 1.0
+   },
+   "height": 6.0,
+   "confirmed": true,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": true
+   },
+   "source": "board feature (plated hole for a probe or a wire loop); not a purchased part; decisions.md 2.1",
+   "note": "1.0 mm hole, 2.0 mm pad. Height 6 allows for a wire loop; a bare hole is flat.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 111.125,
+     "y": 80.01,
+     "drill": 1.0,
+     "pad": 2.0,
+     "pin1": true
+    }
+   ],
+   "label": "3V3"
+  },
+  {
+   "ref": "R17",
+   "what": "4.7k pull-down, UV control",
+   "family": "resistor_axial",
+   "x": 106.68,
+   "y": 61.595,
+   "rotation": 180,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     95.62,
+     60.345
+    ],
+    [
+     107.58,
+     60.345
+    ],
+    [
+     107.58,
+     62.845
+    ],
+    [
+     95.62,
+     62.845
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 95.62,
+    "y0": 60.345,
+    "x1": 107.58,
+    "y1": 62.845
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 106.68,
+     "y": 61.595,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 96.52,
+     "y": 61.595,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "R16",
+   "what": "4.7k pull-down, ring 3",
+   "family": "resistor_axial",
+   "x": 106.68,
+   "y": 64.77,
+   "rotation": 180,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     95.62,
+     63.52
+    ],
+    [
+     107.58,
+     63.52
+    ],
+    [
+     107.58,
+     66.02
+    ],
+    [
+     95.62,
+     66.02
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 95.62,
+    "y0": 63.52,
+    "x1": 107.58,
+    "y1": 66.02
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 106.68,
+     "y": 64.77,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 96.52,
+     "y": 64.77,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "C3",
+   "what": "100 nF at U4",
+   "family": "cap_ceramic",
+   "x": 109.855,
+   "y": 62.865,
+   "rotation": 270,
+   "origin_is": "lead 1",
+   "rotation_0_means": "lead 1 at the left, lead 2 5.08 mm to the right.",
+   "outline": [
+    [
+     108.255,
+     62.065
+    ],
+    [
+     111.455,
+     62.065
+    ],
+    [
+     111.455,
+     68.745
+    ],
+    [
+     108.255,
+     68.745
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 108.255,
+    "y0": 62.065,
+    "x1": 111.455,
+    "y1": 68.745
+   },
+   "height": 6.0,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": false,
+    "outline": false,
+    "height": false
+   },
+   "source": "not in parts_mechanical.md (100 nF 50 V ceramic); size assumed",
+   "note": "Radial ceramic disc/MLCC assumed: 5.08 mm leads, body up to 6.0 x 3.2, 6 mm tall. A 2.54 mm part fits with its leads spread. Nothing critical to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 109.855,
+     "y": 62.865,
+     "drill": 0.8,
+     "pad": 1.6,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 109.855,
+     "y": 67.945,
+     "drill": 0.8,
+     "pad": 1.6
+    }
+   ]
+  },
+  {
+   "ref": "U4",
+   "what": "74AHCT125 in a DIP-14 socket",
+   "family": "dip14_socket",
+   "x": 114.3,
+   "y": 70.485,
+   "rotation": 90,
+   "origin_is": "pin 1",
+   "rotation_0_means": "notch (pin-1 end) at the top (north); pins 1 to 7 down the left side, pins 8 to 14 up the right side.",
+   "outline": [
+    [
+     112.075,
+     61.595
+    ],
+    [
+     131.765,
+     61.595
+    ],
+    [
+     131.765,
+     71.755
+    ],
+    [
+     112.075,
+     71.755
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 112.075,
+    "y0": 61.595,
+    "x1": 131.765,
+    "y1": 71.755
+   },
+   "height": 10.2,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": true,
+    "height": false
+   },
+   "source": "parts_mechanical.md section 6f and 6j",
+   "note": "Socket outline plus 0.95 mm at each end for the longest chip body. Height 10.2 is a derived upper bound (socket 5.10 + chip 5.08).",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 114.3,
+     "y": 70.485,
+     "drill": 1.0,
+     "pad": 1.6,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 116.84,
+     "y": 70.485,
+     "drill": 1.0,
+     "pad": 1.6
+    },
+    {
+     "name": "3",
+     "x": 119.38,
+     "y": 70.485,
+     "drill": 1.0,
+     "pad": 1.6
+    },
+    {
+     "name": "4",
+     "x": 121.92,
+     "y": 70.485,
+     "drill": 1.0,
+     "pad": 1.6
+    },
+    {
+     "name": "5",
+     "x": 124.46,
+     "y": 70.485,
+     "drill": 1.0,
+     "pad": 1.6
+    },
+    {
+     "name": "6",
+     "x": 127.0,
+     "y": 70.485,
+     "drill": 1.0,
+     "pad": 1.6
+    },
+    {
+     "name": "7",
+     "x": 129.54,
+     "y": 70.485,
+     "drill": 1.0,
+     "pad": 1.6
+    },
+    {
+     "name": "8",
+     "x": 129.54,
+     "y": 62.865,
+     "drill": 1.0,
+     "pad": 1.6
+    },
+    {
+     "name": "9",
+     "x": 127.0,
+     "y": 62.865,
+     "drill": 1.0,
+     "pad": 1.6
+    },
+    {
+     "name": "10",
+     "x": 124.46,
+     "y": 62.865,
+     "drill": 1.0,
+     "pad": 1.6
+    },
+    {
+     "name": "11",
+     "x": 121.92,
+     "y": 62.865,
+     "drill": 1.0,
+     "pad": 1.6
+    },
+    {
+     "name": "12",
+     "x": 119.38,
+     "y": 62.865,
+     "drill": 1.0,
+     "pad": 1.6
+    },
+    {
+     "name": "13",
+     "x": 116.84,
+     "y": 62.865,
+     "drill": 1.0,
+     "pad": 1.6
+    },
+    {
+     "name": "14",
+     "x": 114.3,
+     "y": 62.865,
+     "drill": 1.0,
+     "pad": 1.6
+    }
+   ]
+  },
+  {
+   "ref": "R14",
+   "what": "4.7k pull-down, ring 1",
+   "family": "resistor_axial",
+   "x": 116.205,
+   "y": 73.66,
+   "rotation": 270,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     114.955,
+     72.76
+    ],
+    [
+     117.455,
+     72.76
+    ],
+    [
+     117.455,
+     84.72
+    ],
+    [
+     114.955,
+     84.72
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 114.955,
+    "y0": 72.76,
+    "x1": 117.455,
+    "y1": 84.72
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 116.205,
+     "y": 73.66,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 116.205,
+     "y": 83.82,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "R10",
+   "what": "330 ohm, ring 1 data to J5",
+   "family": "resistor_axial",
+   "x": 119.38,
+   "y": 73.66,
+   "rotation": 270,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     118.13,
+     72.76
+    ],
+    [
+     120.63,
+     72.76
+    ],
+    [
+     120.63,
+     84.72
+    ],
+    [
+     118.13,
+     84.72
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 118.13,
+    "y0": 72.76,
+    "x1": 120.63,
+    "y1": 84.72
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 119.38,
+     "y": 73.66,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 119.38,
+     "y": 83.82,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "R15",
+   "what": "4.7k pull-down, ring 2",
+   "family": "resistor_axial",
+   "x": 123.825,
+   "y": 73.66,
+   "rotation": 270,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     122.575,
+     72.76
+    ],
+    [
+     125.075,
+     72.76
+    ],
+    [
+     125.075,
+     84.72
+    ],
+    [
+     122.575,
+     84.72
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 122.575,
+    "y0": 72.76,
+    "x1": 125.075,
+    "y1": 84.72
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 123.825,
+     "y": 73.66,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 123.825,
+     "y": 83.82,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "R11",
+   "what": "330 ohm, ring 2 data to J6",
+   "family": "resistor_axial",
+   "x": 127.0,
+   "y": 73.66,
+   "rotation": 270,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     125.75,
+     72.76
+    ],
+    [
+     128.25,
+     72.76
+    ],
+    [
+     128.25,
+     84.72
+    ],
+    [
+     125.75,
+     84.72
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 125.75,
+    "y0": 72.76,
+    "x1": 128.25,
+    "y1": 84.72
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 127.0,
+     "y": 73.66,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 127.0,
+     "y": 83.82,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  },
+  {
+   "ref": "LED1",
+   "what": "green power LED",
+   "family": "led_5mm",
+   "x": 137.795,
+   "y": 66.04,
+   "rotation": 0,
+   "origin_is": "the anode",
+   "rotation_0_means": "anode (A, the long lead) at the left, cathode (K, the flat side) 2.54 mm to the right.",
+   "outline": [
+    [
+     142.015,
+     66.04
+    ],
+    [
+     141.9145,
+     66.8035
+    ],
+    [
+     141.6198,
+     67.515
+    ],
+    [
+     141.151,
+     68.126
+    ],
+    [
+     140.54,
+     68.5948
+    ],
+    [
+     139.8285,
+     68.8895
+    ],
+    [
+     139.065,
+     68.99
+    ],
+    [
+     138.3015,
+     68.8895
+    ],
+    [
+     137.59,
+     68.5948
+    ],
+    [
+     136.979,
+     68.126
+    ],
+    [
+     136.5102,
+     67.515
+    ],
+    [
+     136.2155,
+     66.8035
+    ],
+    [
+     136.115,
+     66.04
+    ],
+    [
+     136.2155,
+     65.2765
+    ],
+    [
+     136.5102,
+     64.565
+    ],
+    [
+     136.979,
+     63.954
+    ],
+    [
+     137.59,
+     63.4852
+    ],
+    [
+     138.3015,
+     63.1905
+    ],
+    [
+     139.065,
+     63.09
+    ],
+    [
+     139.8285,
+     63.1905
+    ],
+    [
+     140.54,
+     63.4852
+    ],
+    [
+     141.151,
+     63.954
+    ],
+    [
+     141.6198,
+     64.565
+    ],
+    [
+     141.9145,
+     65.2765
+    ]
+   ],
+   "shape": {
+    "type": "circle",
+    "cx": 139.065,
+    "cy": 66.04,
+    "r": 2.95
+   },
+   "height": 9.0,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": false,
+    "outline": false,
+    "height": false
+   },
+   "source": "not in parts_mechanical.md (green LED); size assumed",
+   "note": "5 mm round LED assumed (5.9 mm flange, 2.54 mm leads, about 9 mm tall). A 3 mm LED also fits.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "A",
+     "x": 137.795,
+     "y": 66.04,
+     "drill": 0.9,
+     "pad": 1.6,
+     "pin1": true
+    },
+    {
+     "name": "K",
+     "x": 140.335,
+     "y": 66.04,
+     "drill": 0.9,
+     "pad": 1.6
+    }
+   ]
+  },
+  {
+   "ref": "R25",
+   "what": "1k for LED1",
+   "family": "resistor_axial",
+   "x": 144.145,
+   "y": 72.39,
+   "rotation": 90,
+   "origin_is": "the first lead",
+   "rotation_0_means": "lying flat, lead 1 at the left, lead 2 10.16 mm to the right.",
+   "outline": [
+    [
+     142.895,
+     61.33
+    ],
+    [
+     145.395,
+     61.33
+    ],
+    [
+     145.395,
+     73.29
+    ],
+    [
+     142.895,
+     73.29
+    ]
+   ],
+   "shape": {
+    "type": "rect",
+    "x0": 142.895,
+    "y0": 61.33,
+    "x1": 145.395,
+    "y1": 73.29
+   },
+   "height": 2.5,
+   "confirmed": false,
+   "confirmed_detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "source": "placement brief: resistors lie flat on 10.16 mm pads; body size is not in parts_mechanical.md",
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure.",
+   "fitted": true,
+   "overhang": 0.0,
+   "pins": [
+    {
+     "name": "1",
+     "x": 144.145,
+     "y": 72.39,
+     "drill": 0.8,
+     "pad": 1.8,
+     "pin1": true
+    },
+    {
+     "name": "2",
+     "x": 144.145,
+     "y": 62.23,
+     "drill": 0.8,
+     "pad": 1.8
+    }
+   ]
+  }
+ ],
+ "amplifier": {
+  "what": "Parts Express 320-699 (TPA3116D2 2x50W with volume control), a ready-made board",
+  "source": "parts_mechanical.md section 5",
+  "rotation_note": "turned 180 degrees from its drawing: input edge (line-in, 3.5 mm jack, volume) faces EAST, the six screw terminals face WEST",
+  "outline": [
+   [
+    64.01,
+    8.0
+   ],
+   [
+    148.08,
+    8.0
+   ],
+   [
+    148.08,
+    58.8
+   ],
+   [
+    64.01,
+    58.8
+   ]
+  ],
+  "shape": {
+   "type": "rect",
+   "x0": 64.01,
+   "y0": 8.0,
+   "x1": 148.08,
+   "y1": 58.8
+  },
+  "standoff_height": 8.0,
+  "standoff_thread": "M2.5",
+  "standoff_reason": "8 mm is a stock M2.5 standoff length; it leaves 5 mm of air under the amplifier's solder joints for cooling and for a cable to pass, and allows parts up to 5 mm under it (only the flat resistor R28, 2.5 mm tall, reaches 0.1 mm under its west edge).",
+  "max_part_height_under": 5.0,
+  "pcb_thickness_assumed": 1.6,
+  "overall_height_from_page": 24.13,
+  "top_height": 32.13,
+  "top_height_note": "standoff + 24.13 (the product page's overall height, taken as measured from the underside of the amplifier's board: an upper bound)",
+  "holes": [
+   "H5",
+   "H6",
+   "H7",
+   "H8"
+  ],
+  "hole_positions_note": "76.2 x 43.94 rectangle from the drawing; assumed centred on the 84.07 x 50.8 board",
+  "outline_tolerance": 1.0,
+  "outline_tolerance_note": "H5-H8 fix where the amplifier sits. Its outline is drawn as if the holes were centred in it; if they are not, the outline moves by up to about 1 mm. Keep 1 mm clear round the outline between 8 mm and the top height: it is 1.92 mm inside the board's east edge (so it stays inside the board even with the tolerance) and 0.5 mm outside H2's 7 mm screwdriver column.",
+  "terminals_face": "W",
+  "inputs_face": "E",
+  "terminal_edge_x": 64.01,
+  "input_edge_x": 148.08,
+  "east_edge_inside_board_by": 1.92,
+  "terminals": [
+   {
+    "name": "L+",
+    "y": 20.6
+   },
+   {
+    "name": "L-",
+    "y": 25.7
+   },
+   {
+    "name": "PWR-",
+    "y": 30.8
+   },
+   {
+    "name": "PWR+",
+    "y": 36.0
+   },
+   {
+    "name": "R+",
+    "y": 41.2
+   },
+   {
+    "name": "R-",
+    "y": 46.3
+   }
+  ],
+  "terminals_note": "screw positions scaled from the drawing, about +/-1 mm; listed north to south",
+  "line_in": {
+   "x0": 141.38,
+   "x1": 147.38,
+   "y": 33.4,
+   "pins_north_to_south": [
+    "R+",
+    "G",
+    "L+"
+   ],
+   "note": "top-entry JST-XH 3-pin; J3 reaches it with the amplifier's own 30 cm cable"
+  },
+  "jack_3p5": {
+   "edge": "E",
+   "y": 45.8,
+   "width_along_edge": 12.0,
+   "note": "front face about flush with the amplifier's east edge; not used, no opening"
+  },
+  "shaft": {
+   "edge": "E",
+   "y": 19.8,
+   "z_above_board_top": 18.1,
+   "diameter": 6.0,
+   "protrusion": 14.0,
+   "confirmed": false,
+   "tolerance_y": 1.5,
+   "tolerance_z": 5.0,
+   "note": "y is scaled from the drawing (about +/-1 mm, plus the centred-holes assumption). z is a guess: standoff 8 + board 1.6 (assumed) + shaft axis 8.5 above the amplifier's board (pots run from about 4 to 13). Shaft 14 x 6 mm is from the product page; where it starts relative to the board edge is not known. MEASURE on the real amplifier: shaft centre from the board's long edge, shaft centre above the board, bushing diameter and length, shaft tip to board edge."
+  },
+  "confirmed": false,
+  "not_confirmed": [
+   "mounting hole positions from the corners (assumed centred) and whether M3 passes (M2.5 used)",
+   "every connector position along its edges (scaled, about +/-1 mm)",
+   "volume shaft height, start and bushing size",
+   "which part is tallest and the true top height",
+   "the amplifier board's thickness"
+  ]
+ },
+ "case_openings": [
+  {
+   "ref": "J1",
+   "label": "12V IN",
+   "edge": "W",
+   "centre_along_edge": 74.93,
+   "width": 12.0,
+   "z_bottom": 0.4,
+   "z_top": 12.4,
+   "confirmed": false,
+   "tolerance": 0.5,
+   "tolerance_along_edge": 0.3,
+   "tolerance_z": 0.5,
+   "plug_allowed": "5.5 x 2.1 mm barrel plug with a body up to 11 mm across",
+   "note": "Round is fine: 12 mm across, centred 6.4 mm above the board top (the plug's axis, +/-0.3 on the Wurth drawing). The jack's face is flush with the board edge, so the plug's body must enter the wall. Not confirmed only because another maker's jack (CUI PJ-102AH) was not read: with the Wurth part the position is from its drawing."
+  },
+  {
+   "ref": "U2-USB",
+   "part": "U2",
+   "label": "SOUND USB",
+   "edge": "W",
+   "centre_along_edge": 20.32,
+   "width": 12.0,
+   "z_bottom": 8.99,
+   "z_top": 18.49,
+   "confirmed": false,
+   "tolerance": 1.0,
+   "tolerance_along_edge": 0.5,
+   "tolerance_z": 1.0,
+   "plug_allowed": "micro-USB plug with a moulded body up to 11 x 8.5 mm",
+   "note": "Position along the edge is from the maker's drawing (connector centred on the module). Height is an estimate: module board top at 12.64 mm, connector centre taken 1.4 mm (Pico) or 1.1 mm (sound board) above it. The sound board's thickness (1.0 to 1.6) and USB overhang are not confirmed."
+  },
+  {
+   "ref": "U1-USB",
+   "part": "U1",
+   "label": "PICO USB",
+   "edge": "W",
+   "centre_along_edge": 57.15,
+   "width": 12.0,
+   "z_bottom": 8.69,
+   "z_top": 18.19,
+   "confirmed": false,
+   "tolerance": 0.6,
+   "tolerance_along_edge": 0.5,
+   "tolerance_z": 0.6,
+   "plug_allowed": "micro-USB plug with a moulded body up to 11 x 8.5 mm",
+   "note": "Position along the edge is from the maker's drawing (connector centred on the module). Height is an estimate: module board top at 12.04 mm, connector centre taken 1.4 mm (Pico) or 1.1 mm (sound board) above it. The Pico's USB connector height is not on a drawing."
+  },
+  {
+   "ref": "J1B",
+   "label": "12V IN",
+   "edge": "S",
+   "centre_along_edge": 13.97,
+   "width": 10.8,
+   "z_bottom": 1.0,
+   "z_top": 7.0,
+   "confirmed": false,
+   "tolerance": 1.0,
+   "tolerance_along_edge": 0.3,
+   "tolerance_z": 1.0,
+   "optional": true,
+   "plug_allowed": "two bare wires up to 2.5 mm2",
+   "note": "OPTIONAL: cut it only if the supply is wired to the screw terminal instead of the jack. Wire holes are about 2.3 to 5.1 mm above the board (estimate). Screws are on top: reach them with the lid off."
+  },
+  {
+   "ref": "J7",
+   "label": "UV OUT",
+   "edge": "S",
+   "centre_along_edge": 69.85,
+   "width": 12.0,
+   "z_bottom": 0.4,
+   "z_top": 12.4,
+   "confirmed": false,
+   "tolerance": 0.5,
+   "tolerance_along_edge": 0.3,
+   "tolerance_z": 0.5,
+   "plug_allowed": "5.5 x 2.5 mm barrel plug with a body up to 11 mm across (the UV light's lead)",
+   "note": "Same jack body as J1 (Wurth 694108301002 is the 2.5 mm-pin version of J1's 694106301002, identical outside): round is fine, 12 mm across, centred 6.4 mm above the board top (+/-0.3 on the drawing). The jack's face is flush with the board edge, so the plug's body must enter the wall. Not confirmed only because the sleeve-terminal assignment is read off the datasheet's circuit diagram; the position is from the Wurth drawing."
+  },
+  {
+   "ref": "J11",
+   "label": "SPEAKER",
+   "edge": "S",
+   "centre_along_edge": 85.725,
+   "width": 9.41,
+   "z_bottom": 0.0,
+   "z_top": 12.5,
+   "confirmed": false,
+   "tolerance": 0.5,
+   "tolerance_along_edge": 0.5,
+   "tolerance_z": 0.5,
+   "plug_allowed": "Wurth 691361300002-style plug, 7.62 wide x 11.1 tall, standing 9.0 mm out from the header",
+   "note": "Wide enough for the header body (8.81) plus 0.3 mm each side; the plug (7.62) is narrower. z_top 12.5 is the allowance for the plug's top (11.6 estimated). Position along the edge is from the header drawing; not confirmed because the plug's height is an estimate and this header's length is worked out, not read."
+  },
+  {
+   "ref": "J4",
+   "label": "BUTTON",
+   "edge": "S",
+   "centre_along_edge": 101.6,
+   "width": 17.03,
+   "z_bottom": 0.0,
+   "z_top": 12.5,
+   "confirmed": false,
+   "tolerance": 0.5,
+   "tolerance_along_edge": 0.3,
+   "tolerance_z": 0.5,
+   "plug_allowed": "Wurth 691361300004-style plug, 15.24 wide x 11.1 tall, standing 9.0 mm out from the header",
+   "note": "Wide enough for the header body (16.43) plus 0.3 mm each side; the plug (15.24) is narrower. z_top 12.5 is the allowance for the plug's top (11.6 estimated). Position along the edge is from the header drawing; not confirmed because the plug's height is an estimate."
+  },
+  {
+   "ref": "J5",
+   "label": "RING 1 FRONT",
+   "edge": "S",
+   "centre_along_edge": 119.38,
+   "width": 13.22,
+   "z_bottom": 0.0,
+   "z_top": 12.5,
+   "confirmed": false,
+   "tolerance": 0.5,
+   "tolerance_along_edge": 0.3,
+   "tolerance_z": 0.5,
+   "plug_allowed": "Wurth 691361300003-style plug, 11.43 wide x 11.1 tall, standing 9.0 mm out from the header",
+   "note": "Wide enough for the header body (12.62) plus 0.3 mm each side; the plug (11.43) is narrower. z_top 12.5 is the allowance for the plug's top (11.6 estimated). Position along the edge is from the header drawing; not confirmed because the plug's height is an estimate."
+  },
+  {
+   "ref": "J6",
+   "label": "RING 2 BACK",
+   "edge": "S",
+   "centre_along_edge": 135.255,
+   "width": 13.22,
+   "z_bottom": 0.0,
+   "z_top": 12.5,
+   "confirmed": false,
+   "tolerance": 0.5,
+   "tolerance_along_edge": 0.3,
+   "tolerance_z": 0.5,
+   "plug_allowed": "Wurth 691361300003-style plug, 11.43 wide x 11.1 tall, standing 9.0 mm out from the header",
+   "note": "Wide enough for the header body (12.62) plus 0.3 mm each side; the plug (11.43) is narrower. z_top 12.5 is the allowance for the plug's top (11.6 estimated). Position along the edge is from the header drawing; not confirmed because the plug's height is an estimate."
+  },
+  {
+   "ref": "VOL",
+   "part": "amplifier",
+   "label": "VOLUME",
+   "edge": "E",
+   "centre_along_edge": 19.8,
+   "width": 8.0,
+   "z_bottom": 14.1,
+   "z_top": 22.1,
+   "confirmed": false,
+   "tolerance": 5.0,
+   "tolerance_along_edge": 1.5,
+   "tolerance_z": 5.0,
+   "plug_allowed": "6 mm shaft with a threaded bushing up to 7 mm",
+   "note": "An 8 mm hole at a GUESSED height. Until the amplifier is measured make it a slot: widen by 1.5 mm each way along the edge and 5 mm up and down. See amplifier.shaft."
+  }
+ ],
+ "keepouts": [
+  {
+   "owner": "J2",
+   "purpose": "room to bring wires into the screw terminal",
+   "rect": [
+    50.955,
+    24.13,
+    60.955,
+    34.29
+   ],
+   "max_height": 3.0
+  },
+  {
+   "owner": "J10",
+   "purpose": "room to bring wires into the screw terminal",
+   "rect": [
+    50.955,
+    34.29,
+    60.955,
+    44.45
+   ],
+   "max_height": 3.0
+  },
+  {
+   "owner": "Q2",
+   "purpose": "clip-on heatsink behind the tab",
+   "rect": [
+    82.915,
+    68.475,
+    93.615,
+    76.475
+   ],
+   "max_height": 0.0,
+   "heatsink_height_allow": 30.0,
+   "heatsink_height_confirmed": false,
+   "min_distance_to_case_wall": 10.0
+  }
+ ],
+ "ganged": [
+  {
+   "refs": [
+    "J10",
+    "J2"
+   ],
+   "reason": "two 2-way 5.08 mm screw-terminal blocks of one series, mounted edge to edge as one 4-way row (the 5.08 mm pitch runs on across the joint); each footprint's courtyard reaches 0.5 mm past its own end, so the two overlap by 1.00 mm at the joint",
+   "courtyards_overlap_by": 1.0
+  }
+ ],
+ "courtyards": {
+  "file": "design/courtyards.json",
+  "made_by": "design/courtyards.py",
+  "min_gap": 0.05,
+  "note": "each footprint's courtyard as KiCad has it, in the part's own frame; no two may overlap or come closer than min_gap, except the pairs under 'ganged'"
+ },
+ "labels": [
+  {
+   "ref": "U2",
+   "text": "SOUND USB"
+  },
+  {
+   "ref": "U1",
+   "text": "PICO USB"
+  },
+  {
+   "ref": "J3",
+   "text": "AMP IN"
+  },
+  {
+   "ref": "J2",
+   "text": "AMP PWR"
+  },
+  {
+   "ref": "J10",
+   "text": "FROM AMP"
+  },
+  {
+   "ref": "J8",
+   "text": "STAFF BTN"
+  },
+  {
+   "ref": "J9",
+   "text": "SPARE"
+  },
+  {
+   "ref": "J1",
+   "text": "12V IN"
+  },
+  {
+   "ref": "J1B",
+   "text": "12V IN"
+  },
+  {
+   "ref": "TP1",
+   "text": "12V"
+  },
+  {
+   "ref": "TP2",
+   "text": "5V"
+  },
+  {
+   "ref": "TP4",
+   "text": "GND"
+  },
+  {
+   "ref": "J7",
+   "text": "UV OUT"
+  },
+  {
+   "ref": "J11",
+   "text": "SPEAKER"
+  },
+  {
+   "ref": "J4",
+   "text": "BUTTON"
+  },
+  {
+   "ref": "J5",
+   "text": "RING 1 FRONT"
+  },
+  {
+   "ref": "J6",
+   "text": "RING 2 BACK"
+  },
+  {
+   "ref": "TP3",
+   "text": "3V3"
+  },
+  {
+   "ref": "J7",
+   "text": "5.5x2.5",
+   "extra": true
+  },
+  {
+   "ref": "VOL",
+   "text": "VOLUME"
+  }
+ ],
+ "edges": {
+  "W": [
+   {
+    "ref": "U2-USB",
+    "label": "SOUND USB",
+    "at": 20.32
+   },
+   {
+    "ref": "U1-USB",
+    "label": "PICO USB",
+    "at": 57.15
+   },
+   {
+    "ref": "J1",
+    "label": "12V IN",
+    "at": 74.93
+   }
+  ],
+  "S": [
+   {
+    "ref": "J1B",
+    "label": "12V IN",
+    "at": 13.97
+   },
+   {
+    "ref": "J7",
+    "label": "UV OUT",
+    "at": 69.85
+   },
+   {
+    "ref": "J11",
+    "label": "SPEAKER",
+    "at": 85.725
+   },
+   {
+    "ref": "J4",
+    "label": "BUTTON",
+    "at": 101.6
+   },
+   {
+    "ref": "J5",
+    "label": "RING 1 FRONT",
+    "at": 119.38
+   },
+   {
+    "ref": "J6",
+    "label": "RING 2 BACK",
+    "at": 135.255
+   }
+  ],
+  "E": [
+   {
+    "ref": "VOL",
+    "label": "VOLUME",
+    "at": 19.8
+   }
+  ],
+  "N": []
+ },
+ "choices": [
+  "Amplifier set 8 mm in from the north edge (its outline is y 8.0 to 58.8) so that H2 keeps a real corner position (146, 4) with screwdriver access; no board-to-case hole had to leave its corner.",
+  "Amplifier's east edge is 1.92 mm inside the board's east edge (moved 1.27 mm west after the case fit test, so that with the 1 mm tolerance on its outline it still cannot reach the case's east wall); its H5/H6/H7/H8 x positions are on the 0.635 grid.",
+  "Standoffs 8 mm (M2.5): a stock length, leaves 5 mm of air between the amplifier's solder side and the carrier for cooling and for the audio cable to pass under, and nothing on the carrier stands under it anyway (only the edge of flat R28 reaches it).",
+  "Sound board north, Pico south of it, both USB connectors on the west edge. The sound board's audio pins then sit at its east end, next to J3 and J2.",
+  "Module sockets are on a 2.54 mm grid that starts at x = 0.635 (not 0): the USB-face rule fixes x. Pico pin 1 is at x = 3.175, which puts its USB face 0.5 mm inside the edge.",
+  "J2 and J10 form one 4-way row 13.1 mm west of the amplifier's terminals, 4.1 mm north of being exactly opposite them (the Pico's end is in the way further south). J10 is numbered the other way round from J2 so the wires to R+ and R- do not cross. They moved 1.27 mm west with the amplifier, which keeps the wire room at 12.45 mm even if the wire-entry face is the far one (5.2 mm from the pin row).",
+  "To make that room, SW2 is turned a quarter turn (row A west, row B east, position 1 north, ON toward the east). JP2 stands in the pocket east of the sound board, north of J2 (between the sound board and the Pico there is no room for its courtyard).",
+  "U2's ground pin for the amp-ground point is GND_4 (bottom row, east end): 13.3 mm from J2 pin 2 and 18.2 mm from J3 pin 2. The ground pin beside the L pin (GND_3) is 20.8 and 17.4 mm away.",
+  "J1B is on the SOUTH edge at the south-west corner (not on the west edge, which is full), 9 mm from J1; its case opening is listed as optional.",
+  "U3's outline is the box round both regulators (Pololu lying flat); with the Murata fitted the part of it east of x = 29.7 stays empty.",
+  "J9 (spare header, not fitted) sits directly south of the Pico; Q1 is turned so its live tab faces away from J9.",
+  "Revision B.5 (one 12 V supply for everything): W1 is gone. J7 is now a DC barrel jack (UV OUT, Wurth 694108301002, 5.5 x 2.5 mm) on the south edge, face flush with the edge like J1, its plug axis at x = 69.85 (the old 4-pin terminal's centre was 67.95). To make room F2 moved from (61.595, 86.36) lying east-west to (57.785, 95.25) standing north-south in W1's old column, lead 1 south; it is the only part that moved. The 12V-input side reaches F2's lead 1 by a strip along the south edge from J1B.",
+  "R29 lies flat between C1 and C2, its +5V lead 6.8 mm from C2's + lead.",
+  "Screw terminals: wire-entry face taken as 4.6 mm from the pin row, outline drawn 5.2 mm both sides. On the south edge their pin row is at y = 94.615 so the face is inside the edge either way.",
+  "Resistor pitch side by side is 3.175 mm (2.54 would leave less than 0.5 mm between bodies).",
+  "D1, D2, D5 and D6 (all DO-35) are on 7.62 mm pads, D4 on 15.24 mm, as parts_mechanical.md says.",
+  "F2 has two alternative holes for its second lead (5.08 and 10.16 mm) because the 5 A fuse is not chosen yet.",
+  "Test points in the south-west corner: TP4 (GND) and TP2 (5V) side by side, TP1 (12V) below and between them; TP3 (3V3) beside R26.",
+  "C5 sits 3.2 mm further west than before, 9.7 mm from the regulator's VIN pin (it was 6.6): with F1 clear of the Pico's courtyard there is no room for C5's courtyard between F1 and J1B.",
+  "Nothing is placed under the amplifier, except that the flat resistor R28 (2.5 mm tall, 5 mm allowed) reaches 0.1 mm under its west edge in plan.",
+  "Staff button: J8 stands beside the Pico's east end (slotted face west, pin 1 south, so its deep side is away from the Pico), 3.5 mm clear of the amplifier's west edge; the flat resistor R28 is the part next to the amplifier (its outline ends 0.1 mm under the amplifier's west edge); D6 lies between R28 and SW1.",
+  "Parts taller than the amplifier's underside (8 mm) are kept at least 2.5 mm from its outline in plan (U4 2.8 mm, LED1 4.3 mm), because the outline's position relative to its holes is an assumption.",
+  "Courtyards: every footprint's courtyard from the KiCad board (design/courtyards.json) is at least 0.05 mm from every other; the one overlap is J2/J10, a ganged row, declared under 'ganged'. To get there these moved, 0.635 or 1.27 mm unless said: D3 north; R22, R19, R20, R21, R4, R1, R2, R3 west; SW2 north-west; J2, J10 and J3 north 1.27; JP2 to a new place; J8 turned round in its own holes; SW1 south-east; J9 south 1.27 and west; Q1 south 1.27; F1 south; C5 west 3.175; TP1 to a new place; Q2, R18 and R13 north. No edge connector, module, mounting hole or the amplifier moved.",
+  "Case openings are sized for the plug at the nominal position. The case should widen each one by its tolerance_along_edge at both ends and by tolerance_z at top and bottom ('tolerance' is the larger of the two)."
+ ],
+ "unconfirmed": [
+  {
+   "ref": "U2",
+   "detail": {
+    "pins": true,
+    "outline": true,
+    "height": false
+   },
+   "note": "Pin order and outline are from Adafruit's board file, fab print and photo. NOT CONFIRMED: the board's thickness (1.6 assumed), so its height in the sockets (16 mm allowed), and how far the USB connector sticks out past the board edge (0 to 0.5 mm; 0.25 used). Measure the USB overhang and the height of the USB connector's centre above the carrier."
+  },
+  {
+   "ref": "U1",
+   "detail": {
+    "pins": true,
+    "outline": true,
+    "height": false
+   },
+   "note": "Pin positions and outline are from the Raspberry Pi drawing. HEIGHT is an estimate: the Pico's top surface is 12.04 mm up (8.5 socket + 2.54 pin-strip body + 1.0 board, derived); the tallest part on it is not on any drawing, 16 mm is allowed. Measure the plugged-in height, and the height of the USB connector's centre above the carrier."
+  },
+  {
+   "ref": "R5",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "R6",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "J3",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": true
+   },
+   "note": "Pitch, length and pin 1 are from the JST catalogue. Which long face sits 2.35 mm from the pin row is derived, not labelled, so the outline is drawn 3.4 mm on both sides. Check on a real header which way round the slotted face goes. 9.8 mm tall with its plug in."
+  },
+  {
+   "ref": "R22",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "R19",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "R20",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "R21",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "R4",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "R1",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "R2",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "R3",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "J8",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": true
+   },
+   "note": "Pitch, length and pin 1 are from the JST catalogue. Which long face sits 2.35 mm from the pin row is derived, not labelled, so the outline is drawn 3.4 mm on both sides. Check on a real header which way round the slotted face goes. 9.8 mm tall with its plug in. Turned half a turn in its own two holes (slotted face WEST, pin 1 at the SOUTH end), so that the deep side of the header, and with it the footprint's courtyard, lies away from the Pico."
+  },
+  {
+   "ref": "R28",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "J1",
+   "detail": {
+    "pins": false,
+    "outline": true,
+    "height": true
+   },
+   "note": "Footprint is the Wurth 694106301002 (5.5 x 2.0 mm, three plated slots). NOT CONFIRMED: that terminal 2 is the sleeve (it rests on the datasheet's circuit diagram): check with a meter that pin 2 reaches the plug's outer sleeve with a plug IN. The CUI PJ-102AH was not read and may not fit. Placed with its front face flush with the board edge (overhang is not on the drawing)."
+  },
+  {
+   "ref": "F1",
+   "detail": {
+    "pins": true,
+    "outline": true,
+    "height": false
+   },
+   "note": "Body and lead spacing from the Bourns drawing. Height: 18.3 body maximum plus 2.7 allowed for the kinked leads (the stand-off is not on the drawing)."
+  },
+  {
+   "ref": "Q1",
+   "detail": {
+    "pins": true,
+    "outline": true,
+    "height": false
+   },
+   "note": "Pin order and outline from the Infineon datasheets. Height depends on how far the leads are pushed in (17.8 to 20.6 derived); 21 allowed. The tab is the DRAIN."
+  },
+  {
+   "ref": "R23",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "C5",
+   "detail": {
+    "pins": false,
+    "outline": false,
+    "height": false
+   },
+   "note": "22 uF 50 V: no size in parts_mechanical.md. Drawn as a 6.3 x 11 can with tolerance (6.8 x 12.5), holes 2.54 apart (takes 2.0 or 2.5 mm leads). Check the chosen part."
+  },
+  {
+   "ref": "C2",
+   "detail": {
+    "pins": false,
+    "outline": false,
+    "height": false
+   },
+   "note": "470 uF 16 V general-purpose: no size in parts_mechanical.md. Drawn as the largest likely can (10 x 16 with tolerance, leads 5.0). An 8 mm can with 3.5 mm leads also fits with the leads spread. Check the chosen part: diameter up to 10.5, lead spacing."
+  },
+  {
+   "ref": "R29",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "J7",
+   "detail": {
+    "pins": false,
+    "outline": true,
+    "height": true
+   },
+   "note": "Footprint is the Wurth 694108301002 (5.5 x 2.5 mm, three plated slots). NOT CONFIRMED: that terminal 2 is the sleeve (it rests on the datasheet's circuit diagram): check with a meter that pin 2 reaches the plug's outer sleeve with a plug IN. The CUI PJ-102AH was not read and may not fit. Placed with its front face flush with the board edge (overhang is not on the drawing). UV OUT: centre pin = UV_LIGHT_P (switched-on +12V), sleeve = UV_LIGHT_N (the switched minus from Q2, NOT ground). The 2.5 mm centre pin means the 12 V adapter's 2.1 mm plug cannot be pushed into UV OUT by mistake."
+  },
+  {
+   "ref": "F2",
+   "detail": {
+    "pins": false,
+    "outline": false,
+    "height": false
+   },
+   "note": "The 5 A fuse is a placeholder and has no drawing in parts_mechanical.md. Holes are given at 5.08 and 10.16 mm from lead 1 so either a 5.1 mm or a 10.2 mm lead spacing fits; outline 17.6 x 4.0 and height 26 are allowances for a larger disc. Check the chosen fuse, or fit a wire link. Stands north-south in the column W1 used to have (revision B.5): lead 1 (from VIN_RAW) at the south end, where the 12V strip along the south edge arrives; the two holes named 2 north of it, toward Q3."
+  },
+  {
+   "ref": "Q3",
+   "detail": {
+    "pins": true,
+    "outline": true,
+    "height": false
+   },
+   "note": "Pin order and outline from the Infineon datasheets. Height depends on how far the leads are pushed in (17.8 to 20.6 derived); 21 allowed. The tab is the DRAIN."
+  },
+  {
+   "ref": "R24",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "Q2",
+   "detail": {
+    "pins": true,
+    "outline": true,
+    "height": false
+   },
+   "note": "Pin order and outline from the Infineon datasheets. Height depends on how far the leads are pushed in (17.8 to 20.6 derived); 21 allowed. The tab is the DRAIN. Stays cool up to about 3 A of UV light; above that it needs a clip-on heatsink (its tab reaches about 160 C at 5 A), so the 8 mm behind the tab is kept empty. Keep it 10 mm or more from any case wall. The heatsink's own height is not known: allow 30 mm."
+  },
+  {
+   "ref": "R18",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "R13",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "J11",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": true
+   },
+   "note": "Header only. The mating plug sticks out 9.0 mm past the open face and is taken as 12.5 mm tall (estimate) and 7.62 mm wide. Only the 3-way and 4-way headers were read; this 2-way body length (8.81) is derived as first-to-last pin plus 2 x 2.5: check the part."
+  },
+  {
+   "ref": "R12",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "R27",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "R26",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "C4",
+   "detail": {
+    "pins": false,
+    "outline": false,
+    "height": false
+   },
+   "note": "Radial ceramic disc/MLCC assumed: 5.08 mm leads, body up to 6.0 x 3.2, 6 mm tall. A 2.54 mm part fits with its leads spread. Nothing critical to measure."
+  },
+  {
+   "ref": "R17",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "R16",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "C3",
+   "detail": {
+    "pins": false,
+    "outline": false,
+    "height": false
+   },
+   "note": "Radial ceramic disc/MLCC assumed: 5.08 mm leads, body up to 6.0 x 3.2, 6 mm tall. A 2.54 mm part fits with its leads spread. Nothing critical to measure."
+  },
+  {
+   "ref": "U4",
+   "detail": {
+    "pins": true,
+    "outline": true,
+    "height": false
+   },
+   "note": "Socket outline plus 0.95 mm at each end for the longest chip body. Height 10.2 is a derived upper bound (socket 5.10 + chip 5.08)."
+  },
+  {
+   "ref": "R14",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "R10",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "R15",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "R11",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  },
+  {
+   "ref": "LED1",
+   "detail": {
+    "pins": false,
+    "outline": false,
+    "height": false
+   },
+   "note": "5 mm round LED assumed (5.9 mm flange, 2.54 mm leads, about 9 mm tall). A 3 mm LED also fits."
+  },
+  {
+   "ref": "R25",
+   "detail": {
+    "pins": true,
+    "outline": false,
+    "height": false
+   },
+   "note": "Standard 1/4 W axial resistor assumed (body up to 6.8 x 2.5 mm). Nothing to measure."
+  }
+ ]
+}
