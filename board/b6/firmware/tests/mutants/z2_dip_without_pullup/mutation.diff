@@ -1,0 +1,11 @@
+--- button/SwitchController.hpp
++++ mutant/SwitchController.hpp
+@@ -20,7 +20,7 @@
+     void Begin()
+     {
+         for (uint8_t i = 0; i < 4; i++)
+-            pinMode(_pins[i], INPUT_PULLUP);
++            pinMode(_pins[i], INPUT);
+         delayMicroseconds(100);              // let the pull-ups charge the lines
+         _bits = 0;
+         Serial.print(F("[DIP] 1-4:"));

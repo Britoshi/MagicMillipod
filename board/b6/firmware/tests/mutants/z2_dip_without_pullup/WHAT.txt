@@ -1,0 +1,1 @@
+(z2) the DIP switch pins are plain inputs (no pull-up: an open switch floats)

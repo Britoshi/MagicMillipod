@@ -1,0 +1,1 @@
+(x1) a staff reset (long press) does not switch the fridge LED off

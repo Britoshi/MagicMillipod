@@ -1,0 +1,1 @@
+(a) the "Idle only" check on the visitor button is removed (StartShow() starts from any state, and loop() takes a press in every state)

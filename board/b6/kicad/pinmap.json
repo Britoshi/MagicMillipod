@@ -1,0 +1,3284 @@
+{
+ "about": [
+  "Netlist pin key -> KiCad pad number for every part of b6/design/netlist.json, and the footprint each part uses. Written by make_footprints.py, checked by check_footprints.py.",
+  "pads: a string is one pad number (several physical pads may carry it: jack lugs, fuse-clip legs, switch legs). A list is several pad numbers that all take the net of that key (a MOSFET source is pads 1, 2 and 3). null means the part has no such contact, so there is no pad.",
+  "As in B.5: the pad of pins[anchor_pin] lands on that pin's coordinate in placement.json; anchor_pin null = the footprint origin lands on the placement origin; the footprint is turned by the placement rotation + rotation_offset.",
+  "All five jacks have their origin at the centre of the plug face, the face toward +y: rotation 0 with y = 100 puts the plug face on the bottom board edge.",
+  "J13-J19 are drawn as seen from above although the part sits on the underside: place them on the top side at rotation 0 and do NOT flip them.",
+  "F2 has no footprint: it stands in XF2, which carries both of its nets.",
+  "clear_diameter (holes): circle kept free of parts and of copper on both sides."
+ ],
+ "libraries": {
+  "MagicMillipod": "b6/kicad/MagicMillipod.pretty, written by b6/kicad/make_footprints.py",
+  "all others": "KiCad 10 library under /Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints, used unchanged"
+ },
+ "drill_rule": "hole at least 0.2 mm over the largest size of the lead (its diagonal if square or flat), copper ring at least 0.30 mm; slots as drawn by the maker or up to 0.1 larger",
+ "parts": {
+  "J1": {
+   "family": "jack_pj063ah",
+   "kind": "barrel_jack",
+   "value": "Same Sky PJ-063AH DC jack, 5.5 x 2.1 mm (2.0 mm pin), 8 A 24 V",
+   "fitted": true,
+   "footprint": "MagicMillipod:BarrelJack_SameSky_PJ-063AH",
+   "custom": true,
+   "pads": {
+    "centre": "1",
+    "sleeve": "2",
+    "switch": null
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "tabs 2.5 x 0.40, 1.8 x 0.25, 2.0 wide",
+   "drill": "slots as drawn: 3.0, 2.3 and 2.5 x 1.0",
+   "map_source": "b6/design/parts_mechanical.md sec. 2: 1 = centre, 2 = sleeve; the two shield tabs are pad 2 as well; the 2025 sheet shows no switch contact",
+   "dnp": false,
+   "derived_from": "Connector_BarrelJack:BarrelJack_CUI_PJ-063AH_Horizontal"
+  },
+  "F1": {
+   "family": "ptc300",
+   "kind": "fuse",
+   "value": "Bourns MF-R300 resettable fuse, 30 V, hold 3.00 A",
+   "fitted": true,
+   "footprint": "MagicMillipod:Fuse_PTC_Radial_P5.1mm_L12.0mm_W3.0mm_Drill1.1mm",
+   "custom": true,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.81",
+   "drill": 1.1,
+   "map_source": "b6/design/parts_mechanical.md sec. 11",
+   "dnp": false
+  },
+  "D1": {
+   "family": "tvs",
+   "kind": "tvs_bidirectional",
+   "value": "Littelfuse SMBJ28CA TVS, bidirectional, VRWM 28 V, 600 W, SMB",
+   "fitted": true,
+   "footprint": "Diode_SMD:D_SMB",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 12: bidirectional, no polarity",
+   "dnp": false
+  },
+  "C1": {
+   "family": "c1206",
+   "kind": "capacitor",
+   "value": "1 uF 50 V X7R 1206",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "U8": {
+   "family": "lm74502",
+   "kind": "ic",
+   "value": "TI LM74502DDFR ideal-diode / over-voltage controller, SOT-23-8",
+   "fitted": true,
+   "footprint": "Package_TO_SOT_SMD:SOT-23-8",
+   "custom": false,
+   "pads": {
+    "EN/UVLO": "1",
+    "GND": "2",
+    "NC": "3",
+    "VCAP": "4",
+    "VS": "5",
+    "GATE": "6",
+    "OV": "7",
+    "SRC": "8"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 5: sheet p. 3",
+   "dnp": false
+  },
+  "C2": {
+   "family": "c0805",
+   "kind": "capacitor",
+   "value": "0.47 uF 25 V X7R 0805 (VCAP)",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R1": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "113k 1 % 100 ppm/K 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R2": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "10.0k 1 % 100 ppm/K 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "C3": {
+   "family": "c0805",
+   "kind": "capacitor",
+   "value": "10 nF 50 V X7R 0805",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "Q1": {
+   "family": "nmos",
+   "kind": "nmos",
+   "value": "onsemi NTMFS5C628NLT1G N-MOSFET, 60 V, DFN5 5 x 6 mm (SO-8FL) (input side: blocks over-voltage)",
+   "fitted": true,
+   "footprint": "MagicMillipod:ONSemi_SO-8FL_488AA_SolidDrainSource",
+   "custom": true,
+   "pads": {
+    "G": "4",
+    "D": "5",
+    "S": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 4: pins 1-3 source, 4 gate, 5 and tab drain (Style 1)",
+   "dnp": false,
+   "derived_from": "Package_SO:ONSemi_SO-8FL_488AA"
+  },
+  "Q2": {
+   "family": "nmos",
+   "kind": "nmos",
+   "value": "onsemi NTMFS5C628NLT1G N-MOSFET, 60 V, DFN5 5 x 6 mm (SO-8FL) (output side: blocks reverse polarity and back-feed)",
+   "fitted": true,
+   "footprint": "MagicMillipod:ONSemi_SO-8FL_488AA_SolidDrainSource",
+   "custom": true,
+   "pads": {
+    "G": "4",
+    "D": "5",
+    "S": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 4: pins 1-3 source, 4 gate, 5 and tab drain (Style 1)",
+   "dnp": false,
+   "derived_from": "Package_SO:ONSemi_SO-8FL_488AA"
+  },
+  "D16": {
+   "family": "sod123",
+   "kind": "diode",
+   "value": "1N4148W SOD-123 (dv/dt diode)",
+   "fitted": true,
+   "footprint": "Diode_SMD:D_SOD-123",
+   "custom": false,
+   "pads": {
+    "A": "2",
+    "K": "1"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 13: 1N4148W, pad 1 = cathode",
+   "dnp": false
+  },
+  "R37": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "1k 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "C32": {
+   "family": "c0805",
+   "kind": "capacitor",
+   "value": "22 nF 50 V X7R (Cdvdt)",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R38": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "10M 0805 (bleeds C32)",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "C4": {
+   "family": "cap6",
+   "kind": "capacitor_polarised",
+   "value": "100 uF 35 V electrolytic, general purpose",
+   "fitted": true,
+   "footprint": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.5",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 16: pad 1 = plus",
+   "dnp": false
+  },
+  "U11": {
+   "family": "lm2937",
+   "kind": "ic",
+   "value": "TI LM2937ES-8.0/NOPB, 8 V 500 mA LDO, TO-263 (KTT); tab on at least 600 mm2 of copper",
+   "fitted": true,
+   "footprint": "MagicMillipod:TO-263-3_TabPin4_SolidTab",
+   "custom": true,
+   "pads": {
+    "IN": "1",
+    "GND_2": "2",
+    "OUT": "3",
+    "GND_TAB": "4"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 7: sheet p. 3; KiCad numbers the tab 4",
+   "dnp": false,
+   "derived_from": "Package_TO_SOT_SMD:TO-263-3_TabPin4"
+  },
+  "C35": {
+   "family": "c1206",
+   "kind": "capacitor",
+   "value": "1 uF 50 V X7R 1206 (at U11's input)",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "C34": {
+   "family": "cap5",
+   "kind": "capacitor_polarised",
+   "value": "22 uF 50 V electrolytic (at U11's output)",
+   "fitted": true,
+   "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.5",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 16: pad 1 = plus",
+   "dnp": false
+  },
+  "R42": {
+   "family": "r_axial",
+   "kind": "resistor",
+   "value": "1k 0.25 W (bleed)",
+   "fitted": true,
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.60",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "D7": {
+   "family": "do41",
+   "kind": "diode",
+   "value": "1N5819 Schottky, 40 V 1 A",
+   "fitted": true,
+   "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "A": "2",
+    "K": "1"
+   },
+   "anchor_pin": "K",
+   "rotation_offset": 0,
+   "lead": "0.86",
+   "drill": 1.1,
+   "map_source": "b6/design/parts_mechanical.md sec. 13: pad 1 = cathode (band)",
+   "dnp": false
+  },
+  "TP1": {
+   "family": "testpoint",
+   "kind": "testpoint",
+   "value": "test point",
+   "fitted": true,
+   "footprint": "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "custom": false,
+   "pads": {
+    "1": "1"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "wire loop, optional",
+   "drill": 1.0,
+   "map_source": "b6/design/parts_mechanical.md sec. 24",
+   "dnp": false
+  },
+  "TP2": {
+   "family": "testpoint",
+   "kind": "testpoint",
+   "value": "test point",
+   "fitted": true,
+   "footprint": "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "custom": false,
+   "pads": {
+    "1": "1"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "wire loop, optional",
+   "drill": 1.0,
+   "map_source": "b6/design/parts_mechanical.md sec. 24",
+   "dnp": false
+  },
+  "U3": {
+   "family": "oki78sr",
+   "kind": "regulator",
+   "value": "Murata OKI-78SR-5/1.5-W36-C, 5 V 1.5 A switching regulator module (3-pin)",
+   "fitted": true,
+   "footprint": "MagicMillipod:Converter_DCDC_Murata_OKI-78SR_Vertical_Drill1.1mm",
+   "custom": true,
+   "pads": {
+    "VIN": "1",
+    "GND": "2",
+    "VOUT": "3"
+   },
+   "anchor_pin": "VIN",
+   "rotation_offset": 0,
+   "lead": "0.81",
+   "drill": 1.1,
+   "map_source": "b6/design/parts_mechanical.md sec. 9: label side toward +y",
+   "dnp": false,
+   "derived_from": "Converter_DCDC:Converter_DCDC_Murata_OKI-78SR_Vertical"
+  },
+  "C5": {
+   "family": "cap5",
+   "kind": "capacitor_polarised",
+   "value": "22 uF 50 V electrolytic (at U3's input)",
+   "fitted": true,
+   "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.5",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 16: pad 1 = plus",
+   "dnp": false
+  },
+  "C6": {
+   "family": "cap8",
+   "kind": "capacitor_polarised",
+   "value": "470 uF 16 V general-purpose electrolytic (NOT low-ESR)",
+   "fitted": true,
+   "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.6",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 16: pad 1 = plus",
+   "dnp": false
+  },
+  "U5": {
+   "family": "oki78sr",
+   "kind": "regulator",
+   "value": "Murata OKI-78SR-5/1.5-W36-C, 5 V 1.5 A switching regulator module (3-pin)",
+   "fitted": true,
+   "footprint": "MagicMillipod:Converter_DCDC_Murata_OKI-78SR_Vertical_Drill1.1mm",
+   "custom": true,
+   "pads": {
+    "VIN": "1",
+    "GND": "2",
+    "VOUT": "3"
+   },
+   "anchor_pin": "VIN",
+   "rotation_offset": 0,
+   "lead": "0.81",
+   "drill": 1.1,
+   "map_source": "b6/design/parts_mechanical.md sec. 9: label side toward +y",
+   "dnp": false,
+   "derived_from": "Converter_DCDC:Converter_DCDC_Murata_OKI-78SR_Vertical"
+  },
+  "C7": {
+   "family": "cap5",
+   "kind": "capacitor_polarised",
+   "value": "22 uF 50 V electrolytic (at U5's input)",
+   "fitted": true,
+   "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.5",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 16: pad 1 = plus",
+   "dnp": false
+  },
+  "C8": {
+   "family": "cap6",
+   "kind": "capacitor_polarised",
+   "value": "220 uF 16 V general-purpose electrolytic (at the sound board's Vin pin)",
+   "fitted": true,
+   "footprint": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.5",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 16: pad 1 = plus",
+   "dnp": false
+  },
+  "C9": {
+   "family": "c0805",
+   "kind": "capacitor",
+   "value": "100 nF 50 V X7R (at the sound board's Vin pin)",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "LED1": {
+   "family": "led3",
+   "kind": "led",
+   "value": "green 3 mm LED, \"5V\"",
+   "fitted": true,
+   "footprint": "LED_THT:LED_D3.0mm",
+   "custom": false,
+   "pads": {
+    "A": "2",
+    "K": "1"
+   },
+   "anchor_pin": "K",
+   "rotation_offset": 0,
+   "lead": "0.5 square, 0.71 diagonal",
+   "drill": 0.9,
+   "map_source": "b6/design/parts_mechanical.md sec. 14: pad 1 = cathode (flat side, short lead)",
+   "dnp": false
+  },
+  "R5": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "1k 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "TP3": {
+   "family": "testpoint",
+   "kind": "testpoint",
+   "value": "test point",
+   "fitted": true,
+   "footprint": "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "custom": false,
+   "pads": {
+    "1": "1"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "wire loop, optional",
+   "drill": 1.0,
+   "map_source": "b6/design/parts_mechanical.md sec. 24",
+   "dnp": false
+  },
+  "TP4": {
+   "family": "testpoint",
+   "kind": "testpoint",
+   "value": "test point",
+   "fitted": true,
+   "footprint": "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "custom": false,
+   "pads": {
+    "1": "1"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "wire loop, optional",
+   "drill": 1.0,
+   "map_source": "b6/design/parts_mechanical.md sec. 24",
+   "dnp": false
+  },
+  "TP5": {
+   "family": "testpoint",
+   "kind": "testpoint",
+   "value": "test point",
+   "fitted": true,
+   "footprint": "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "custom": false,
+   "pads": {
+    "1": "1"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "wire loop, optional",
+   "drill": 1.0,
+   "map_source": "b6/design/parts_mechanical.md sec. 24",
+   "dnp": false
+  },
+  "J2": {
+   "family": "jack_globtek",
+   "kind": "barrel_jack",
+   "value": "OPEN (bound after the UV plug photo): GlobTek JACK-C-PC-10A-RA(R) (2.0 mm pin) or JACK-L-PC-10A-RA(R) (2.5 mm pin), one shared footprint, 10 A 50 V DC",
+   "fitted": true,
+   "footprint": "MagicMillipod:BarrelJack_GlobTek_JACK-C_JACK-L_PC-10A-RA",
+   "custom": true,
+   "pads": {
+    "centre": "1",
+    "sleeve": "2",
+    "switch": null
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "not on the drawing",
+   "drill": "slots 3.1 x 0.9 and 2.1 x 0.9, round 1.5: each 0.1 over the drawn hole (+0.1/-0)",
+   "map_source": "b6/design/parts_mechanical.md sec. 1: terminal 1 = centre, 2 = sleeve; the four case lugs are pad 2 as well",
+   "dnp": false
+  },
+  "F2": {
+   "family": "fuse_in_holder",
+   "kind": "fuse",
+   "value": "Littelfuse ATOF blade fuse, 32 V: 7.5 A (028707.5PXCN) or 10 A (0287010.PXCN), chosen on the bench from the reel current; sits in XF2",
+   "fitted": true,
+   "footprint": null,
+   "pads": {},
+   "sits_in": "XF2",
+   "map_source": "sec. 10"
+  },
+  "XF2": {
+   "family": "fuse_holder",
+   "kind": "fuse_holder",
+   "value": "Keystone 3557-2 PCB fuse holder, ATO (20 A taken); holds F2",
+   "fitted": true,
+   "footprint": "MagicMillipod:FuseHolder_Blade_ATO_Keystone_3557-2",
+   "custom": true,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "1.57 x 0.41, 1.62 diagonal",
+   "drill": 1.85,
+   "map_source": "b6/design/parts_mechanical.md sec. 10: each clip has two legs, both with its number",
+   "dnp": false
+  },
+  "D2": {
+   "family": "tvs",
+   "kind": "tvs_bidirectional",
+   "value": "Littelfuse SMBJ28CA TVS, bidirectional, VRWM 28 V, 600 W, SMB",
+   "fitted": true,
+   "footprint": "Diode_SMD:D_SMB",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 12: bidirectional, no polarity",
+   "dnp": false
+  },
+  "C11": {
+   "family": "c1206",
+   "kind": "capacitor",
+   "value": "1 uF 50 V X7R 1206",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "U9": {
+   "family": "lm74502",
+   "kind": "ic",
+   "value": "TI LM74502DDFR ideal-diode / over-voltage controller, SOT-23-8",
+   "fitted": true,
+   "footprint": "Package_TO_SOT_SMD:SOT-23-8",
+   "custom": false,
+   "pads": {
+    "EN/UVLO": "1",
+    "GND": "2",
+    "NC": "3",
+    "VCAP": "4",
+    "VS": "5",
+    "GATE": "6",
+    "OV": "7",
+    "SRC": "8"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 5: sheet p. 3",
+   "dnp": false
+  },
+  "C12": {
+   "family": "c0805",
+   "kind": "capacitor",
+   "value": "0.47 uF 25 V X7R",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R6": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "113k 1 % 100 ppm/K 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R7": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "10.0k 1 % 100 ppm/K 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "C13": {
+   "family": "c0805",
+   "kind": "capacitor",
+   "value": "10 nF 50 V",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "Q3": {
+   "family": "nmos",
+   "kind": "nmos",
+   "value": "onsemi NTMFS5C628NLT1G N-MOSFET, 60 V, DFN5 5 x 6 mm (SO-8FL) (input side); drain pad on at least 645 mm2 of UV_IN_F copper",
+   "fitted": true,
+   "footprint": "MagicMillipod:ONSemi_SO-8FL_488AA_SolidDrainSource",
+   "custom": true,
+   "pads": {
+    "G": "4",
+    "D": "5",
+    "S": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 4: pins 1-3 source, 4 gate, 5 and tab drain (Style 1)",
+   "dnp": false,
+   "derived_from": "Package_SO:ONSemi_SO-8FL_488AA"
+  },
+  "Q4": {
+   "family": "nmos",
+   "kind": "nmos",
+   "value": "onsemi NTMFS5C628NLT1G N-MOSFET, 60 V, DFN5 5 x 6 mm (SO-8FL) (output side); drain pad on at least 645 mm2 of UV_12V copper",
+   "fitted": true,
+   "footprint": "MagicMillipod:ONSemi_SO-8FL_488AA_SolidDrainSource",
+   "custom": true,
+   "pads": {
+    "G": "4",
+    "D": "5",
+    "S": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 4: pins 1-3 source, 4 gate, 5 and tab drain (Style 1)",
+   "dnp": false,
+   "derived_from": "Package_SO:ONSemi_SO-8FL_488AA"
+  },
+  "D17": {
+   "family": "sod123",
+   "kind": "diode",
+   "value": "1N4148W SOD-123 (dv/dt diode)",
+   "fitted": true,
+   "footprint": "Diode_SMD:D_SOD-123",
+   "custom": false,
+   "pads": {
+    "A": "2",
+    "K": "1"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 13: 1N4148W, pad 1 = cathode",
+   "dnp": false
+  },
+  "R8": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "1k 0805 (RG)",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "C14": {
+   "family": "c0805",
+   "kind": "capacitor",
+   "value": "220 nF 50 V X7R (Cdvdt)",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R39": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "10M 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "C15": {
+   "family": "cap125",
+   "kind": "capacitor_polarised",
+   "value": "Panasonic EEU-FR1V102, 1000 uF 35 V electrolytic, 12.5 x 20 mm",
+   "fitted": true,
+   "footprint": "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.65",
+   "drill": 1.2,
+   "map_source": "b6/design/parts_mechanical.md sec. 16: pad 1 = plus",
+   "dnp": false
+  },
+  "C16": {
+   "family": "cap125",
+   "kind": "capacitor_polarised",
+   "value": "Panasonic EEU-FR1V102, 1000 uF 35 V electrolytic, 12.5 x 20 mm",
+   "fitted": true,
+   "footprint": "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.65",
+   "drill": 1.2,
+   "map_source": "b6/design/parts_mechanical.md sec. 16: pad 1 = plus",
+   "dnp": false
+  },
+  "C17": {
+   "family": "cap125",
+   "kind": "capacitor_polarised",
+   "value": "Panasonic EEU-FR1V102, 1000 uF 35 V electrolytic, 12.5 x 20 mm",
+   "fitted": true,
+   "footprint": "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.65",
+   "drill": 1.2,
+   "map_source": "b6/design/parts_mechanical.md sec. 16: pad 1 = plus",
+   "dnp": false
+  },
+  "C18": {
+   "family": "c1210",
+   "kind": "capacitor",
+   "value": "4.7 uF 50 V X7R 1210 (in the loop between D4's cathode and Q5's source)",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_1210_3225Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "J7": {
+   "family": "jack_globtek",
+   "kind": "barrel_jack",
+   "value": "GlobTek JACK-L-PC-10A-RA(R) (2.5 mm pin; rev 3.2: O7 decided), 10 A 50 V DC; the UV lead's board end is a PP3-002BH. Sleeve is the switched minus, NOT ground",
+   "fitted": true,
+   "footprint": "MagicMillipod:BarrelJack_GlobTek_JACK-C_JACK-L_PC-10A-RA",
+   "custom": true,
+   "pads": {
+    "centre": "1",
+    "sleeve": "2",
+    "switch": null
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "not on the drawing",
+   "drill": "slots 3.1 x 0.9 and 2.1 x 0.9, round 1.5: each 0.1 over the drawn hole (+0.1/-0)",
+   "map_source": "b6/design/parts_mechanical.md sec. 1: terminal 1 = centre, 2 = sleeve; the four case lugs are pad 2 as well",
+   "dnp": false
+  },
+  "Q5": {
+   "family": "nmos",
+   "kind": "nmos",
+   "value": "onsemi NTMFS5C628NLT1G N-MOSFET, 60 V, DFN5 5 x 6 mm (SO-8FL) (the UV switch, low side); drain pad on at least 645 mm2 of UV_SW copper",
+   "fitted": true,
+   "footprint": "MagicMillipod:ONSemi_SO-8FL_488AA_SolidDrainSource",
+   "custom": true,
+   "pads": {
+    "G": "4",
+    "D": "5",
+    "S": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 4: pins 1-3 source, 4 gate, 5 and tab drain (Style 1)",
+   "dnp": false,
+   "derived_from": "Package_SO:ONSemi_SO-8FL_488AA"
+  },
+  "R9": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "10 ohm 0805 (gate resistor)",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R10": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "10k 0805 (gate pull-down)",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "D4": {
+   "family": "sb560",
+   "kind": "diode",
+   "value": "Vishay SB560 Schottky, 5 A 60 V (freewheel)",
+   "fitted": true,
+   "footprint": "Diode_THT:D_DO-201AD_P15.24mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "A": "2",
+    "K": "1"
+   },
+   "anchor_pin": "K",
+   "rotation_offset": 0,
+   "lead": "1.32",
+   "drill": 1.6,
+   "map_source": "b6/design/parts_mechanical.md sec. 13: pad 1 = cathode (band)",
+   "dnp": false
+  },
+  "LED2": {
+   "family": "led3",
+   "kind": "led",
+   "value": "violet or blue 3 mm LED, \"UV PWR\"",
+   "fitted": true,
+   "footprint": "LED_THT:LED_D3.0mm",
+   "custom": false,
+   "pads": {
+    "A": "2",
+    "K": "1"
+   },
+   "anchor_pin": "K",
+   "rotation_offset": 0,
+   "lead": "0.5 square, 0.71 diagonal",
+   "drill": 0.9,
+   "map_source": "b6/design/parts_mechanical.md sec. 14: pad 1 = cathode (flat side, short lead)",
+   "dnp": false
+  },
+  "R11": {
+   "family": "r_axial",
+   "kind": "resistor",
+   "value": "4.7k 0.25 W",
+   "fitted": true,
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.60",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "TP6": {
+   "family": "testpoint",
+   "kind": "testpoint",
+   "value": "test point",
+   "fitted": true,
+   "footprint": "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "custom": false,
+   "pads": {
+    "1": "1"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "wire loop, optional",
+   "drill": 1.0,
+   "map_source": "b6/design/parts_mechanical.md sec. 24",
+   "dnp": false
+  },
+  "TP8": {
+   "family": "testpoint",
+   "kind": "testpoint",
+   "value": "test point",
+   "fitted": true,
+   "footprint": "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "custom": false,
+   "pads": {
+    "1": "1"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "wire loop, optional",
+   "drill": 1.0,
+   "map_source": "b6/design/parts_mechanical.md sec. 24",
+   "dnp": false
+  },
+  "TP11": {
+   "family": "testpoint",
+   "kind": "testpoint",
+   "value": "test point",
+   "fitted": true,
+   "footprint": "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "custom": false,
+   "pads": {
+    "1": "1"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "wire loop, optional",
+   "drill": 1.0,
+   "map_source": "b6/design/parts_mechanical.md sec. 24",
+   "dnp": false
+  },
+  "U7": {
+   "family": "ucc27524a",
+   "kind": "ic",
+   "value": "TI UCC27524A, SOIC-8 (D), dual 5 A non-inverting low-side gate driver",
+   "fitted": true,
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "custom": false,
+   "pads": {
+    "ENA": "1",
+    "INA": "2",
+    "GND": "3",
+    "INB": "4",
+    "OUTB": "5",
+    "VDD": "6",
+    "OUTA": "7",
+    "ENB": "8"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 6: sheet p. 3",
+   "dnp": false
+  },
+  "C24": {
+   "family": "c1206",
+   "kind": "capacitor",
+   "value": "1 uF 25 V X7R (at U7 pin 6)",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "C25": {
+   "family": "c0805",
+   "kind": "capacitor",
+   "value": "100 nF 50 V X7R (at U7 pin 6)",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R17": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "1k 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R18": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "10k 0805 (pull-down: UV off while the Mega is off or in reset)",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R19": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "1k 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R20": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "10k 0805 (pull-down)",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "NT1": {
+   "family": "nettie",
+   "kind": "net_tie",
+   "value": "net tie at U7 pin 3, sized for 2 A (at least 1 mm of 1 oz)",
+   "fitted": true,
+   "footprint": "NetTie:NetTie-2_SMD_Pad2.0mm",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "copper only",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 24: bridge 2.0 mm wide",
+   "dnp": false
+  },
+  "NT2": {
+   "family": "nettie",
+   "kind": "net_tie",
+   "value": "net tie at U7 pin 3, sized for 2 A (at least 1 mm of 1 oz)",
+   "fitted": true,
+   "footprint": "NetTie:NetTie-2_SMD_Pad2.0mm",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "copper only",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 24: bridge 2.0 mm wide",
+   "dnp": false
+  },
+  "J3": {
+   "family": "jack_globtek",
+   "kind": "barrel_jack",
+   "value": "OPEN (waits for the fridge adapter plug's inner size): GlobTek JACK-C-PC-10A-RA(R) (2.0 mm pin) or JACK-L-PC-10A-RA(R) (2.5 mm pin), one shared footprint, 10 A 50 V DC. Polarity to check from the adapter's label",
+   "fitted": true,
+   "footprint": "MagicMillipod:BarrelJack_GlobTek_JACK-C_JACK-L_PC-10A-RA",
+   "custom": true,
+   "pads": {
+    "centre": "1",
+    "sleeve": "2",
+    "switch": null
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "not on the drawing",
+   "drill": "slots 3.1 x 0.9 and 2.1 x 0.9, round 1.5: each 0.1 over the drawn hole (+0.1/-0)",
+   "map_source": "b6/design/parts_mechanical.md sec. 1: terminal 1 = centre, 2 = sleeve; the four case lugs are pad 2 as well",
+   "dnp": false
+  },
+  "F3": {
+   "family": "ptc185",
+   "kind": "fuse",
+   "value": "Bourns MF-R185 resettable fuse, 30 V, hold 1.85 A",
+   "fitted": true,
+   "footprint": "MagicMillipod:Fuse_PTC_Radial_P5.1mm_L12.0mm_W3.0mm_Drill0.8mm",
+   "custom": true,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.51",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 11",
+   "dnp": false
+  },
+  "D3": {
+   "family": "tvs",
+   "kind": "tvs_bidirectional",
+   "value": "Littelfuse SMBJ28CA TVS, bidirectional, VRWM 28 V, 600 W, SMB",
+   "fitted": true,
+   "footprint": "Diode_SMD:D_SMB",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 12: bidirectional, no polarity",
+   "dnp": false
+  },
+  "C19": {
+   "family": "c1206",
+   "kind": "capacitor",
+   "value": "1 uF 50 V X7R",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "U10": {
+   "family": "lm74502",
+   "kind": "ic",
+   "value": "TI LM74502DDFR ideal-diode / over-voltage controller, SOT-23-8",
+   "fitted": true,
+   "footprint": "Package_TO_SOT_SMD:SOT-23-8",
+   "custom": false,
+   "pads": {
+    "EN/UVLO": "1",
+    "GND": "2",
+    "NC": "3",
+    "VCAP": "4",
+    "VS": "5",
+    "GATE": "6",
+    "OV": "7",
+    "SRC": "8"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 5: sheet p. 3",
+   "dnp": false
+  },
+  "C20": {
+   "family": "c0805",
+   "kind": "capacitor",
+   "value": "0.47 uF 25 V X7R",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R12": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "255k 1 % 100 ppm/K 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R13": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "10.0k 1 % 100 ppm/K 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "C21": {
+   "family": "c0805",
+   "kind": "capacitor",
+   "value": "10 nF 50 V",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "Q6": {
+   "family": "nmos",
+   "kind": "nmos",
+   "value": "onsemi NTMFS5C628NLT1G N-MOSFET, 60 V, DFN5 5 x 6 mm (SO-8FL) (input side)",
+   "fitted": true,
+   "footprint": "MagicMillipod:ONSemi_SO-8FL_488AA_SolidDrainSource",
+   "custom": true,
+   "pads": {
+    "G": "4",
+    "D": "5",
+    "S": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 4: pins 1-3 source, 4 gate, 5 and tab drain (Style 1)",
+   "dnp": false,
+   "derived_from": "Package_SO:ONSemi_SO-8FL_488AA"
+  },
+  "Q7": {
+   "family": "nmos",
+   "kind": "nmos",
+   "value": "onsemi NTMFS5C628NLT1G N-MOSFET, 60 V, DFN5 5 x 6 mm (SO-8FL) (output side)",
+   "fitted": true,
+   "footprint": "MagicMillipod:ONSemi_SO-8FL_488AA_SolidDrainSource",
+   "custom": true,
+   "pads": {
+    "G": "4",
+    "D": "5",
+    "S": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 4: pins 1-3 source, 4 gate, 5 and tab drain (Style 1)",
+   "dnp": false,
+   "derived_from": "Package_SO:ONSemi_SO-8FL_488AA"
+  },
+  "D18": {
+   "family": "sod123",
+   "kind": "diode",
+   "value": "1N4148W SOD-123 (dv/dt diode)",
+   "fitted": true,
+   "footprint": "Diode_SMD:D_SOD-123",
+   "custom": false,
+   "pads": {
+    "A": "2",
+    "K": "1"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 13: 1N4148W, pad 1 = cathode",
+   "dnp": false
+  },
+  "R40": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "1k 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "C33": {
+   "family": "c0805",
+   "kind": "capacitor",
+   "value": "33 nF 50 V X7R (Cdvdt)",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R41": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "10M 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "C22": {
+   "family": "cap10",
+   "kind": "capacitor_polarised",
+   "value": "220 uF 50 V low-ESR electrolytic (candidate Nichicon UHE1H221MPD)",
+   "fitted": true,
+   "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.6",
+   "drill": 1.0,
+   "map_source": "b6/design/parts_mechanical.md sec. 16: pad 1 = plus",
+   "dnp": false
+  },
+  "C23": {
+   "family": "c1206",
+   "kind": "capacitor",
+   "value": "1 uF 50 V X7R (next to D8 and Q8)",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "F4": {
+   "family": "ptc185",
+   "kind": "fuse",
+   "value": "Bourns MF-R185 resettable fuse, 30 V (output fuse)",
+   "fitted": true,
+   "footprint": "MagicMillipod:Fuse_PTC_Radial_P5.1mm_L12.0mm_W3.0mm_Drill0.8mm",
+   "custom": true,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.51",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 11",
+   "dnp": false
+  },
+  "J12": {
+   "family": "jack_pj031dh",
+   "kind": "barrel_jack",
+   "value": "Same Sky PJ-031DH 3.5 x 1.35 mm barrel jack (1.3 mm pin, 3.5 A 24 V DC; rev 3.2: O7 decided), for a bought 3.5 x 1.35 mm to 5.5 mm cable to the fridge strip. Centre = plus, sleeve = switched minus (NOT ground)",
+   "fitted": true,
+   "footprint": "MagicMillipod:BarrelJack_SameSky_PJ-031DH",
+   "custom": true,
+   "pads": {
+    "centre": "1",
+    "sleeve": "2",
+    "switch": "3"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "tabs 1.0 x 0.40 and 1.0 x 0.20",
+   "drill": "slots as drawn: 1.5 x 1.0",
+   "map_source": "b6/design/parts_mechanical.md sec. 3: 1 = centre, 2 = sleeve, 3 = switch (rests on 2 while no plug is in)",
+   "dnp": false
+  },
+  "Q8": {
+   "family": "nmos",
+   "kind": "nmos",
+   "value": "onsemi NTMFS5C628NLT1G N-MOSFET, 60 V, DFN5 5 x 6 mm (SO-8FL) (the fridge switch)",
+   "fitted": true,
+   "footprint": "MagicMillipod:ONSemi_SO-8FL_488AA_SolidDrainSource",
+   "custom": true,
+   "pads": {
+    "G": "4",
+    "D": "5",
+    "S": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 4: pins 1-3 source, 4 gate, 5 and tab drain (Style 1)",
+   "dnp": false,
+   "derived_from": "Package_SO:ONSemi_SO-8FL_488AA"
+  },
+  "R14": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "10 ohm 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R15": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "10k 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "D8": {
+   "family": "sb560",
+   "kind": "diode",
+   "value": "Vishay SB560 Schottky (freewheel); cathode on FR_24V, upstream of F4",
+   "fitted": true,
+   "footprint": "Diode_THT:D_DO-201AD_P15.24mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "A": "2",
+    "K": "1"
+   },
+   "anchor_pin": "K",
+   "rotation_offset": 0,
+   "lead": "1.32",
+   "drill": 1.6,
+   "map_source": "b6/design/parts_mechanical.md sec. 13: pad 1 = cathode (band)",
+   "dnp": false
+  },
+  "LED3": {
+   "family": "led3",
+   "kind": "led",
+   "value": "warm-white or yellow 3 mm LED, \"FRIDGE PWR\"",
+   "fitted": true,
+   "footprint": "LED_THT:LED_D3.0mm",
+   "custom": false,
+   "pads": {
+    "A": "2",
+    "K": "1"
+   },
+   "anchor_pin": "K",
+   "rotation_offset": 0,
+   "lead": "0.5 square, 0.71 diagonal",
+   "drill": 0.9,
+   "map_source": "b6/design/parts_mechanical.md sec. 14: pad 1 = cathode (flat side, short lead)",
+   "dnp": false
+  },
+  "R16": {
+   "family": "r1206",
+   "kind": "resistor",
+   "value": "10k 1206 0.25 W",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "TP7": {
+   "family": "testpoint",
+   "kind": "testpoint",
+   "value": "test point",
+   "fitted": true,
+   "footprint": "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "custom": false,
+   "pads": {
+    "1": "1"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "wire loop, optional",
+   "drill": 1.0,
+   "map_source": "b6/design/parts_mechanical.md sec. 24",
+   "dnp": false
+  },
+  "TP9": {
+   "family": "testpoint",
+   "kind": "testpoint",
+   "value": "test point",
+   "fitted": true,
+   "footprint": "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "custom": false,
+   "pads": {
+    "1": "1"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "wire loop, optional",
+   "drill": 1.0,
+   "map_source": "b6/design/parts_mechanical.md sec. 24",
+   "dnp": false
+  },
+  "U2": {
+   "family": "ada2217",
+   "kind": "module",
+   "value": "Adafruit 2217 Audio FX Sound Board + 2x2 W amp, 16 MB (two 1x14 female headers, 20.32 mm apart, plus four M2.5 standoffs at H5-H8)",
+   "fitted": true,
+   "footprint": "MagicMillipod:AudioFX_Amp_2217_2x14_P2.54mm_Socketed",
+   "custom": true,
+   "pads": {
+    "VIN": "1",
+    "GND_1": "2",
+    "BUS": "3",
+    "PB": "4",
+    "TX": "5",
+    "RX": "6",
+    "UG": "7",
+    "VOL+": "8",
+    "VOL-": "9",
+    "CS": "10",
+    "GND_2": "11",
+    "R": "12",
+    "L": "13",
+    "GND_3": "14",
+    "RST": "15",
+    "T0": "16",
+    "T1": "17",
+    "T2": "18",
+    "T3": "19",
+    "T4": "20",
+    "T5": "21",
+    "T6": "22",
+    "T7": "23",
+    "T8": "24",
+    "T9": "25",
+    "T10": "26",
+    "ACT": "27",
+    "GND_4": "28"
+   },
+   "anchor_pin": "VIN",
+   "rotation_offset": 0,
+   "lead": "0.64 square (socket tail not read)",
+   "drill": 1.15,
+   "map_source": "b6/design/parts_mechanical.md sec. 23",
+   "dnp": false
+  },
+  "JP1": {
+   "family": "jumper2",
+   "kind": "jumper2",
+   "value": "2-pad solder jumper, OPEN by default (if bridged, the sound board always starts in UART mode)",
+   "fitted": true,
+   "footprint": "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "copper only",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 24",
+   "dnp": false
+  },
+  "D9": {
+   "family": "do35",
+   "kind": "diode",
+   "value": "1N4148",
+   "fitted": true,
+   "footprint": "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "A": "2",
+    "K": "1"
+   },
+   "anchor_pin": "K",
+   "rotation_offset": 0,
+   "lead": "0.6",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 13: pad 1 = cathode (band)",
+   "dnp": false
+  },
+  "D10": {
+   "family": "do35",
+   "kind": "diode",
+   "value": "1N4148",
+   "fitted": true,
+   "footprint": "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "A": "2",
+    "K": "1"
+   },
+   "anchor_pin": "K",
+   "rotation_offset": 0,
+   "lead": "0.6",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 13: pad 1 = cathode (band)",
+   "dnp": false
+  },
+  "D11": {
+   "family": "do35",
+   "kind": "diode",
+   "value": "1N4148",
+   "fitted": true,
+   "footprint": "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "A": "2",
+    "K": "1"
+   },
+   "anchor_pin": "K",
+   "rotation_offset": 0,
+   "lead": "0.6",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 13: pad 1 = cathode (band)",
+   "dnp": false
+  },
+  "D12": {
+   "family": "do35",
+   "kind": "diode",
+   "value": "1N4148",
+   "fitted": true,
+   "footprint": "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "A": "2",
+    "K": "1"
+   },
+   "anchor_pin": "K",
+   "rotation_offset": 0,
+   "lead": "0.6",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 13: pad 1 = cathode (band)",
+   "dnp": false
+  },
+  "D13": {
+   "family": "do35",
+   "kind": "diode",
+   "value": "1N4148",
+   "fitted": true,
+   "footprint": "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "A": "2",
+    "K": "1"
+   },
+   "anchor_pin": "K",
+   "rotation_offset": 0,
+   "lead": "0.6",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 13: pad 1 = cathode (band)",
+   "dnp": false
+  },
+  "D14": {
+   "family": "do35",
+   "kind": "diode",
+   "value": "1N4148",
+   "fitted": true,
+   "footprint": "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "A": "2",
+    "K": "1"
+   },
+   "anchor_pin": "K",
+   "rotation_offset": 0,
+   "lead": "0.6",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 13: pad 1 = cathode (band)",
+   "dnp": false
+  },
+  "D15": {
+   "family": "do35",
+   "kind": "diode",
+   "value": "1N4148",
+   "fitted": true,
+   "footprint": "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "A": "2",
+    "K": "1"
+   },
+   "anchor_pin": "K",
+   "rotation_offset": 0,
+   "lead": "0.6",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 13: pad 1 = cathode (band)",
+   "dnp": false
+  },
+  "U6": {
+   "family": "ahct125",
+   "kind": "ic",
+   "value": "TI SN74AHCT125N, DIP-14 (in a socket); VCC from the Mega's 5 V",
+   "fitted": true,
+   "footprint": "MagicMillipod:DIP-14_W7.62mm_Socket_Drill1.0mm",
+   "custom": true,
+   "pads": {
+    "OE_1": "1",
+    "1A": "2",
+    "1Y": "3",
+    "OE_4": "4",
+    "2A": "5",
+    "2Y": "6",
+    "GND": "7",
+    "3Y": "8",
+    "3A": "9",
+    "OE_10": "10",
+    "4Y": "11",
+    "4A": "12",
+    "OE_13": "13",
+    "VCC": "14"
+   },
+   "anchor_pin": "OE_1",
+   "rotation_offset": 0,
+   "lead": "socket tail 0.61 x 0.43",
+   "drill": 1.0,
+   "map_source": "b6/design/parts_mechanical.md sec. 8: sheet p. 3",
+   "dnp": false,
+   "derived_from": "Package_DIP:DIP-14_W7.62mm_Socket"
+  },
+  "C27": {
+   "family": "c0805",
+   "kind": "capacitor",
+   "value": "100 nF 50 V (at U6)",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R27": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "470k 0805 (holds the input if the sound board is unplugged)",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R28": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "470k 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R29": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "1k 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R30": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "1k 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "J10": {
+   "family": "mkds2",
+   "kind": "connector",
+   "value": "Screw terminal 2-pin 5.08 mm (Phoenix 1715721)",
+   "fitted": true,
+   "footprint": "MagicMillipod:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal_Drill1.5mm",
+   "custom": true,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.9 square, 1.27 diagonal",
+   "drill": 1.5,
+   "map_source": "b6/design/parts_mechanical.md sec. 20: wire entry toward +y",
+   "dnp": false,
+   "derived_from": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+  },
+  "J11": {
+   "family": "term2",
+   "kind": "connector",
+   "value": "Pluggable terminal block 2-pin 3.81 mm (header plus plug)",
+   "fitted": true,
+   "footprint": "MagicMillipod:TerminalBlock_Wuerth_691322310002_1x02_P3.81mm_Horizontal",
+   "custom": true,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.8 square, 1.13 diagonal",
+   "drill": 1.4,
+   "map_source": "b6/design/parts_mechanical.md sec. 19: 2-way drawing not read",
+   "dnp": false
+  },
+  "J4": {
+   "family": "term4",
+   "kind": "connector",
+   "value": "Pluggable terminal block 4-pin 3.81 mm (header plus plug), B.5 pin order",
+   "fitted": true,
+   "footprint": "MagicMillipod:TerminalBlock_Wuerth_691322310004_1x04_P3.81mm_Horizontal",
+   "custom": true,
+   "pads": {
+    "1": "1",
+    "2": "2",
+    "3": "3",
+    "4": "4"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.8 square, 1.13 diagonal",
+   "drill": 1.4,
+   "map_source": "b6/design/parts_mechanical.md sec. 19: open face toward +y, pin 1 at the left",
+   "dnp": false
+  },
+  "R31": {
+   "family": "r_axial",
+   "kind": "resistor",
+   "value": "10k (pull-up, connector side)",
+   "fitted": true,
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.60",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R32": {
+   "family": "r_axial",
+   "kind": "resistor",
+   "value": "4.7k (series)",
+   "fitted": true,
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.60",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "C28": {
+   "family": "c0805",
+   "kind": "capacitor",
+   "value": "100 nF 50 V",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "D5": {
+   "family": "do35",
+   "kind": "diode",
+   "value": "BAT85 small-signal Schottky (clamp)",
+   "fitted": true,
+   "footprint": "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "A": "2",
+    "K": "1"
+   },
+   "anchor_pin": "K",
+   "rotation_offset": 0,
+   "lead": "0.6",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 13: pad 1 = cathode (band)",
+   "dnp": false
+  },
+  "J8": {
+   "family": "jstxh2",
+   "kind": "connector",
+   "value": "JST-XH 2-pin",
+   "fitted": true,
+   "footprint": "MagicMillipod:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical_Drill1.15mm",
+   "custom": true,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.64 square, 0.905 diagonal",
+   "drill": 1.15,
+   "map_source": "b6/design/parts_mechanical.md sec. 21",
+   "dnp": false,
+   "derived_from": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+  },
+  "SW1": {
+   "family": "tact",
+   "kind": "tactile_switch",
+   "value": "6 mm tactile button (staff button on the board)",
+   "fitted": true,
+   "footprint": "Button_Switch_THT:SW_TH_Tactile_Omron_B3F-100x",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "0.7 x 0.3, 0.76 diagonal",
+   "drill": 1.0,
+   "map_source": "b6/design/parts_mechanical.md sec. 17: the two pads 6.5 apart share a number",
+   "dnp": false
+  },
+  "R33": {
+   "family": "r_axial",
+   "kind": "resistor",
+   "value": "10k",
+   "fitted": true,
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.60",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R34": {
+   "family": "r_axial",
+   "kind": "resistor",
+   "value": "4.7k",
+   "fitted": true,
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.60",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "C29": {
+   "family": "c0805",
+   "kind": "capacitor",
+   "value": "100 nF 50 V",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "D6": {
+   "family": "do35",
+   "kind": "diode",
+   "value": "BAT85 small-signal Schottky (clamp)",
+   "fitted": true,
+   "footprint": "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "A": "2",
+    "K": "1"
+   },
+   "anchor_pin": "K",
+   "rotation_offset": 0,
+   "lead": "0.6",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 13: pad 1 = cathode (band)",
+   "dnp": false
+  },
+  "SW3": {
+   "family": "tact",
+   "kind": "tactile_switch",
+   "value": "6 mm tactile button, \"VOL+\", under the lid",
+   "fitted": true,
+   "footprint": "Button_Switch_THT:SW_TH_Tactile_Omron_B3F-100x",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "0.7 x 0.3, 0.76 diagonal",
+   "drill": 1.0,
+   "map_source": "b6/design/parts_mechanical.md sec. 17: the two pads 6.5 apart share a number",
+   "dnp": false
+  },
+  "R35": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "10k 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "C30": {
+   "family": "c0805",
+   "kind": "capacitor",
+   "value": "100 nF 50 V",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "SW4": {
+   "family": "tact",
+   "kind": "tactile_switch",
+   "value": "6 mm tactile button, \"VOL-\"",
+   "fitted": true,
+   "footprint": "Button_Switch_THT:SW_TH_Tactile_Omron_B3F-100x",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "0.7 x 0.3, 0.76 diagonal",
+   "drill": 1.0,
+   "map_source": "b6/design/parts_mechanical.md sec. 17: the two pads 6.5 apart share a number",
+   "dnp": false
+  },
+  "R36": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "10k 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "C31": {
+   "family": "c0805",
+   "kind": "capacitor",
+   "value": "100 nF 50 V",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "SW2": {
+   "family": "dip4",
+   "kind": "dip_switch",
+   "value": "DIP switch, 4 positions",
+   "fitted": true,
+   "footprint": "MagicMillipod:SW_DIP_x04_Wuerth_418117270904_W7.62mm_P2.54mm",
+   "custom": true,
+   "pads": {
+    "1A": "1",
+    "1B": "8",
+    "2A": "2",
+    "2B": "7",
+    "3A": "3",
+    "3B": "6",
+    "4A": "4",
+    "4B": "5"
+   },
+   "anchor_pin": "1A",
+   "rotation_offset": 0,
+   "lead": "0.6 x 0.2, 0.63 diagonal",
+   "drill": 0.85,
+   "map_source": "b6/design/parts_mechanical.md sec. 18: pole n joins pads n and 9-n",
+   "dnp": false
+  },
+  "U4": {
+   "family": "ahct125",
+   "kind": "ic",
+   "value": "TI SN74AHCT125N, DIP-14 (in a socket); VCC from our +5V",
+   "fitted": true,
+   "footprint": "MagicMillipod:DIP-14_W7.62mm_Socket_Drill1.0mm",
+   "custom": true,
+   "pads": {
+    "OE_1": "1",
+    "1A": "2",
+    "1Y": "3",
+    "OE_4": "4",
+    "2A": "5",
+    "2Y": "6",
+    "GND": "7",
+    "3Y": "8",
+    "3A": "9",
+    "OE_10": "10",
+    "4Y": "11",
+    "4A": "12",
+    "OE_13": "13",
+    "VCC": "14"
+   },
+   "anchor_pin": "OE_1",
+   "rotation_offset": 0,
+   "lead": "socket tail 0.61 x 0.43",
+   "drill": 1.0,
+   "map_source": "b6/design/parts_mechanical.md sec. 8: sheet p. 3",
+   "dnp": false,
+   "derived_from": "Package_DIP:DIP-14_W7.62mm_Socket"
+  },
+  "C26": {
+   "family": "c0805",
+   "kind": "capacitor",
+   "value": "100 nF 50 V (at U4)",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R21": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "10k 0805 (pull-down)",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R22": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "10k 0805 (pull-down)",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R23": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "10k 0805 (pull-down)",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R24": {
+   "family": "r_axial",
+   "kind": "resistor",
+   "value": "330 ohm (series resistor at the cable's source)",
+   "fitted": true,
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.60",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R25": {
+   "family": "r_axial",
+   "kind": "resistor",
+   "value": "330 ohm",
+   "fitted": true,
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.60",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R26": {
+   "family": "r_axial",
+   "kind": "resistor",
+   "value": "330 ohm",
+   "fitted": true,
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.60",
+   "drill": 0.8,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "J5": {
+   "family": "term3",
+   "kind": "connector",
+   "value": "Pluggable terminal block 3-pin 3.81 mm (header plus plug)",
+   "fitted": true,
+   "footprint": "MagicMillipod:TerminalBlock_Wuerth_691322310003_1x03_P3.81mm_Horizontal",
+   "custom": true,
+   "pads": {
+    "1": "1",
+    "2": "2",
+    "3": "3"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.8 square, 1.13 diagonal",
+   "drill": 1.4,
+   "map_source": "b6/design/parts_mechanical.md sec. 19: open face toward +y, pin 1 at the left",
+   "dnp": false
+  },
+  "J6": {
+   "family": "term3",
+   "kind": "connector",
+   "value": "Pluggable terminal block 3-pin 3.81 mm (header plus plug)",
+   "fitted": true,
+   "footprint": "MagicMillipod:TerminalBlock_Wuerth_691322310003_1x03_P3.81mm_Horizontal",
+   "custom": true,
+   "pads": {
+    "1": "1",
+    "2": "2",
+    "3": "3"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.8 square, 1.13 diagonal",
+   "drill": 1.4,
+   "map_source": "b6/design/parts_mechanical.md sec. 19: open face toward +y, pin 1 at the left",
+   "dnp": false
+  },
+  "J13": {
+   "family": "mega_header",
+   "kind": "mega_header",
+   "value": "Male header 1x10, 2.54 mm (Mega SCL ... D8)",
+   "fitted": true,
+   "side": "underside part, footprint placed on the top side, not flipped",
+   "footprint": "MagicMillipod:MegaHeader_1x10_P2.54mm_Male_Underside",
+   "custom": true,
+   "pads": {
+    "SCL": "1",
+    "SDA": "2",
+    "AREF": "3",
+    "GND": "4",
+    "D13": "5",
+    "D12": "6",
+    "D11": "7",
+    "D10": "8",
+    "D9": "9",
+    "D8": "10"
+   },
+   "anchor_pin": "SCL",
+   "rotation_offset": 0,
+   "lead": "0.64 square, 0.905 diagonal",
+   "drill": 1.15,
+   "map_source": "b6/design/parts_mechanical.md sec. 22: positions and names checked against the Arduino_Mega template",
+   "dnp": false
+  },
+  "J14": {
+   "family": "mega_header",
+   "kind": "mega_header",
+   "value": "Male header 1x8, 2.54 mm (Mega D7 ... D0)",
+   "fitted": true,
+   "side": "underside part, footprint placed on the top side, not flipped",
+   "footprint": "MagicMillipod:MegaHeader_1x08_P2.54mm_Male_Underside",
+   "custom": true,
+   "pads": {
+    "D7": "1",
+    "D6": "2",
+    "D5": "3",
+    "D4": "4",
+    "D3": "5",
+    "D2": "6",
+    "D1": "7",
+    "D0": "8"
+   },
+   "anchor_pin": "D7",
+   "rotation_offset": 0,
+   "lead": "0.64 square, 0.905 diagonal",
+   "drill": 1.15,
+   "map_source": "b6/design/parts_mechanical.md sec. 22: positions and names checked against the Arduino_Mega template",
+   "dnp": false
+  },
+  "J15": {
+   "family": "mega_header",
+   "kind": "mega_header",
+   "value": "Male header 1x8, 2.54 mm (Mega D14 ... D21)",
+   "fitted": true,
+   "side": "underside part, footprint placed on the top side, not flipped",
+   "footprint": "MagicMillipod:MegaHeader_1x08_P2.54mm_Male_Underside",
+   "custom": true,
+   "pads": {
+    "D14": "1",
+    "D15": "2",
+    "D16": "3",
+    "D17": "4",
+    "D18": "5",
+    "D19": "6",
+    "D20": "7",
+    "D21": "8"
+   },
+   "anchor_pin": "D14",
+   "rotation_offset": 0,
+   "lead": "0.64 square, 0.905 diagonal",
+   "drill": 1.15,
+   "map_source": "b6/design/parts_mechanical.md sec. 22: positions and names checked against the Arduino_Mega template",
+   "dnp": false
+  },
+  "J16": {
+   "family": "mega_header",
+   "kind": "mega_header",
+   "value": "Male header 1x8, 2.54 mm (Mega power: NC, IOREF, RESET, 3V3, 5V, GND, GND, VIN)",
+   "fitted": true,
+   "side": "underside part, footprint placed on the top side, not flipped",
+   "footprint": "MagicMillipod:MegaHeader_1x08_P2.54mm_Male_Underside",
+   "custom": true,
+   "pads": {
+    "NC": "1",
+    "IOREF": "2",
+    "RESET": "3",
+    "3V3": "4",
+    "5V": "5",
+    "GND_6": "6",
+    "GND_7": "7",
+    "VIN": "8"
+   },
+   "anchor_pin": "NC",
+   "rotation_offset": 0,
+   "lead": "0.64 square, 0.905 diagonal",
+   "drill": 1.15,
+   "map_source": "b6/design/parts_mechanical.md sec. 22: positions and names checked against the Arduino_Mega template",
+   "dnp": false
+  },
+  "J17": {
+   "family": "mega_header",
+   "kind": "mega_header",
+   "value": "Male header 1x8, 2.54 mm (Mega A0 ... A7)",
+   "fitted": true,
+   "side": "underside part, footprint placed on the top side, not flipped",
+   "footprint": "MagicMillipod:MegaHeader_1x08_P2.54mm_Male_Underside",
+   "custom": true,
+   "pads": {
+    "A0": "1",
+    "A1": "2",
+    "A2": "3",
+    "A3": "4",
+    "A4": "5",
+    "A5": "6",
+    "A6": "7",
+    "A7": "8"
+   },
+   "anchor_pin": "A0",
+   "rotation_offset": 0,
+   "lead": "0.64 square, 0.905 diagonal",
+   "drill": 1.15,
+   "map_source": "b6/design/parts_mechanical.md sec. 22: positions and names checked against the Arduino_Mega template",
+   "dnp": false
+  },
+  "J18": {
+   "family": "mega_header",
+   "kind": "mega_header",
+   "value": "Male header 1x8, 2.54 mm (Mega A8 ... A15; fitted only to hold the board)",
+   "fitted": true,
+   "side": "underside part, footprint placed on the top side, not flipped",
+   "footprint": "MagicMillipod:MegaHeader_1x08_P2.54mm_Male_Underside",
+   "custom": true,
+   "pads": {
+    "A8": "1",
+    "A9": "2",
+    "A10": "3",
+    "A11": "4",
+    "A12": "5",
+    "A13": "6",
+    "A14": "7",
+    "A15": "8"
+   },
+   "anchor_pin": "A8",
+   "rotation_offset": 0,
+   "lead": "0.64 square, 0.905 diagonal",
+   "drill": 1.15,
+   "map_source": "b6/design/parts_mechanical.md sec. 22: positions and names checked against the Arduino_Mega template",
+   "dnp": false
+  },
+  "J19": {
+   "family": "mega_header",
+   "kind": "mega_header",
+   "value": "Male header 2x18, 2.54 mm (Mega 5V pair, D22 ... D53, GND pair)",
+   "fitted": true,
+   "side": "underside part, footprint placed on the top side, not flipped",
+   "footprint": "MagicMillipod:MegaHeader_2x18_P2.54mm_Male_Underside",
+   "custom": true,
+   "pads": {
+    "5V_1": "1",
+    "5V_2": "2",
+    "D22": "3",
+    "D23": "4",
+    "D24": "5",
+    "D25": "6",
+    "D26": "7",
+    "D27": "8",
+    "D28": "9",
+    "D29": "10",
+    "D30": "11",
+    "D31": "12",
+    "D32": "13",
+    "D33": "14",
+    "D34": "15",
+    "D35": "16",
+    "D36": "17",
+    "D37": "18",
+    "D38": "19",
+    "D39": "20",
+    "D40": "21",
+    "D41": "22",
+    "D42": "23",
+    "D43": "24",
+    "D44": "25",
+    "D45": "26",
+    "D46": "27",
+    "D47": "28",
+    "D48": "29",
+    "D49": "30",
+    "D50": "31",
+    "D51": "32",
+    "D52": "33",
+    "D53": "34",
+    "GND_35": "35",
+    "GND_36": "36"
+   },
+   "anchor_pin": "5V_1",
+   "rotation_offset": 0,
+   "lead": "0.64 square, 0.905 diagonal",
+   "drill": 1.15,
+   "map_source": "b6/design/parts_mechanical.md sec. 22: positions and names checked against the Arduino_Mega template",
+   "dnp": false
+  },
+  "R3": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "100k 1 % 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "R4": {
+   "family": "r0805",
+   "kind": "resistor",
+   "value": "22k 1 % 0805",
+   "fitted": true,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "C10": {
+   "family": "c0805",
+   "kind": "capacitor",
+   "value": "100 nF 50 V (holds the ADC input still)",
+   "fitted": true,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "custom": false,
+   "pads": {
+    "1": "1",
+    "2": "2"
+   },
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": "SMD",
+   "drill": null,
+   "map_source": "b6/design/parts_mechanical.md sec. 15",
+   "dnp": false
+  },
+  "J9": {
+   "family": "hdr10",
+   "kind": "connector",
+   "value": "Pin header 1x10, 2.54 mm (pads only, not fitted)",
+   "fitted": false,
+   "footprint": "MagicMillipod:PinHeader_1x10_P2.54mm_Vertical_Drill1.15mm",
+   "custom": true,
+   "pads": {
+    "1": "1",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "5": "5",
+    "6": "6",
+    "7": "7",
+    "8": "8",
+    "9": "9",
+    "10": "10"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "0.64 square, 0.905 diagonal",
+   "drill": 1.15,
+   "map_source": "b6/design/parts_mechanical.md sec. 22",
+   "dnp": true,
+   "derived_from": "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical"
+  },
+  "TP10": {
+   "family": "testpoint",
+   "kind": "testpoint",
+   "value": "test point",
+   "fitted": true,
+   "footprint": "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "custom": false,
+   "pads": {
+    "1": "1"
+   },
+   "anchor_pin": "1",
+   "rotation_offset": 0,
+   "lead": "wire loop, optional",
+   "drill": 1.0,
+   "map_source": "b6/design/parts_mechanical.md sec. 24",
+   "dnp": false
+  },
+  "H1": {
+   "family": "hole_m3",
+   "kind": "hole",
+   "value": "M3 mounting hole, board to case, near a corner",
+   "fitted": true,
+   "footprint": "MagicMillipod:MountingHole_3.2mm_M3_Clear7.0mm",
+   "custom": true,
+   "pads": {},
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": null,
+   "drill": 3.2,
+   "map_source": "b6/design/parts_mechanical.md sec. 25",
+   "dnp": false,
+   "clear_diameter": 7.0,
+   "plated": false
+  },
+  "H2": {
+   "family": "hole_m3",
+   "kind": "hole",
+   "value": "M3 mounting hole, board to case, near a corner",
+   "fitted": true,
+   "footprint": "MagicMillipod:MountingHole_3.2mm_M3_Clear7.0mm",
+   "custom": true,
+   "pads": {},
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": null,
+   "drill": 3.2,
+   "map_source": "b6/design/parts_mechanical.md sec. 25",
+   "dnp": false,
+   "clear_diameter": 7.0,
+   "plated": false
+  },
+  "H3": {
+   "family": "hole_m3",
+   "kind": "hole",
+   "value": "M3 mounting hole, board to case, near a corner",
+   "fitted": true,
+   "footprint": "MagicMillipod:MountingHole_3.2mm_M3_Clear7.0mm",
+   "custom": true,
+   "pads": {},
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": null,
+   "drill": 3.2,
+   "map_source": "b6/design/parts_mechanical.md sec. 25",
+   "dnp": false,
+   "clear_diameter": 7.0,
+   "plated": false
+  },
+  "H4": {
+   "family": "hole_m3",
+   "kind": "hole",
+   "value": "M3 mounting hole, board to case, near a corner",
+   "fitted": true,
+   "footprint": "MagicMillipod:MountingHole_3.2mm_M3_Clear7.0mm",
+   "custom": true,
+   "pads": {},
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": null,
+   "drill": 3.2,
+   "map_source": "b6/design/parts_mechanical.md sec. 25",
+   "dnp": false,
+   "clear_diameter": 7.0,
+   "plated": false
+  },
+  "H5": {
+   "family": "hole_m25",
+   "kind": "hole",
+   "value": "M2.5 hole, sound board (U2) standoff, on a 46.48 x 18.54 mm rectangle",
+   "fitted": true,
+   "footprint": "MagicMillipod:MountingHole_2.7mm_M2.5_Clear6.0mm",
+   "custom": true,
+   "pads": {},
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": null,
+   "drill": 2.7,
+   "map_source": "b6/design/parts_mechanical.md sec. 25",
+   "dnp": false,
+   "clear_diameter": 6.0,
+   "plated": false
+  },
+  "H6": {
+   "family": "hole_m25",
+   "kind": "hole",
+   "value": "M2.5 hole, sound board (U2) standoff, on a 46.48 x 18.54 mm rectangle",
+   "fitted": true,
+   "footprint": "MagicMillipod:MountingHole_2.7mm_M2.5_Clear6.0mm",
+   "custom": true,
+   "pads": {},
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": null,
+   "drill": 2.7,
+   "map_source": "b6/design/parts_mechanical.md sec. 25",
+   "dnp": false,
+   "clear_diameter": 6.0,
+   "plated": false
+  },
+  "H7": {
+   "family": "hole_m25",
+   "kind": "hole",
+   "value": "M2.5 hole, sound board (U2) standoff, on a 46.48 x 18.54 mm rectangle",
+   "fitted": true,
+   "footprint": "MagicMillipod:MountingHole_2.7mm_M2.5_Clear6.0mm",
+   "custom": true,
+   "pads": {},
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": null,
+   "drill": 2.7,
+   "map_source": "b6/design/parts_mechanical.md sec. 25",
+   "dnp": false,
+   "clear_diameter": 6.0,
+   "plated": false
+  },
+  "H8": {
+   "family": "hole_m25",
+   "kind": "hole",
+   "value": "M2.5 hole, sound board (U2) standoff, on a 46.48 x 18.54 mm rectangle",
+   "fitted": true,
+   "footprint": "MagicMillipod:MountingHole_2.7mm_M2.5_Clear6.0mm",
+   "custom": true,
+   "pads": {},
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": null,
+   "drill": 2.7,
+   "map_source": "b6/design/parts_mechanical.md sec. 25",
+   "dnp": false,
+   "clear_diameter": 6.0,
+   "plated": false
+  },
+  "H9": {
+   "family": "hole_m3",
+   "kind": "hole",
+   "value": "M3 hole to the Mega's hole at (66.04, 7.62), M3 standoff",
+   "fitted": true,
+   "footprint": "MagicMillipod:MountingHole_3.2mm_M3_Clear7.0mm",
+   "custom": true,
+   "pads": {},
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": null,
+   "drill": 3.2,
+   "map_source": "b6/design/parts_mechanical.md sec. 25",
+   "dnp": false,
+   "clear_diameter": 7.0,
+   "plated": false
+  },
+  "H10": {
+   "family": "hole_m3",
+   "kind": "hole",
+   "value": "M3 hole to the Mega's hole at (66.04, 35.56), M3 standoff",
+   "fitted": true,
+   "footprint": "MagicMillipod:MountingHole_3.2mm_M3_Clear7.0mm",
+   "custom": true,
+   "pads": {},
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": null,
+   "drill": 3.2,
+   "map_source": "b6/design/parts_mechanical.md sec. 25",
+   "dnp": false,
+   "clear_diameter": 7.0,
+   "plated": false
+  },
+  "H11": {
+   "family": "hole_bare",
+   "kind": "hole",
+   "value": "M3 hole to the Mega's hole at (90.17, 50.80), M3 standoff",
+   "fitted": true,
+   "footprint": "MagicMillipod:Hole_3.2mm_Bare",
+   "custom": true,
+   "pads": {},
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": null,
+   "drill": 3.2,
+   "map_source": "b6/design/parts_mechanical.md sec. 25: no standoff at H11",
+   "dnp": false,
+   "clear_diameter": 3.7,
+   "plated": false
+  },
+  "H12": {
+   "family": "hole_m3",
+   "kind": "hole",
+   "value": "M3 hole to the Mega's hole at (96.52, 2.54), M3 standoff",
+   "fitted": true,
+   "footprint": "MagicMillipod:MountingHole_3.2mm_M3_Clear7.0mm",
+   "custom": true,
+   "pads": {},
+   "anchor_pin": null,
+   "rotation_offset": 0,
+   "lead": null,
+   "drill": 3.2,
+   "map_source": "b6/design/parts_mechanical.md sec. 25",
+   "dnp": false,
+   "clear_diameter": 7.0,
+   "plated": false
+  }
+ }
+}

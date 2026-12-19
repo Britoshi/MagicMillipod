@@ -1,0 +1,1 @@
+(w3) a staff skip does not restart the sound board (the old track is not stopped by a reset)

@@ -1,0 +1,11 @@
+--- button/VolumeKeys.hpp
++++ mutant/VolumeKeys.hpp
+@@ -24,7 +24,7 @@
+             return Start(-1, nowMs);
+         if ((_held > 0 && !upDown) || (_held < 0 && !dnDown))
+             _held = 0;
+-        if (_held != 0 && (int32_t)(nowMs - _nextMs) >= 0)
++        if (false)
+         {
+             _nextMs = nowMs + VOLUME_REPEAT_EVERY_MS;
+             return _held;

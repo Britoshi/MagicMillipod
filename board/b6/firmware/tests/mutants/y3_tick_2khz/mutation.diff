@@ -1,0 +1,11 @@
+--- button/Hal.cpp
++++ mutant/Hal.cpp
+@@ -74,7 +74,7 @@
+     OCR2A  = (uint8_t)(TICK_COUNTS - 1);              // 250 counts
+     TIFR2  = _BV(OCF2A);                              // clear a stale compare flag (written as 1)
+     TIMSK2 = _BV(OCIE2A);                             // compare match A interrupt on
+-    TCCR2B = _BV(CS22);                               // clk/64 (Timer2's table: CS22:0 = 100): 1 kHz
++    TCCR2B = _BV(CS21) | _BV(CS20);                   // clk/64 (Timer2's table: CS22:0 = 100): 1 kHz
+     interrupts();
+ }
+ 

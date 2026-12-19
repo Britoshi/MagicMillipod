@@ -1,0 +1,1 @@
+(x4) fridge schedule (b): the UV ramp is not moved 30 s later

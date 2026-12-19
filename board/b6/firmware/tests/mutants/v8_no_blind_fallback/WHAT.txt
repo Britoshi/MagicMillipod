@@ -1,0 +1,1 @@
+(v8) when the board does not answer the volume probe, nothing is done (it stays at its power-up level)

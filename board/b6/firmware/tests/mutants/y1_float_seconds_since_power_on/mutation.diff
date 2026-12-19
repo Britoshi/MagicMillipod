@@ -1,0 +1,11 @@
+--- button/Time.hpp
++++ mutant/Time.hpp
+@@ -34,7 +34,7 @@
+ 
+ 	// The same in seconds, for spans of minutes (a state's age): 121 s is
+ 	// 121000 ms, which a float holds exactly.
+-	float SecondsSince(uint32_t sinceMs) const { return (float)MsSince(sinceMs) / 1000.0f; }
++	float SecondsSince(uint32_t sinceMs) const { return (float)_nowMs / 1000.0f - (float)sinceMs / 1000.0f; }
+ 
+ private:
+ 	TimeManager() = default;

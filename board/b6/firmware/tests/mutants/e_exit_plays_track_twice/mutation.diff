@@ -1,0 +1,15 @@
+--- button/ExitRoomState.cpp
++++ mutant/ExitRoomState.cpp
+@@ -27,6 +27,12 @@
+ 
+ void ExitRoomState::OnStateUpdate()
+ {
++    static bool again = false;
++    if (!again && TimeManager::Instance().MsSince(_enterMs) >= 5000UL)
++    {
++        again = true;
++        Sound.PlayTrack(TRACK_EXIT);
++    }
+     float t = TimeManager::Instance().SecondsSince(_enterMs) / FADE_DURATION;
+     if (t > 1.0f) t = 1.0f;
+ 

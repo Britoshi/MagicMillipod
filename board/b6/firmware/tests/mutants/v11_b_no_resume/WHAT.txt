@@ -1,0 +1,1 @@
+(v11) VOLUME_WHILE_PLAYING (b): the track is paused for the step but not resumed

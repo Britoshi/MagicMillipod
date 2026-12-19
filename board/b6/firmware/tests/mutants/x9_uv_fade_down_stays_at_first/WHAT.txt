@@ -1,0 +1,1 @@
+(x9) the UV's fade down stops at its first visible count and stays there (off only as the Presentation ends); so does the fridge LED's under schedule (b)

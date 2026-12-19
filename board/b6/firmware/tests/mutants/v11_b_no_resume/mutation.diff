@@ -1,0 +1,11 @@
+--- button/SoundBoard.cpp
++++ mutant/SoundBoard.cpp
+@@ -331,8 +331,6 @@
+     }
+     if (paused)
+     {
+-        Send(">");                         // resume
+-        WaitForEcho('>', SFX_ECHO_TIMEOUT_MS);
+     }
+     LogVolume(F("now"));
+ }

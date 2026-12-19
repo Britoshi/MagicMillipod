@@ -1,0 +1,11 @@
+--- button/DebouncedButton.hpp
++++ mutant/DebouncedButton.hpp
+@@ -58,7 +58,7 @@
+         if (_down)
+         {
+             _pressSeen = counts;
+-            _pressAtMs = nowMs;
++            _pressAtMs = nowMs - DEBOUNCE_SAMPLES;
+             if (counts)
+                 _pressLatch = true;
+         }

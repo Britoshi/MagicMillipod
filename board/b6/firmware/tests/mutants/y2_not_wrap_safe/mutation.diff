@@ -1,0 +1,11 @@
+--- button/IntroductionState.cpp
++++ mutant/IntroductionState.cpp
+@@ -47,7 +47,7 @@
+ 
+ bool IntroductionState::CheckSwitchState()
+ {
+-    if (TimeManager::Instance().MsSince(_enterMs) >= INTRO_MS)
++    if (TimeManager::Instance().NowMs() >= _enterMs + INTRO_MS)
+         return SwitchState(&context->factory.presentationState);
+ 
+     return false;

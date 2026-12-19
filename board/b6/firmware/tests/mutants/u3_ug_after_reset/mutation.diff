@@ -1,0 +1,23 @@
+--- button/SoundBoard.cpp
++++ mutant/SoundBoard.cpp
+@@ -8,7 +8,7 @@
+     _target = level;
+     // All seven lines: pulled LOW or let go, nothing else (SfxLine.hpp).
+ #if SOUND_MODE == SOUND_SERIAL
+-    SfxLine::PullLow(PIN_SFX_UG);          // serial mode at the next reset
++    SfxLine::Release(PIN_SFX_UG);
+ #else
+     SfxLine::Release(PIN_SFX_UG);          // pins (GPIO) mode at the next reset
+ #endif
+@@ -242,10 +242,10 @@
+ void SoundBoard::Restart()
+ {
+     _volumeSet = false;
+-    SfxLine::PullLow(PIN_SFX_UG);          // (already low since Begin(); serial mode at this reset)
+     SfxLine::PullLow(PIN_SFX_RST);
+     delay(SFX_RESET_PULSE_MS);
+     SfxLine::Release(PIN_SFX_RST);
++    SfxLine::PullLow(PIN_SFX_UG);
+     DrainNow();
+     if (WaitForBanner())
+         DrainFor(SFX_SETTLE_MS);           // the rest of its start-up text

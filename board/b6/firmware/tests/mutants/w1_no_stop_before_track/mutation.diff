@@ -1,0 +1,10 @@
+--- button/SoundBoard.cpp
++++ mutant/SoundBoard.cpp
+@@ -261,7 +261,6 @@
+     if (IsPlaying())
+     {
+         // still playing the last track: stop it first, or "#N" may be ignored
+-        Send("q");
+         uint32_t start = millis();
+         while (IsPlaying() && (uint32_t)(millis() - start) < SFX_STOP_TIMEOUT_MS)
+             delay(1);

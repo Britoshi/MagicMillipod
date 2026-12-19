@@ -1,0 +1,1695 @@
+{
+  "board": "MagicMillipod carrier rev B.6",
+  "parts": {
+    "J1": {
+      "kind": "barrel_jack",
+      "value": "Same Sky PJ-063AH DC jack, 5.5 x 2.1 mm (2.0 mm pin), 8 A 24 V",
+      "fitted": true,
+      "label": "SETUP 9V",
+      "pins": {
+        "centre": "VIN_SETUP",
+        "sleeve": "GND",
+        "switch": null
+      }
+    },
+    "F1": {
+      "kind": "fuse",
+      "value": "Bourns MF-R300 resettable fuse, 30 V, hold 3.00 A",
+      "fitted": true,
+      "pins": {
+        "1": "VIN_SETUP",
+        "2": "VIN_SETUP_F"
+      }
+    },
+    "D1": {
+      "kind": "tvs_bidirectional",
+      "value": "Littelfuse SMBJ28CA TVS, bidirectional, VRWM 28 V, 600 W, SMB",
+      "fitted": true,
+      "pins": {
+        "1": "VIN_SETUP_F",
+        "2": "GND"
+      }
+    },
+    "C1": {
+      "kind": "capacitor",
+      "value": "1 uF 50 V X7R 1206",
+      "fitted": true,
+      "pins": {
+        "1": "VIN_SETUP_F",
+        "2": "GND"
+      }
+    },
+    "U8": {
+      "kind": "ic",
+      "value": "TI LM74502DDFR ideal-diode / over-voltage controller, SOT-23-8",
+      "fitted": true,
+      "pins": {
+        "EN/UVLO": "VIN_SETUP_F",
+        "GND": "GND",
+        "NC": null,
+        "VCAP": "VCAP_S",
+        "VS": "VIN_SETUP_F",
+        "GATE": "GATE_S",
+        "OV": "OV_S",
+        "SRC": "SRC_S"
+      }
+    },
+    "C2": {
+      "kind": "capacitor",
+      "value": "0.47 uF 25 V X7R 0805 (VCAP)",
+      "fitted": true,
+      "pins": {
+        "1": "VCAP_S",
+        "2": "VIN_SETUP_F"
+      }
+    },
+    "R1": {
+      "kind": "resistor",
+      "value": "113k 1 % 100 ppm/K 0805",
+      "fitted": true,
+      "pins": {
+        "1": "VIN_SETUP_F",
+        "2": "OV_S"
+      }
+    },
+    "R2": {
+      "kind": "resistor",
+      "value": "10.0k 1 % 100 ppm/K 0805",
+      "fitted": true,
+      "pins": {
+        "1": "OV_S",
+        "2": "GND"
+      }
+    },
+    "C3": {
+      "kind": "capacitor",
+      "value": "10 nF 50 V X7R 0805",
+      "fitted": true,
+      "pins": {
+        "1": "OV_S",
+        "2": "GND"
+      }
+    },
+    "Q1": {
+      "kind": "nmos",
+      "value": "onsemi NTMFS5C628NLT1G N-MOSFET, 60 V, DFN5 5 x 6 mm (SO-8FL) (input side: blocks over-voltage)",
+      "fitted": true,
+      "pins": {
+        "G": "GATE_S",
+        "D": "VIN_SETUP_F",
+        "S": "SRC_S"
+      }
+    },
+    "Q2": {
+      "kind": "nmos",
+      "value": "onsemi NTMFS5C628NLT1G N-MOSFET, 60 V, DFN5 5 x 6 mm (SO-8FL) (output side: blocks reverse polarity and back-feed)",
+      "fitted": true,
+      "pins": {
+        "G": "GATE_S",
+        "D": "VIN_PROT",
+        "S": "SRC_S"
+      }
+    },
+    "D16": {
+      "kind": "diode",
+      "value": "1N4148W SOD-123 (dv/dt diode)",
+      "fitted": true,
+      "pins": {
+        "A": "GATE_S",
+        "K": "DVDT_S_D"
+      }
+    },
+    "R37": {
+      "kind": "resistor",
+      "value": "1k 0805",
+      "fitted": true,
+      "pins": {
+        "1": "DVDT_S_D",
+        "2": "DVDT_S"
+      }
+    },
+    "C32": {
+      "kind": "capacitor",
+      "value": "22 nF 50 V X7R (Cdvdt)",
+      "fitted": true,
+      "pins": {
+        "1": "DVDT_S",
+        "2": "GND"
+      }
+    },
+    "R38": {
+      "kind": "resistor",
+      "value": "10M 0805 (bleeds C32)",
+      "fitted": true,
+      "pins": {
+        "1": "DVDT_S",
+        "2": "GND"
+      }
+    },
+    "C4": {
+      "kind": "capacitor_polarised",
+      "value": "100 uF 35 V electrolytic, general purpose",
+      "fitted": true,
+      "pins": {
+        "1": "VIN_PROT",
+        "2": "GND"
+      }
+    },
+    "U11": {
+      "kind": "ic",
+      "value": "TI LM2937ES-8.0/NOPB, 8 V 500 mA LDO, TO-263 (KTT); tab on at least 600 mm2 of copper",
+      "fitted": true,
+      "pins": {
+        "IN": "VIN_PROT",
+        "GND_2": "GND",
+        "OUT": "V8_REG",
+        "GND_TAB": "GND"
+      }
+    },
+    "C35": {
+      "kind": "capacitor",
+      "value": "1 uF 50 V X7R 1206 (at U11's input)",
+      "fitted": true,
+      "pins": {
+        "1": "VIN_PROT",
+        "2": "GND"
+      }
+    },
+    "C34": {
+      "kind": "capacitor_polarised",
+      "value": "22 uF 50 V electrolytic (at U11's output)",
+      "fitted": true,
+      "pins": {
+        "1": "V8_REG",
+        "2": "GND"
+      }
+    },
+    "R42": {
+      "kind": "resistor",
+      "value": "1k 0.25 W (bleed)",
+      "fitted": true,
+      "pins": {
+        "1": "V8_REG",
+        "2": "GND"
+      }
+    },
+    "D7": {
+      "kind": "diode",
+      "value": "1N5819 Schottky, 40 V 1 A",
+      "fitted": true,
+      "pins": {
+        "A": "V8_REG",
+        "K": "VIN_MEGA"
+      }
+    },
+    "TP1": {
+      "kind": "testpoint",
+      "value": "test point",
+      "fitted": true,
+      "pins": {
+        "1": "VIN_PROT"
+      }
+    },
+    "TP2": {
+      "kind": "testpoint",
+      "value": "test point",
+      "fitted": true,
+      "pins": {
+        "1": "VIN_MEGA"
+      }
+    },
+    "U3": {
+      "kind": "regulator",
+      "value": "Murata OKI-78SR-5/1.5-W36-C, 5 V 1.5 A switching regulator module (3-pin)",
+      "fitted": true,
+      "pins": {
+        "VIN": "VIN_PROT",
+        "GND": "GND",
+        "VOUT": "+5V"
+      }
+    },
+    "C5": {
+      "kind": "capacitor_polarised",
+      "value": "22 uF 50 V electrolytic (at U3's input)",
+      "fitted": true,
+      "pins": {
+        "1": "VIN_PROT",
+        "2": "GND"
+      }
+    },
+    "C6": {
+      "kind": "capacitor_polarised",
+      "value": "470 uF 16 V general-purpose electrolytic (NOT low-ESR)",
+      "fitted": true,
+      "pins": {
+        "1": "+5V",
+        "2": "GND"
+      }
+    },
+    "U5": {
+      "kind": "regulator",
+      "value": "Murata OKI-78SR-5/1.5-W36-C, 5 V 1.5 A switching regulator module (3-pin)",
+      "fitted": true,
+      "pins": {
+        "VIN": "VIN_PROT",
+        "GND": "GND",
+        "VOUT": "+5V_SFX"
+      }
+    },
+    "C7": {
+      "kind": "capacitor_polarised",
+      "value": "22 uF 50 V electrolytic (at U5's input)",
+      "fitted": true,
+      "pins": {
+        "1": "VIN_PROT",
+        "2": "GND"
+      }
+    },
+    "C8": {
+      "kind": "capacitor_polarised",
+      "value": "220 uF 16 V general-purpose electrolytic (at the sound board's Vin pin)",
+      "fitted": true,
+      "pins": {
+        "1": "+5V_SFX",
+        "2": "GND"
+      }
+    },
+    "C9": {
+      "kind": "capacitor",
+      "value": "100 nF 50 V X7R (at the sound board's Vin pin)",
+      "fitted": true,
+      "pins": {
+        "1": "+5V_SFX",
+        "2": "GND"
+      }
+    },
+    "LED1": {
+      "kind": "led",
+      "value": "green 3 mm LED, \"5V\"",
+      "fitted": true,
+      "label": "5V",
+      "pins": {
+        "A": "LED1_A",
+        "K": "GND"
+      }
+    },
+    "R5": {
+      "kind": "resistor",
+      "value": "1k 0805",
+      "fitted": true,
+      "pins": {
+        "1": "+5V",
+        "2": "LED1_A"
+      }
+    },
+    "TP3": {
+      "kind": "testpoint",
+      "value": "test point",
+      "fitted": true,
+      "pins": {
+        "1": "+5V"
+      }
+    },
+    "TP4": {
+      "kind": "testpoint",
+      "value": "test point",
+      "fitted": true,
+      "pins": {
+        "1": "+5V_SFX"
+      }
+    },
+    "TP5": {
+      "kind": "testpoint",
+      "value": "test point",
+      "fitted": true,
+      "pins": {
+        "1": "+5V_MEGA"
+      }
+    },
+    "J2": {
+      "kind": "barrel_jack",
+      "value": "OPEN (bound after the UV plug photo): GlobTek JACK-C-PC-10A-RA(R) (2.0 mm pin) or JACK-L-PC-10A-RA(R) (2.5 mm pin), one shared footprint, 10 A 50 V DC",
+      "fitted": true,
+      "label": "UV 12V IN",
+      "pins": {
+        "centre": "UV_IN",
+        "sleeve": "PGND_UV",
+        "switch": null
+      }
+    },
+    "F2": {
+      "kind": "fuse",
+      "value": "Littelfuse ATOF blade fuse, 32 V: 7.5 A (028707.5PXCN) or 10 A (0287010.PXCN), chosen on the bench from the reel current; sits in XF2",
+      "fitted": true,
+      "pins": {
+        "1": "UV_IN",
+        "2": "UV_IN_F"
+      }
+    },
+    "XF2": {
+      "kind": "fuse_holder",
+      "value": "Keystone 3557-2 PCB fuse holder, ATO (20 A taken); holds F2",
+      "fitted": true,
+      "pins": {
+        "1": "UV_IN",
+        "2": "UV_IN_F"
+      }
+    },
+    "D2": {
+      "kind": "tvs_bidirectional",
+      "value": "Littelfuse SMBJ28CA TVS, bidirectional, VRWM 28 V, 600 W, SMB",
+      "fitted": true,
+      "pins": {
+        "1": "UV_IN_F",
+        "2": "PGND_UV"
+      }
+    },
+    "C11": {
+      "kind": "capacitor",
+      "value": "1 uF 50 V X7R 1206",
+      "fitted": true,
+      "pins": {
+        "1": "UV_IN_F",
+        "2": "PGND_UV"
+      }
+    },
+    "U9": {
+      "kind": "ic",
+      "value": "TI LM74502DDFR ideal-diode / over-voltage controller, SOT-23-8",
+      "fitted": true,
+      "pins": {
+        "EN/UVLO": "UV_IN_F",
+        "GND": "PGND_UV",
+        "NC": null,
+        "VCAP": "VCAP_UV",
+        "VS": "UV_IN_F",
+        "GATE": "GATE_UV",
+        "OV": "OV_UV",
+        "SRC": "SRC_UV"
+      }
+    },
+    "C12": {
+      "kind": "capacitor",
+      "value": "0.47 uF 25 V X7R",
+      "fitted": true,
+      "pins": {
+        "1": "VCAP_UV",
+        "2": "UV_IN_F"
+      }
+    },
+    "R6": {
+      "kind": "resistor",
+      "value": "113k 1 % 100 ppm/K 0805",
+      "fitted": true,
+      "pins": {
+        "1": "UV_IN_F",
+        "2": "OV_UV"
+      }
+    },
+    "R7": {
+      "kind": "resistor",
+      "value": "10.0k 1 % 100 ppm/K 0805",
+      "fitted": true,
+      "pins": {
+        "1": "OV_UV",
+        "2": "PGND_UV"
+      }
+    },
+    "C13": {
+      "kind": "capacitor",
+      "value": "10 nF 50 V",
+      "fitted": true,
+      "pins": {
+        "1": "OV_UV",
+        "2": "PGND_UV"
+      }
+    },
+    "Q3": {
+      "kind": "nmos",
+      "value": "onsemi NTMFS5C628NLT1G N-MOSFET, 60 V, DFN5 5 x 6 mm (SO-8FL) (input side); drain pad on at least 645 mm2 of UV_IN_F copper",
+      "fitted": true,
+      "pins": {
+        "G": "GATE_UV",
+        "D": "UV_IN_F",
+        "S": "SRC_UV"
+      }
+    },
+    "Q4": {
+      "kind": "nmos",
+      "value": "onsemi NTMFS5C628NLT1G N-MOSFET, 60 V, DFN5 5 x 6 mm (SO-8FL) (output side); drain pad on at least 645 mm2 of UV_12V copper",
+      "fitted": true,
+      "pins": {
+        "G": "GATE_UV",
+        "D": "UV_12V",
+        "S": "SRC_UV"
+      }
+    },
+    "D17": {
+      "kind": "diode",
+      "value": "1N4148W SOD-123 (dv/dt diode)",
+      "fitted": true,
+      "pins": {
+        "A": "GATE_UV",
+        "K": "DVDT_UV_D"
+      }
+    },
+    "R8": {
+      "kind": "resistor",
+      "value": "1k 0805 (RG)",
+      "fitted": true,
+      "pins": {
+        "1": "DVDT_UV_D",
+        "2": "DVDT_UV"
+      }
+    },
+    "C14": {
+      "kind": "capacitor",
+      "value": "220 nF 50 V X7R (Cdvdt)",
+      "fitted": true,
+      "pins": {
+        "1": "DVDT_UV",
+        "2": "PGND_UV"
+      }
+    },
+    "R39": {
+      "kind": "resistor",
+      "value": "10M 0805",
+      "fitted": true,
+      "pins": {
+        "1": "DVDT_UV",
+        "2": "PGND_UV"
+      }
+    },
+    "C15": {
+      "kind": "capacitor_polarised",
+      "value": "Panasonic EEU-FR1V102, 1000 uF 35 V electrolytic, 12.5 x 20 mm",
+      "fitted": true,
+      "pins": {
+        "1": "UV_12V",
+        "2": "PGND_UV"
+      }
+    },
+    "C16": {
+      "kind": "capacitor_polarised",
+      "value": "Panasonic EEU-FR1V102, 1000 uF 35 V electrolytic, 12.5 x 20 mm",
+      "fitted": true,
+      "pins": {
+        "1": "UV_12V",
+        "2": "PGND_UV"
+      }
+    },
+    "C17": {
+      "kind": "capacitor_polarised",
+      "value": "Panasonic EEU-FR1V102, 1000 uF 35 V electrolytic, 12.5 x 20 mm",
+      "fitted": true,
+      "pins": {
+        "1": "UV_12V",
+        "2": "PGND_UV"
+      }
+    },
+    "C18": {
+      "kind": "capacitor",
+      "value": "4.7 uF 50 V X7R 1210 (in the loop between D4's cathode and Q5's source)",
+      "fitted": true,
+      "pins": {
+        "1": "UV_12V",
+        "2": "PGND_UV"
+      }
+    },
+    "J7": {
+      "kind": "barrel_jack",
+      "value": "GlobTek JACK-L-PC-10A-RA(R) (2.5 mm pin; rev 3.2: O7 decided), 10 A 50 V DC; the UV lead's board end is a PP3-002BH. Sleeve is the switched minus, NOT ground",
+      "fitted": true,
+      "label": "UV OUT 12V",
+      "pins": {
+        "centre": "UV_12V",
+        "sleeve": "UV_SW",
+        "switch": null
+      }
+    },
+    "Q5": {
+      "kind": "nmos",
+      "value": "onsemi NTMFS5C628NLT1G N-MOSFET, 60 V, DFN5 5 x 6 mm (SO-8FL) (the UV switch, low side); drain pad on at least 645 mm2 of UV_SW copper",
+      "fitted": true,
+      "pins": {
+        "G": "UV_GATE",
+        "D": "UV_SW",
+        "S": "PGND_UV"
+      }
+    },
+    "R9": {
+      "kind": "resistor",
+      "value": "10 ohm 0805 (gate resistor)",
+      "fitted": true,
+      "pins": {
+        "1": "UV_DRV_OUT",
+        "2": "UV_GATE"
+      }
+    },
+    "R10": {
+      "kind": "resistor",
+      "value": "10k 0805 (gate pull-down)",
+      "fitted": true,
+      "pins": {
+        "1": "UV_GATE",
+        "2": "PGND_UV"
+      }
+    },
+    "D4": {
+      "kind": "diode",
+      "value": "Vishay SB560 Schottky, 5 A 60 V (freewheel)",
+      "fitted": true,
+      "pins": {
+        "A": "UV_SW",
+        "K": "UV_12V"
+      }
+    },
+    "LED2": {
+      "kind": "led",
+      "value": "violet or blue 3 mm LED, \"UV PWR\"",
+      "fitted": true,
+      "label": "UV PWR",
+      "pins": {
+        "A": "LED2_A",
+        "K": "PGND_UV"
+      }
+    },
+    "R11": {
+      "kind": "resistor",
+      "value": "4.7k 0.25 W",
+      "fitted": true,
+      "pins": {
+        "1": "UV_12V",
+        "2": "LED2_A"
+      }
+    },
+    "TP6": {
+      "kind": "testpoint",
+      "value": "test point",
+      "fitted": true,
+      "pins": {
+        "1": "UV_12V"
+      }
+    },
+    "TP8": {
+      "kind": "testpoint",
+      "value": "test point",
+      "fitted": true,
+      "pins": {
+        "1": "UV_GATE"
+      }
+    },
+    "TP11": {
+      "kind": "testpoint",
+      "value": "test point",
+      "fitted": true,
+      "pins": {
+        "1": "UV_SW"
+      }
+    },
+    "U7": {
+      "kind": "ic",
+      "value": "TI UCC27524A, SOIC-8 (D), dual 5 A non-inverting low-side gate driver",
+      "fitted": true,
+      "pins": {
+        "ENA": "V8_REG",
+        "INA": "UV_DRV",
+        "GND": "GND",
+        "INB": "FR_DRV",
+        "OUTB": "FR_DRV_OUT",
+        "VDD": "V8_REG",
+        "OUTA": "UV_DRV_OUT",
+        "ENB": "V8_REG"
+      }
+    },
+    "C24": {
+      "kind": "capacitor",
+      "value": "1 uF 25 V X7R (at U7 pin 6)",
+      "fitted": true,
+      "pins": {
+        "1": "V8_REG",
+        "2": "GND"
+      }
+    },
+    "C25": {
+      "kind": "capacitor",
+      "value": "100 nF 50 V X7R (at U7 pin 6)",
+      "fitted": true,
+      "pins": {
+        "1": "V8_REG",
+        "2": "GND"
+      }
+    },
+    "R17": {
+      "kind": "resistor",
+      "value": "1k 0805",
+      "fitted": true,
+      "pins": {
+        "1": "UV_PWM",
+        "2": "UV_DRV"
+      }
+    },
+    "R18": {
+      "kind": "resistor",
+      "value": "10k 0805 (pull-down: UV off while the Mega is off or in reset)",
+      "fitted": true,
+      "pins": {
+        "1": "UV_DRV",
+        "2": "GND"
+      }
+    },
+    "R19": {
+      "kind": "resistor",
+      "value": "1k 0805",
+      "fitted": true,
+      "pins": {
+        "1": "FRIDGE_PWM",
+        "2": "FR_DRV"
+      }
+    },
+    "R20": {
+      "kind": "resistor",
+      "value": "10k 0805 (pull-down)",
+      "fitted": true,
+      "pins": {
+        "1": "FR_DRV",
+        "2": "GND"
+      }
+    },
+    "NT1": {
+      "kind": "net_tie",
+      "value": "net tie at U7 pin 3, sized for 2 A (at least 1 mm of 1 oz)",
+      "fitted": true,
+      "pins": {
+        "1": "PGND_UV",
+        "2": "GND"
+      }
+    },
+    "NT2": {
+      "kind": "net_tie",
+      "value": "net tie at U7 pin 3, sized for 2 A (at least 1 mm of 1 oz)",
+      "fitted": true,
+      "pins": {
+        "1": "PGND_FR",
+        "2": "GND"
+      }
+    },
+    "J3": {
+      "kind": "barrel_jack",
+      "value": "OPEN (waits for the fridge adapter plug's inner size): GlobTek JACK-C-PC-10A-RA(R) (2.0 mm pin) or JACK-L-PC-10A-RA(R) (2.5 mm pin), one shared footprint, 10 A 50 V DC. Polarity to check from the adapter's label",
+      "fitted": true,
+      "label": "FRIDGE 24V IN",
+      "pins": {
+        "centre": "FR_IN",
+        "sleeve": "PGND_FR",
+        "switch": null
+      }
+    },
+    "F3": {
+      "kind": "fuse",
+      "value": "Bourns MF-R185 resettable fuse, 30 V, hold 1.85 A",
+      "fitted": true,
+      "pins": {
+        "1": "FR_IN",
+        "2": "FR_IN_F"
+      }
+    },
+    "D3": {
+      "kind": "tvs_bidirectional",
+      "value": "Littelfuse SMBJ28CA TVS, bidirectional, VRWM 28 V, 600 W, SMB",
+      "fitted": true,
+      "pins": {
+        "1": "FR_IN_F",
+        "2": "PGND_FR"
+      }
+    },
+    "C19": {
+      "kind": "capacitor",
+      "value": "1 uF 50 V X7R",
+      "fitted": true,
+      "pins": {
+        "1": "FR_IN_F",
+        "2": "PGND_FR"
+      }
+    },
+    "U10": {
+      "kind": "ic",
+      "value": "TI LM74502DDFR ideal-diode / over-voltage controller, SOT-23-8",
+      "fitted": true,
+      "pins": {
+        "EN/UVLO": "FR_IN_F",
+        "GND": "PGND_FR",
+        "NC": null,
+        "VCAP": "VCAP_FR",
+        "VS": "FR_IN_F",
+        "GATE": "GATE_FR",
+        "OV": "OV_FR",
+        "SRC": "SRC_FR"
+      }
+    },
+    "C20": {
+      "kind": "capacitor",
+      "value": "0.47 uF 25 V X7R",
+      "fitted": true,
+      "pins": {
+        "1": "VCAP_FR",
+        "2": "FR_IN_F"
+      }
+    },
+    "R12": {
+      "kind": "resistor",
+      "value": "255k 1 % 100 ppm/K 0805",
+      "fitted": true,
+      "pins": {
+        "1": "FR_IN_F",
+        "2": "OV_FR"
+      }
+    },
+    "R13": {
+      "kind": "resistor",
+      "value": "10.0k 1 % 100 ppm/K 0805",
+      "fitted": true,
+      "pins": {
+        "1": "OV_FR",
+        "2": "PGND_FR"
+      }
+    },
+    "C21": {
+      "kind": "capacitor",
+      "value": "10 nF 50 V",
+      "fitted": true,
+      "pins": {
+        "1": "OV_FR",
+        "2": "PGND_FR"
+      }
+    },
+    "Q6": {
+      "kind": "nmos",
+      "value": "onsemi NTMFS5C628NLT1G N-MOSFET, 60 V, DFN5 5 x 6 mm (SO-8FL) (input side)",
+      "fitted": true,
+      "pins": {
+        "G": "GATE_FR",
+        "D": "FR_IN_F",
+        "S": "SRC_FR"
+      }
+    },
+    "Q7": {
+      "kind": "nmos",
+      "value": "onsemi NTMFS5C628NLT1G N-MOSFET, 60 V, DFN5 5 x 6 mm (SO-8FL) (output side)",
+      "fitted": true,
+      "pins": {
+        "G": "GATE_FR",
+        "D": "FR_24V",
+        "S": "SRC_FR"
+      }
+    },
+    "D18": {
+      "kind": "diode",
+      "value": "1N4148W SOD-123 (dv/dt diode)",
+      "fitted": true,
+      "pins": {
+        "A": "GATE_FR",
+        "K": "DVDT_FR_D"
+      }
+    },
+    "R40": {
+      "kind": "resistor",
+      "value": "1k 0805",
+      "fitted": true,
+      "pins": {
+        "1": "DVDT_FR_D",
+        "2": "DVDT_FR"
+      }
+    },
+    "C33": {
+      "kind": "capacitor",
+      "value": "33 nF 50 V X7R (Cdvdt)",
+      "fitted": true,
+      "pins": {
+        "1": "DVDT_FR",
+        "2": "PGND_FR"
+      }
+    },
+    "R41": {
+      "kind": "resistor",
+      "value": "10M 0805",
+      "fitted": true,
+      "pins": {
+        "1": "DVDT_FR",
+        "2": "PGND_FR"
+      }
+    },
+    "C22": {
+      "kind": "capacitor_polarised",
+      "value": "220 uF 50 V low-ESR electrolytic (candidate Nichicon UHE1H221MPD)",
+      "fitted": true,
+      "pins": {
+        "1": "FR_24V",
+        "2": "PGND_FR"
+      }
+    },
+    "C23": {
+      "kind": "capacitor",
+      "value": "1 uF 50 V X7R (next to D8 and Q8)",
+      "fitted": true,
+      "pins": {
+        "1": "FR_24V",
+        "2": "PGND_FR"
+      }
+    },
+    "F4": {
+      "kind": "fuse",
+      "value": "Bourns MF-R185 resettable fuse, 30 V (output fuse)",
+      "fitted": true,
+      "pins": {
+        "1": "FR_24V",
+        "2": "FR_OUT_P"
+      }
+    },
+    "J12": {
+      "kind": "barrel_jack",
+      "value": "Same Sky PJ-031DH 3.5 x 1.35 mm barrel jack (1.3 mm pin, 3.5 A 24 V DC; rev 3.2: O7 decided), for a bought 3.5 x 1.35 mm to 5.5 mm cable to the fridge strip. Centre = plus, sleeve = switched minus (NOT ground)",
+      "fitted": true,
+      "label": "FRIDGE OUT 24V",
+      "pins": {
+        "centre": "FR_OUT_P",
+        "sleeve": "FR_SW",
+        "switch": null
+      }
+    },
+    "Q8": {
+      "kind": "nmos",
+      "value": "onsemi NTMFS5C628NLT1G N-MOSFET, 60 V, DFN5 5 x 6 mm (SO-8FL) (the fridge switch)",
+      "fitted": true,
+      "pins": {
+        "G": "FR_GATE",
+        "D": "FR_SW",
+        "S": "PGND_FR"
+      }
+    },
+    "R14": {
+      "kind": "resistor",
+      "value": "10 ohm 0805",
+      "fitted": true,
+      "pins": {
+        "1": "FR_DRV_OUT",
+        "2": "FR_GATE"
+      }
+    },
+    "R15": {
+      "kind": "resistor",
+      "value": "10k 0805",
+      "fitted": true,
+      "pins": {
+        "1": "FR_GATE",
+        "2": "PGND_FR"
+      }
+    },
+    "D8": {
+      "kind": "diode",
+      "value": "Vishay SB560 Schottky (freewheel); cathode on FR_24V, upstream of F4",
+      "fitted": true,
+      "pins": {
+        "A": "FR_SW",
+        "K": "FR_24V"
+      }
+    },
+    "LED3": {
+      "kind": "led",
+      "value": "warm-white or yellow 3 mm LED, \"FRIDGE PWR\"",
+      "fitted": true,
+      "label": "FRIDGE PWR",
+      "pins": {
+        "A": "LED3_A",
+        "K": "PGND_FR"
+      }
+    },
+    "R16": {
+      "kind": "resistor",
+      "value": "10k 1206 0.25 W",
+      "fitted": true,
+      "pins": {
+        "1": "FR_24V",
+        "2": "LED3_A"
+      }
+    },
+    "TP7": {
+      "kind": "testpoint",
+      "value": "test point",
+      "fitted": true,
+      "pins": {
+        "1": "FR_24V"
+      }
+    },
+    "TP9": {
+      "kind": "testpoint",
+      "value": "test point",
+      "fitted": true,
+      "pins": {
+        "1": "FR_GATE"
+      }
+    },
+    "U2": {
+      "kind": "module",
+      "value": "Adafruit 2217 Audio FX Sound Board + 2x2 W amp, 16 MB (two 1x14 female headers, 20.32 mm apart, plus four M2.5 standoffs at H5-H8)",
+      "fitted": true,
+      "pins": {
+        "VIN": "+5V_SFX",
+        "GND_1": "GND",
+        "BUS": null,
+        "PB": null,
+        "TX": "SFX_TX_3V3",
+        "RX": "SFX_RX",
+        "UG": "SFX_UG_3V3",
+        "VOL+": "SFX_VOLUP_3V3",
+        "VOL-": "SFX_VOLDN_3V3",
+        "CS": null,
+        "GND_2": "GND",
+        "R": null,
+        "L": null,
+        "GND_3": "GND",
+        "RST": "SFX_RST_3V3",
+        "T0": "SFX_T0_3V3",
+        "T1": "SFX_T1_3V3",
+        "T2": "SFX_T2_3V3",
+        "T3": null,
+        "T4": null,
+        "T5": null,
+        "T6": null,
+        "T7": null,
+        "T8": null,
+        "T9": null,
+        "T10": null,
+        "ACT": "SFX_ACT_3V3",
+        "GND_4": "GND"
+      }
+    },
+    "JP1": {
+      "kind": "jumper2",
+      "value": "2-pad solder jumper, OPEN by default (if bridged, the sound board always starts in UART mode)",
+      "fitted": true,
+      "default": "open",
+      "pins": {
+        "1": "SFX_UG_3V3",
+        "2": "GND"
+      }
+    },
+    "D9": {
+      "kind": "diode",
+      "value": "1N4148",
+      "fitted": true,
+      "pins": {
+        "A": "SFX_RST_3V3",
+        "K": "SFX_RST"
+      }
+    },
+    "D10": {
+      "kind": "diode",
+      "value": "1N4148",
+      "fitted": true,
+      "pins": {
+        "A": "SFX_UG_3V3",
+        "K": "SFX_UG"
+      }
+    },
+    "D11": {
+      "kind": "diode",
+      "value": "1N4148",
+      "fitted": true,
+      "pins": {
+        "A": "SFX_VOLUP_3V3",
+        "K": "SFX_VOLUP"
+      }
+    },
+    "D12": {
+      "kind": "diode",
+      "value": "1N4148",
+      "fitted": true,
+      "pins": {
+        "A": "SFX_VOLDN_3V3",
+        "K": "SFX_VOLDN"
+      }
+    },
+    "D13": {
+      "kind": "diode",
+      "value": "1N4148",
+      "fitted": true,
+      "pins": {
+        "A": "SFX_T0_3V3",
+        "K": "SFX_T0"
+      }
+    },
+    "D14": {
+      "kind": "diode",
+      "value": "1N4148",
+      "fitted": true,
+      "pins": {
+        "A": "SFX_T1_3V3",
+        "K": "SFX_T1"
+      }
+    },
+    "D15": {
+      "kind": "diode",
+      "value": "1N4148",
+      "fitted": true,
+      "pins": {
+        "A": "SFX_T2_3V3",
+        "K": "SFX_T2"
+      }
+    },
+    "U6": {
+      "kind": "ic",
+      "value": "TI SN74AHCT125N, DIP-14 (in a socket); VCC from the Mega's 5 V",
+      "fitted": true,
+      "pins": {
+        "OE_1": "GND",
+        "1A": "SFX_TX_3V3",
+        "1Y": "SFX_TX_B",
+        "OE_4": "GND",
+        "2A": "SFX_ACT_3V3",
+        "2Y": "SFX_ACT_B",
+        "GND": "GND",
+        "3Y": null,
+        "3A": "GND",
+        "OE_10": "GND",
+        "4Y": null,
+        "4A": "GND",
+        "OE_13": "GND",
+        "VCC": "+5V_MEGA"
+      }
+    },
+    "C27": {
+      "kind": "capacitor",
+      "value": "100 nF 50 V (at U6)",
+      "fitted": true,
+      "pins": {
+        "1": "+5V_MEGA",
+        "2": "GND"
+      }
+    },
+    "R27": {
+      "kind": "resistor",
+      "value": "470k 0805 (holds the input if the sound board is unplugged)",
+      "fitted": true,
+      "pins": {
+        "1": "SFX_TX_3V3",
+        "2": "GND"
+      }
+    },
+    "R28": {
+      "kind": "resistor",
+      "value": "470k 0805",
+      "fitted": true,
+      "pins": {
+        "1": "SFX_ACT_3V3",
+        "2": "GND"
+      }
+    },
+    "R29": {
+      "kind": "resistor",
+      "value": "1k 0805",
+      "fitted": true,
+      "pins": {
+        "1": "SFX_TX_B",
+        "2": "SFX_TX"
+      }
+    },
+    "R30": {
+      "kind": "resistor",
+      "value": "1k 0805",
+      "fitted": true,
+      "pins": {
+        "1": "SFX_ACT_B",
+        "2": "SFX_ACT"
+      }
+    },
+    "J10": {
+      "kind": "connector",
+      "value": "Screw terminal 2-pin 5.08 mm (Phoenix 1715721)",
+      "fitted": true,
+      "label": "FROM AMP",
+      "pins": {
+        "1": "SPK_P",
+        "2": "SPK_N"
+      }
+    },
+    "J11": {
+      "kind": "connector",
+      "value": "Pluggable terminal block 2-pin 3.81 mm (header plus plug)",
+      "fitted": true,
+      "label": "SPEAKER",
+      "pins": {
+        "1": "SPK_P",
+        "2": "SPK_N"
+      }
+    },
+    "J4": {
+      "kind": "connector",
+      "value": "Pluggable terminal block 4-pin 3.81 mm (header plus plug), B.5 pin order",
+      "fitted": true,
+      "label": "BUTTON",
+      "pins": {
+        "1": "+5V",
+        "2": "LIGHT_DATA",
+        "3": "GND",
+        "4": "BTN_EXT"
+      }
+    },
+    "R31": {
+      "kind": "resistor",
+      "value": "10k (pull-up, connector side)",
+      "fitted": true,
+      "pins": {
+        "1": "BTN_EXT",
+        "2": "+5V_MEGA"
+      }
+    },
+    "R32": {
+      "kind": "resistor",
+      "value": "4.7k (series)",
+      "fitted": true,
+      "pins": {
+        "1": "BTN_EXT",
+        "2": "BTN_IN"
+      }
+    },
+    "C28": {
+      "kind": "capacitor",
+      "value": "100 nF 50 V",
+      "fitted": true,
+      "pins": {
+        "1": "BTN_IN",
+        "2": "GND"
+      }
+    },
+    "D5": {
+      "kind": "diode",
+      "value": "BAT85 small-signal Schottky (clamp)",
+      "fitted": true,
+      "pins": {
+        "A": "BTN_IN",
+        "K": "+5V_MEGA"
+      }
+    },
+    "J8": {
+      "kind": "connector",
+      "value": "JST-XH 2-pin",
+      "fitted": true,
+      "label": "STAFF BTN",
+      "pins": {
+        "1": "STAFF_EXT",
+        "2": "GND"
+      }
+    },
+    "SW1": {
+      "kind": "tactile_switch",
+      "value": "6 mm tactile button (staff button on the board)",
+      "fitted": true,
+      "label": "",
+      "pins": {
+        "1": "STAFF_EXT",
+        "2": "GND"
+      }
+    },
+    "R33": {
+      "kind": "resistor",
+      "value": "10k",
+      "fitted": true,
+      "pins": {
+        "1": "STAFF_EXT",
+        "2": "+5V_MEGA"
+      }
+    },
+    "R34": {
+      "kind": "resistor",
+      "value": "4.7k",
+      "fitted": true,
+      "pins": {
+        "1": "STAFF_EXT",
+        "2": "STAFF_BTN"
+      }
+    },
+    "C29": {
+      "kind": "capacitor",
+      "value": "100 nF 50 V",
+      "fitted": true,
+      "pins": {
+        "1": "STAFF_BTN",
+        "2": "GND"
+      }
+    },
+    "D6": {
+      "kind": "diode",
+      "value": "BAT85 small-signal Schottky (clamp)",
+      "fitted": true,
+      "pins": {
+        "A": "STAFF_BTN",
+        "K": "+5V_MEGA"
+      }
+    },
+    "SW3": {
+      "kind": "tactile_switch",
+      "value": "6 mm tactile button, \"VOL+\", under the lid",
+      "fitted": true,
+      "label": "VOL+",
+      "pins": {
+        "1": "VOL_UP",
+        "2": "GND"
+      }
+    },
+    "R35": {
+      "kind": "resistor",
+      "value": "10k 0805",
+      "fitted": true,
+      "pins": {
+        "1": "VOL_UP",
+        "2": "+5V_MEGA"
+      }
+    },
+    "C30": {
+      "kind": "capacitor",
+      "value": "100 nF 50 V",
+      "fitted": true,
+      "pins": {
+        "1": "VOL_UP",
+        "2": "GND"
+      }
+    },
+    "SW4": {
+      "kind": "tactile_switch",
+      "value": "6 mm tactile button, \"VOL-\"",
+      "fitted": true,
+      "label": "VOL-",
+      "pins": {
+        "1": "VOL_DN",
+        "2": "GND"
+      }
+    },
+    "R36": {
+      "kind": "resistor",
+      "value": "10k 0805",
+      "fitted": true,
+      "pins": {
+        "1": "VOL_DN",
+        "2": "+5V_MEGA"
+      }
+    },
+    "C31": {
+      "kind": "capacitor",
+      "value": "100 nF 50 V",
+      "fitted": true,
+      "pins": {
+        "1": "VOL_DN",
+        "2": "GND"
+      }
+    },
+    "SW2": {
+      "kind": "dip_switch",
+      "value": "DIP switch, 4 positions",
+      "fitted": true,
+      "pins": {
+        "1A": "DIP1",
+        "1B": "GND",
+        "2A": "DIP2",
+        "2B": "GND",
+        "3A": "DIP3",
+        "3B": "GND",
+        "4A": "DIP4",
+        "4B": "GND"
+      }
+    },
+    "U4": {
+      "kind": "ic",
+      "value": "TI SN74AHCT125N, DIP-14 (in a socket); VCC from our +5V",
+      "fitted": true,
+      "pins": {
+        "OE_1": "GND",
+        "1A": "RING1_DATA",
+        "1Y": "RING1_BUF",
+        "OE_4": "GND",
+        "2A": "RING2_DATA",
+        "2Y": "RING2_BUF",
+        "GND": "GND",
+        "3Y": "RING3_BUF",
+        "3A": "RING3_DATA",
+        "OE_10": "GND",
+        "4Y": null,
+        "4A": "GND",
+        "OE_13": "GND",
+        "VCC": "+5V"
+      }
+    },
+    "C26": {
+      "kind": "capacitor",
+      "value": "100 nF 50 V (at U4)",
+      "fitted": true,
+      "pins": {
+        "1": "+5V",
+        "2": "GND"
+      }
+    },
+    "R21": {
+      "kind": "resistor",
+      "value": "10k 0805 (pull-down)",
+      "fitted": true,
+      "pins": {
+        "1": "RING1_DATA",
+        "2": "GND"
+      }
+    },
+    "R22": {
+      "kind": "resistor",
+      "value": "10k 0805 (pull-down)",
+      "fitted": true,
+      "pins": {
+        "1": "RING2_DATA",
+        "2": "GND"
+      }
+    },
+    "R23": {
+      "kind": "resistor",
+      "value": "10k 0805 (pull-down)",
+      "fitted": true,
+      "pins": {
+        "1": "RING3_DATA",
+        "2": "GND"
+      }
+    },
+    "R24": {
+      "kind": "resistor",
+      "value": "330 ohm (series resistor at the cable's source)",
+      "fitted": true,
+      "pins": {
+        "1": "RING1_BUF",
+        "2": "RING1_OUT"
+      }
+    },
+    "R25": {
+      "kind": "resistor",
+      "value": "330 ohm",
+      "fitted": true,
+      "pins": {
+        "1": "RING2_BUF",
+        "2": "RING2_OUT"
+      }
+    },
+    "R26": {
+      "kind": "resistor",
+      "value": "330 ohm",
+      "fitted": true,
+      "pins": {
+        "1": "RING3_BUF",
+        "2": "LIGHT_DATA"
+      }
+    },
+    "J5": {
+      "kind": "connector",
+      "value": "Pluggable terminal block 3-pin 3.81 mm (header plus plug)",
+      "fitted": true,
+      "label": "RING 1 OUTSIDE",
+      "pins": {
+        "1": "+5V",
+        "2": "RING1_OUT",
+        "3": "GND"
+      }
+    },
+    "J6": {
+      "kind": "connector",
+      "value": "Pluggable terminal block 3-pin 3.81 mm (header plus plug)",
+      "fitted": true,
+      "label": "RING 2 INSIDE",
+      "pins": {
+        "1": "+5V",
+        "2": "RING2_OUT",
+        "3": "GND"
+      }
+    },
+    "J13": {
+      "kind": "mega_header",
+      "value": "Male header 1x10, 2.54 mm (Mega SCL ... D8)",
+      "fitted": true,
+      "label": null,
+      "pins": {
+        "SCL": null,
+        "SDA": null,
+        "AREF": null,
+        "GND": "GND",
+        "D13": null,
+        "D12": null,
+        "D11": null,
+        "D10": null,
+        "D9": null,
+        "D8": null
+      }
+    },
+    "J14": {
+      "kind": "mega_header",
+      "value": "Male header 1x8, 2.54 mm (Mega D7 ... D0)",
+      "fitted": true,
+      "label": null,
+      "pins": {
+        "D7": "FRIDGE_PWM",
+        "D6": "UV_PWM",
+        "D5": null,
+        "D4": null,
+        "D3": "STAFF_BTN",
+        "D2": "BTN_IN",
+        "D1": null,
+        "D0": null
+      }
+    },
+    "J15": {
+      "kind": "mega_header",
+      "value": "Male header 1x8, 2.54 mm (Mega D14 ... D21)",
+      "fitted": true,
+      "label": null,
+      "pins": {
+        "D14": null,
+        "D15": null,
+        "D16": "SPARE_D16",
+        "D17": "SPARE_D17",
+        "D18": "SFX_RX",
+        "D19": "SFX_TX",
+        "D20": "SPARE_D20",
+        "D21": "SPARE_D21"
+      }
+    },
+    "J16": {
+      "kind": "mega_header",
+      "value": "Male header 1x8, 2.54 mm (Mega power: NC, IOREF, RESET, 3V3, 5V, GND, GND, VIN)",
+      "fitted": true,
+      "label": null,
+      "pins": {
+        "NC": null,
+        "IOREF": null,
+        "RESET": null,
+        "3V3": null,
+        "5V": "+5V_MEGA",
+        "GND_6": "GND",
+        "GND_7": "GND",
+        "VIN": "VIN_MEGA"
+      }
+    },
+    "J17": {
+      "kind": "mega_header",
+      "value": "Male header 1x8, 2.54 mm (Mega A0 ... A7)",
+      "fitted": true,
+      "label": null,
+      "pins": {
+        "A0": "SFX_ACT",
+        "A1": "VIN_SENSE",
+        "A2": "SPARE_A2",
+        "A3": null,
+        "A4": null,
+        "A5": null,
+        "A6": null,
+        "A7": null
+      }
+    },
+    "J18": {
+      "kind": "mega_header",
+      "value": "Male header 1x8, 2.54 mm (Mega A8 ... A15; fitted only to hold the board)",
+      "fitted": true,
+      "label": null,
+      "pins": {
+        "A8": null,
+        "A9": null,
+        "A10": null,
+        "A11": null,
+        "A12": null,
+        "A13": null,
+        "A14": null,
+        "A15": null
+      }
+    },
+    "J19": {
+      "kind": "mega_header",
+      "value": "Male header 2x18, 2.54 mm (Mega 5V pair, D22 ... D53, GND pair)",
+      "fitted": true,
+      "label": null,
+      "pins": {
+        "5V_1": "+5V_MEGA",
+        "5V_2": "+5V_MEGA",
+        "D22": "RING1_DATA",
+        "D23": "RING2_DATA",
+        "D24": "RING3_DATA",
+        "D25": "VOL_UP",
+        "D26": "VOL_DN",
+        "D27": "SFX_RST",
+        "D28": "SFX_UG",
+        "D29": "SFX_VOLUP",
+        "D30": "SFX_VOLDN",
+        "D31": "SFX_T0",
+        "D32": "SFX_T1",
+        "D33": "SFX_T2",
+        "D34": null,
+        "D35": "DIP1",
+        "D36": "DIP2",
+        "D37": "DIP3",
+        "D38": "DIP4",
+        "D39": null,
+        "D40": null,
+        "D41": null,
+        "D42": null,
+        "D43": null,
+        "D44": "SPARE_D44",
+        "D45": "SPARE_D45",
+        "D46": null,
+        "D47": null,
+        "D48": null,
+        "D49": null,
+        "D50": null,
+        "D51": null,
+        "D52": null,
+        "D53": null,
+        "GND_35": "GND",
+        "GND_36": "GND"
+      }
+    },
+    "R3": {
+      "kind": "resistor",
+      "value": "100k 1 % 0805",
+      "fitted": true,
+      "pins": {
+        "1": "VIN_PROT",
+        "2": "VIN_SENSE"
+      }
+    },
+    "R4": {
+      "kind": "resistor",
+      "value": "22k 1 % 0805",
+      "fitted": true,
+      "pins": {
+        "1": "VIN_SENSE",
+        "2": "GND"
+      }
+    },
+    "C10": {
+      "kind": "capacitor",
+      "value": "100 nF 50 V (holds the ADC input still)",
+      "fitted": true,
+      "pins": {
+        "1": "VIN_SENSE",
+        "2": "GND"
+      }
+    },
+    "J9": {
+      "kind": "connector",
+      "value": "Pin header 1x10, 2.54 mm (pads only, not fitted)",
+      "fitted": false,
+      "label": null,
+      "pins": {
+        "1": "+5V_MEGA",
+        "2": "GND",
+        "3": "SPARE_D20",
+        "4": "SPARE_D21",
+        "5": "SPARE_D16",
+        "6": "SPARE_D17",
+        "7": "SPARE_D44",
+        "8": "SPARE_D45",
+        "9": "SPARE_A2",
+        "10": "GND"
+      }
+    },
+    "TP10": {
+      "kind": "testpoint",
+      "value": "test point",
+      "fitted": true,
+      "pins": {
+        "1": "GND"
+      }
+    },
+    "H1": {
+      "kind": "hole",
+      "value": "M3 mounting hole, board to case, near a corner",
+      "fitted": true,
+      "pins": {}
+    },
+    "H2": {
+      "kind": "hole",
+      "value": "M3 mounting hole, board to case, near a corner",
+      "fitted": true,
+      "pins": {}
+    },
+    "H3": {
+      "kind": "hole",
+      "value": "M3 mounting hole, board to case, near a corner",
+      "fitted": true,
+      "pins": {}
+    },
+    "H4": {
+      "kind": "hole",
+      "value": "M3 mounting hole, board to case, near a corner",
+      "fitted": true,
+      "pins": {}
+    },
+    "H5": {
+      "kind": "hole",
+      "value": "M2.5 hole, sound board (U2) standoff, on a 46.48 x 18.54 mm rectangle",
+      "fitted": true,
+      "pins": {}
+    },
+    "H6": {
+      "kind": "hole",
+      "value": "M2.5 hole, sound board (U2) standoff, on a 46.48 x 18.54 mm rectangle",
+      "fitted": true,
+      "pins": {}
+    },
+    "H7": {
+      "kind": "hole",
+      "value": "M2.5 hole, sound board (U2) standoff, on a 46.48 x 18.54 mm rectangle",
+      "fitted": true,
+      "pins": {}
+    },
+    "H8": {
+      "kind": "hole",
+      "value": "M2.5 hole, sound board (U2) standoff, on a 46.48 x 18.54 mm rectangle",
+      "fitted": true,
+      "pins": {}
+    },
+    "H9": {
+      "kind": "hole",
+      "value": "M3 hole to the Mega's hole at (66.04, 7.62), M3 standoff",
+      "fitted": true,
+      "pins": {}
+    },
+    "H10": {
+      "kind": "hole",
+      "value": "M3 hole to the Mega's hole at (66.04, 35.56), M3 standoff",
+      "fitted": true,
+      "pins": {}
+    },
+    "H11": {
+      "kind": "hole",
+      "value": "M3 hole to the Mega's hole at (90.17, 50.80), M3 standoff",
+      "fitted": true,
+      "pins": {}
+    },
+    "H12": {
+      "kind": "hole",
+      "value": "M3 hole to the Mega's hole at (96.52, 2.54), M3 standoff",
+      "fitted": true,
+      "pins": {}
+    }
+  }
+}

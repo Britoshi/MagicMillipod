@@ -1,0 +1,1 @@
+(v4) after a reset the level is found with one step UP instead of down

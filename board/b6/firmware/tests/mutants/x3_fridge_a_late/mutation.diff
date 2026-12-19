@@ -1,0 +1,11 @@
+--- button/Config.hpp
++++ mutant/Config.hpp
+@@ -68,7 +68,7 @@
+ #endif
+ constexpr float UV_FADE_START_S = UV_RAMP_START_S + UV_FADE_AFTER_RAMP_START_S;
+ // (a): the fridge LED comes on this long into the Introduction.
+-constexpr float FRIDGE_INTRO_ON_AT_S = (float)INTRO_MS / 1000.0f - FRIDGE_ON_S;   // 22 s
++constexpr float FRIDGE_INTRO_ON_AT_S = (float)INTRO_MS / 1000.0f - FRIDGE_ON_S + 2.0f;   // 22 s
+ static_assert(FRIDGE_INTRO_ON_AT_S >= 0.0f, "the fridge's 30 s must fit in the Introduction");
+ static_assert(UV_FADE_START_S + UV_FADE_S <= 120.0f, "the UV must be off by 120 s, inside the 121 s Presentation");
+ 

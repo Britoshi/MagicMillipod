@@ -1,0 +1,11 @@
+--- button/SoundBoard.cpp
++++ mutant/SoundBoard.cpp
+@@ -39,7 +39,7 @@
+ 
+ void SoundBoard::Poll(uint32_t nowMs)
+ {
+-    if (_dirty && (uint32_t)(nowMs - _changedAtMs) >= VOLUME_SAVE_AFTER_MS)
++    if (_dirty)
+     {
+         Settings::SaveVolume(_target);
+         _dirty = false;

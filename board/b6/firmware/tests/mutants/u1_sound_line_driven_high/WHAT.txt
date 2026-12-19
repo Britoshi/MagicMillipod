@@ -1,0 +1,1 @@
+(u1) a sound-board line is let go by driving it HIGH (OUTPUT HIGH, 5 V into the 3.3 V board)

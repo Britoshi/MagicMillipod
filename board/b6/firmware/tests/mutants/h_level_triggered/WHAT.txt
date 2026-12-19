@@ -1,0 +1,1 @@
+(h) the visitor button starts a show whenever it is down (no "new press" needed)

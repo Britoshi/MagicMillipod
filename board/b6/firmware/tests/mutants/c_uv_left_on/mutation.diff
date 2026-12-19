@@ -1,0 +1,10 @@
+--- button/PresentationState.cpp
++++ mutant/PresentationState.cpp
+@@ -24,7 +24,6 @@
+ void PresentationState::OnStateExit()
+ {
+     Serial.println(F("[Presentation] Exited"));
+-    UVLight.SetBrightness(0.0f);
+     FridgeLight.SetBrightness(0.0f);
+ }
+ 

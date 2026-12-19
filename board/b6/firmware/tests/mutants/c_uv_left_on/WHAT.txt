@@ -1,0 +1,1 @@
+(c) UV is not switched off when the Presentation is left (ExitRoom switches it off as it begins)

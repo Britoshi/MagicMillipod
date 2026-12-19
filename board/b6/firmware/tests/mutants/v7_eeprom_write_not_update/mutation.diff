@@ -1,0 +1,11 @@
+--- button/Settings.hpp
++++ mutant/Settings.hpp
+@@ -37,7 +37,7 @@
+ {
+     EEPROM.update(EE_VOLUME_ADDR + 1, level);
+     EEPROM.update(EE_VOLUME_ADDR + 2, VolumeCheck(level));
+-    EEPROM.update(EE_VOLUME_ADDR, EE_VOLUME_MAGIC);
++    EEPROM.write(EE_VOLUME_ADDR, EE_VOLUME_MAGIC);
+ }
+ 
+ // The level to use at power-up: the saved one if valid, else VOLUME_DEFAULT;

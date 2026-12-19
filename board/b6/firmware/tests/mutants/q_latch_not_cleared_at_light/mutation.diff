@@ -1,0 +1,10 @@
+--- button/DebouncedButton.hpp
++++ mutant/DebouncedButton.hpp
+@@ -100,7 +100,6 @@
+     // (first contact a few milliseconds ago) can count as a new press.
+     void ForgetPress()
+     {
+-        _pressLatch = false;
+         if (!_down && _run > 0)
+             _runVoid = true;
+     }

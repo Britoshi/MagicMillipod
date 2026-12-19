@@ -1,0 +1,11 @@
+--- button/DebouncedButton.hpp
++++ mutant/DebouncedButton.hpp
+@@ -75,7 +75,7 @@
+         }
+         else
+         {
+-            _runMs += (gapMs > GAP_CREDIT_MS) ? GAP_CREDIT_MS : gapMs;
++            _runMs += gapMs;
+             if (_runSamples < MIN_SAMPLES) _runSamples++;
+         }
+         if (!listening) _runCounts = false;

@@ -1,0 +1,10 @@
+--- button/SoundBoard.cpp
++++ mutant/SoundBoard.cpp
+@@ -212,7 +212,6 @@
+     int r = SendStep(-1);
+     if (r < 0)
+     {
+-        SetBlind();
+     }
+     else
+     {

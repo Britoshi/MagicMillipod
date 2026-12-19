@@ -1,0 +1,285 @@
+* =============================================================================
+* MagicMillipod carrier rev B.6: device models for ngspice
+* (KiCad's bundled libngspice, ngspice-45.2).
+* Written from datasheet figures only, NOT from vendor SPICE downloads. Tags:
+*   DS      = a datasheet figure, from b6/design/sources/ (file named) or as
+*             b6/design/decisions.md quotes it (DEC section).
+*   FIT     = solved so the model reproduces the DS figures named; run_sim.py's
+*             "M" self-tests re-check every one of them on every run.
+*   ASSUMED = not in any datasheet read (also listed in RESULTS.md).
+* run_sim.py pastes this file into every netlist (no .include: the path has a
+* space). tnom = 25 C, as the datasheets.
+* =============================================================================
+
+* ---------------------------------------------------------------------------
+* NTMFS5C628NL N-MOSFET, 60 V (Q1-Q8). onsemi NTMFS5C628NL datasheet (sources/b6ds)
+*   vto 2.0, kp 200     FIT Fig. 2 transfer (VDS 5 V, 25 C, typical): 5 A at 2.25 V,
+*                       25 A at 2.5 V, 50 A at 2.75 V, 100 A at 3.0 V (model 6.4/23.6/51.7/89.9 A)
+*   ksubthres 0.1       gives VGS 1.56 V at 135 uA (VGS = VDS), inside DS 1.2-2.0 V
+*                       (the midpoint 1.6 V is ASSUMED typical; no typical is printed)
+*   vtotc 5m            DS: -5.0 mV/C threshold coefficient (ngspice's sign: +5m lowers it)
+*   mtriode 1.53, rd 1.5m, rs 0.5m  FIT RDS(on) MAXIMUM 2.4 mohm at VGS 10 V and 3.3 mohm
+*                       at 4.5 V (ID 50 A, 25 C). Heat checks use these maxima, as the hand
+*   trd1/trd2 3.4m/22u (rd, rs) and mu -2  FIT Fig. 5 normalised RDS(on): 1.10 at 50 C,
+*                       1.23 at 75 C, 1.38 at 100 C, 1.58 at 125 C, 2.0 at 175 C
+*   cgs 3570p           DS Ciss 3600 pF - Crss 28 pF (VDS 25 V)
+*   cgdmin/cgdmax/a 0.5p/0.7n/0.3  FIT (a compromise; ngspice's Cgd shape cannot meet every
+*                       figure): Qgd 5.3 nC at 48 V / 50 A (DS 4.5 typ), Qg 21.2 nC to 4.5 V
+*                       (DS 24), 44.7 nC to 10 V (DS 52), and 2.7 nC through Crss from 0 to
+*                       24 V (the hand's Fig. 7 fit gives 2.9 nC to 26.4 V, line 17.06).
+*                       Self-tests M.14-M.20 print each against its figure
+*   cjo 3700p vj 5 m 0.45  FIT Coss 1700 pF at 25 V (DS) with Fig. 7's shape
+*   is 4.7e-12 n 1 rb 0.6m  FIT Fig. 10 body diode: 0.61 V at 0.2 A, 0.67 V at 1 A,
+*                       0.79 V at 40 A (typical; VSD max 1.2 V at 50 A is not used)
+*   bv 60               DS V(BR)DSS min 60 V (a drain driven past it shows 60 V and FAILS
+*                       every "<= 40 V" check; the avalanche itself is not modelled)
+*   rg 2                ASSUMED internal gate resistance (the hand's figure; no RG printed)
+* NTMFS5C628NL_HVT: the same part at its HIGHEST threshold, VGS(th) 2.0 V at 135 uA
+*   (vto 2.44): the slow corner for the minimum-duty timing.
+* NTMFS5C628NL_LVT: the same part at its LOWEST threshold, VGS(th) 1.2 V at 135 uA
+*   (vto 1.64): the fast corner for the minimum-duty timing.
+* ---------------------------------------------------------------------------
+.model NTMFS5C628NL vdmos(vto=2.0 kp=200 mtriode=1.53 ksubthres=0.1 vtotc=5m rd=1.5m rs=0.5m
++ trd1=3.4m trd2=22u trs1=3.4m trs2=22u mu=-2 tnom=25 rg=2
++ cgs=3570p cgdmin=0.5p cgdmax=0.7n a=0.3 cjo=3700p vj=5 m=0.45
++ is=4.7e-12 n=1 rb=0.6m bv=60 ibv=10u)
+.model NTMFS5C628NL_HVT vdmos(vto=2.44 kp=200 mtriode=1.53 ksubthres=0.1 vtotc=5m rd=1.5m rs=0.5m
++ trd1=3.4m trd2=22u trs1=3.4m trs2=22u mu=-2 tnom=25 rg=2
++ cgs=3570p cgdmin=0.5p cgdmax=0.7n a=0.3 cjo=3700p vj=5 m=0.45
++ is=4.7e-12 n=1 rb=0.6m bv=60 ibv=10u)
+.model NTMFS5C628NL_LVT vdmos(vto=1.64 kp=200 mtriode=1.53 ksubthres=0.1 vtotc=5m rd=1.5m rs=0.5m
++ trd1=3.4m trd2=22u trs1=3.4m trs2=22u mu=-2 tnom=25 rg=2
++ cgs=3570p cgdmin=0.5p cgdmax=0.7n a=0.3 cjo=3700p vj=5 m=0.45
++ is=4.7e-12 n=1 rb=0.6m bv=60 ibv=10u)
+
+* ---------------------------------------------------------------------------
+* LM74502 ideal-diode / over-voltage controller (U8, U9, U10), behavioural.
+* TI SNOSDE5A (sources/b6ds/lm74502). Pins: vs gnd en vcap gate src ov
+*   POR: one threshold at 3.4 V, ASSUMED between DS falling 2.8 V typ and rising 3.9 V max
+*   EN/UVLO rising 1.24 V (DS typ); EN sink 5 uA (DS max); VS IQ 45 uA on, 1 uA off (DS typ)
+*   reverse VS: irev 100 uA (DS I(REV) typ; 150 uA max, set per check), from 1 V reversed
+*   charge pump: icp (DS 162 / 300 / 600 uA at VCAP-VS 7 V) from VS into VCAP, stopping
+*              at vpump 12.4 V (DS pump-off typ; the 11.6 / 12.4 V hysteresis is replaced
+*              by a smooth stop: ASSUMED, no chatter)
+*   VCAP UVLO: gate driver allowed above uvr 6.5 V rising, below uvf 5.4 V falling (DS typ),
+*              a latch (state node u)
+*   OV: trips above ovr, releases below ovf (DS 1.165/1.25/1.333 and 1.063/1.143/1.222 V),
+*              a latch (state node o) whose time constant tov sets tOVP_OFF (DS 0.6 us typ,
+*              1 us max into 4.7 nF; self-test M.xx); OV pin leakage iov 50 nA (DS typ)
+*   GATE: on = ig (DS 40 / 60 / 77 uA at GATE-SRC 5 V) from VCAP, up to VCAP;
+*         off = GATE to SRC through rdis 1 ohm (DS discharge switch 0.4-2 ohm) limited to
+*         isink 2.37 A (DS peak). Unpowered (VS under POR): a weak rhold 100k only (ASSUMED:
+*         the datasheet does not say what holds GATE with no supply)
+* ---------------------------------------------------------------------------
+.subckt LM74502 vs gnd en vcap gate src ov params: ig=60u icp=300u ovr=1.25 ovf=1.143 enr=1.24
++ uvr=6.5 uvf=5.4 vpump=12.4 rdis=1 isink=2.37 tov=0.85u iov=50n rhold=100k irev=100u
+Bp p 0 V=0.5*(1+tanh((V(vs,gnd)-3.4)/0.05))
+Be e 0 V=0.5*(1+tanh((V(en,gnd)-{enr})/0.02))
+Ben en gnd I=5u*0.5*(1+tanh(V(en,gnd)/0.1))
+Bq vs gnd I=(1u+44u*V(p)*V(e))*0.5*(1+tanh(V(vs,gnd)/0.1))-{irev}*0.5*(1+tanh((-V(vs,gnd)-1)/0.3))
+Bcp vs vcap I=V(p)*V(e)*{icp}*0.5*(1+tanh(({vpump}-0.15-V(vcap,vs))/0.05))
+Bcs vcap vs I=5u*(1-V(p)*V(e))*tanh(V(vcap,vs)/0.1)
+Rcl vcap vs 100meg
+Bu ut 0 V=0.5*(1+tanh((V(vcap,vs)-({uvf}+({uvr}-{uvf})*(1-V(u))))/0.05))
+Ru ut u 1k
+Cu u 0 1n
+Bo ot 0 V=0.5*(1+tanh((V(ov,gnd)-({ovf}+({ovr}-{ovf})*(1-V(o))))/0.001))
+Ro ot o 1k
+Co o 0 {tov/1k}
+Biov ov gnd I={iov}
+Bg g 0 V=V(p)*V(e)*V(u)*0.5*(1-tanh((V(o)-0.5)/0.05))
+Bgs vcap gate I={ig}*V(g)*0.5*(1+tanh((V(vcap,gate)-0.5)/0.2))
+Bgk gate src I=(1-V(g))*V(p)*{isink}*tanh(V(gate,src)/({isink}*{rdis}))+(1-V(p))*V(gate,src)/{rhold}
+Rgl gate src 100meg
+.ends LM74502
+
+* ---------------------------------------------------------------------------
+* UCC27524A dual low-side driver, SOIC-8 (D) (U7). TI SLUSBP4C (sources/b6ds/ucc27524a)
+* Pins in the netlist's order: ena ina gnd inb outb vdd outa enb
+*   UVLO (D): start 4.2 V typ (3.7-4.65), off 3.9 V typ: a latch; outputs low in UVLO
+*   "held low" needs some VDD: the pull-down acts above vhold 1.5 V (ASSUMED); with VDD
+*   under about 1 V the outputs are high impedance (ASSUMED, pessimistic for coupling)
+*   inputs (D): VIN_H 2.1 V, VIN_L 1.2 V typ (hysteresis), 120k pull-down (DS typ)
+*   enable: 200k pull-up, one threshold 1.6 V (between DS VEN_L 1.15 and VEN_H 2.1 V)
+*   outputs (D): ROH 5 ohm typ / 7.5 max, ROL 0.5 typ / 1.0 max (DS, DC figures), each
+*   limited to ipk 5 A (DS peak); supply current iq 0.7 mA (DS static, typ) when on; in UVLO the
+*   DS start-up current, iqoff 75 uA typ at VDD 3.4 V with the inputs low (25-145 uA), taken
+*   in proportion to VDD (ASSUMED shape). Added 2026-12-18 after circuit 9's first run, which drew
+*   the full 0.7 mA from V8_REG at 2 V (row 26)
+*   10 Mohm from each output to GND keeps an unpowered output defined (ASSUMED; far above R10/R15)
+*   The 17-27 ns propagation delay is NOT modelled: it shifts both edges alike (DEC 6.1)
+* ---------------------------------------------------------------------------
+.subckt UCC27524A ena ina gnd inb outb vdd outa enb params: roh=5 rol=0.5 vih=2.1 vil=1.2
++ uvon=4.2 uvoff=3.9 iq=0.7m iqoff=75u ipk=5 vhold=1.5
+Bu ut 0 V=0.5*(1+tanh((V(vdd,gnd)-({uvoff}+({uvon}-{uvoff})*(1-V(u))))/0.02))
+Ru ut u 1k
+Cu u 0 1p
+Bh h 0 V=0.5*(1+tanh((V(vdd,gnd)-{vhold})/0.2))
+Bq vdd gnd I=({iq}*V(u)+{iqoff}*max(V(vdd,gnd),0)/3.4*(1-V(u)))*V(h)
+Rina ina gnd 120k
+Rinb inb gnd 120k
+Rena ena vdd 200k
+Renb enb vdd 200k
+Bsat sat 0 V=0.5*(1+tanh((V(ina,gnd)-({vil}+({vih}-{vil})*(1-V(sa))))/0.02))
+Rsa sat sa 1k
+Csa sa 0 1p
+Bsbt sbt 0 V=0.5*(1+tanh((V(inb,gnd)-({vil}+({vih}-{vil})*(1-V(sb))))/0.02))
+Rsb sbt sb 1k
+Csb sb 0 1p
+Bda da 0 V=V(u)*V(sa)*0.5*(1+tanh((V(ena,gnd)-1.6)/0.05))
+Bdb db 0 V=V(u)*V(sb)*0.5*(1+tanh((V(enb,gnd)-1.6)/0.05))
+Bha vdd outa I=V(da)*{ipk}*tanh(V(vdd,outa)/({ipk}*{roh}))
+Bla outa gnd I=V(h)*(1-V(da))*{ipk}*tanh(V(outa,gnd)/({ipk}*{rol}))
+Bhb vdd outb I=V(db)*{ipk}*tanh(V(vdd,outb)/({ipk}*{roh}))
+Blb outb gnd I=V(h)*(1-V(db))*{ipk}*tanh(V(outb,gnd)/({ipk}*{rol}))
+Rka outa gnd 10meg
+Rkb outb gnd 10meg
+.ends UCC27524A
+
+* ---------------------------------------------------------------------------
+* LM2937ES-8.0 LDO (U11), behavioural. TI SNVS100F (6.6, LM2937-8)
+*   vset 8.0 V (DS 7.76-8.24 at 25 C, 7.6-8.4 over load and temperature: checks pick)
+*   dropout: vdo0 + rdo x I through (50 mA, 0.25 V) and (500 mA, 1.0 V), the DS MAXIMA
+*            (0.50 V at 0.2 A, as DEC 2.3); a PNP: no current from output back to input
+*   ground current ignd 20 mA flat: DS max at full load, DEC 2.3's figure (pessimistic
+*            for heat at 0.2 A); short-circuit current ilim 1.0 A (DS typ)
+* ---------------------------------------------------------------------------
+.subckt LM2937 in gnd out params: vset=8.0 ignd=20m vdo0=0.1667 rdo=1.6667 ilim=1.0 rout=0.02 k=5m
+Rdo in m {rdo}
+Bon on 0 V=0.5*(1+tanh((V(in,gnd)-2)/0.2))
+Bd d 0 V={vset}-(V(m,gnd)-{vdo0})
+Bt t 0 V={vset}-{k}*(max(V(d)/{k},0)+ln(1+exp(-abs(V(d)/{k}))))
+Bx x 0 V=V(t)-V(out,gnd)
+Bo m out I={ilim}*tanh({k}*(max(V(x)/{k},0)+ln(1+exp(-abs(V(x)/{k}))))/({rout}*{ilim}))
+Bg in gnd I={ignd}*V(on)
+Rk out gnd 1meg
+.ends LM2937
+
+* ---------------------------------------------------------------------------
+* OKI-78SR-5/1.5-W36 (U3, U5), behavioural (B.5's model). Murata MDC_OKI-78SR (sources/ds/oki.txt)
+*   on above vmin 7 V (DS input range 7-36 V); output vset (DS 4.8-5.2 V band, checks pick);
+*   current limit ilim 2.5 A (DS inception 2.5 min); input power = output / eff 0.89
+*   (DS 89 % at 12 V, full load, as the hand takes it; flat over load and line: ASSUMED)
+*   kline 4.31e-4: DS line regulation +/-0.25 % of 5 V over 7-36 V in = 12.5 mV / 29 V, taken as the
+*   output's slope against its input at every frequency (ASSUMED: the DS gives only this DC figure)
+*   the on-edge (0.25 V wide at vmin) gates the output current only, not the set point (until
+*   2026-12-18 it scaled the set point too, which held the output 1.8 % low at 7.5 V in: found by
+*   self-check M.54L on its first run; a sharper edge instead stalled the solver at start-up)
+* ---------------------------------------------------------------------------
+.subckt OKI78SR5 vin gnd vout params: vset=5.0 ilim=2.5 eff=0.89 vmin=7 rout=0.05 k=1m kline=4.31e-4
+Bon on 0 V=0.5*(1+tanh((V(vin,gnd)-{vmin})/0.25))
+Bx x 0 V=(({vset}+{kline}*(V(vin,gnd)-12))-V(vout,gnd))/{k}
+Bsp sp 0 V={k}*(max(V(x),0)+ln(1+exp(-abs(V(x)))))
+Biout io 0 V=V(on)*{ilim}*tanh(V(sp)/({rout}*{ilim}))
+Bout gnd vout I=V(io)
+Bin vin gnd I=V(vout,gnd)*V(io)/({eff}*max(V(vin,gnd),1))
+.ends OKI78SR5
+
+* ---------------------------------------------------------------------------
+* 74AHCT125 one channel (U4, U6), B.5's model. TI SN74AHCT125 (sources/b6ds)
+*   rh 87.5 ohm: DS VOH min 3.8 V at -8 mA, VCC 4.5 V; rl 55 ohm: VOL max 0.44 V at 8 mA
+*   vth 1.4 V ASSUMED switching point (DS guarantees VIL 0.8 V, VIH 2.0 V)
+* ---------------------------------------------------------------------------
+.subckt AHCT125_CH a y vcc gnd params: rh=87.5 rl=55 vth=1.4
+Bs s 0 V=0.5*(1+tanh((V(a,gnd)-{vth})/0.05))
+BH vcc y I=V(s)*V(vcc,y)/{rh}
+BL y gnd I=(1-V(s))*V(y,gnd)/{rl}
+.ends AHCT125_CH
+
+* ---------------------------------------------------------------------------
+* SB560 Schottky (D4, D8). Vishay SB520-SB560 (sources/ds/sb560.txt)
+*   DEC 4.7's line VF = 0.45 V + 0.04 V/A through the DS maximum 0.65 V at 5 A:
+*   n 1, rs 0.04, is FIT to 0.65 V at 5 A (model 1.02 V at 13.5 A, the line 0.99 V)
+*   bv 60 (DS VRRM); cjo 500p ASSUMED
+* ---------------------------------------------------------------------------
+.model DSB560 D(is=1.23e-7 n=1.0 rs=0.04 bv=60 ibv=0.5m cjo=500p tnom=25 eg=0.69 xti=2)
+
+* ---------------------------------------------------------------------------
+* 1N5819 Schottky (D7), with reverse leakage as a separate element (B.5's model).
+*   is 7.6e-7 n 1.05 rs 0.22 FIT to VF max 0.34 V at 0.1 A and 0.60 V at 1 A (DEC 2.3);
+*   bv 40 (DS); ileak set per check: DEC 2.4 takes 2.9 mA at 60 C
+* ---------------------------------------------------------------------------
+.model D1N5819_J D(is=7.6e-7 n=1.05 rs=0.22 bv=40 ibv=1m cjo=110p tnom=25 eg=0.69 xti=2)
+.subckt D1N5819 a k params: ileak=40u
+D1 a k D1N5819_J
+Bleak k a I={ileak}*0.5*(1+tanh((V(k,a)-0.3)/0.1))
+.ends D1N5819
+
+* ---------------------------------------------------------------------------
+* 1N4148 (D9-D18). Vishay 1N4148 (sources/b6ds/d1n4148)
+*   is 2.52n n 1.752 rs 0.568: ASSUMED common typical set; checked against DS VF max
+*   1.0 V at 10 mA and DEC 7.3's 0.43 V at 28 uA (Vishay Fig. 2, typical)
+*   ileak set per check: 25 nA (DS max at 20 V, 25 C); 3 uA = DEC 7.3's 85 C budget
+*   cjo 4p (DS max); bv 100 (DS VRRM)
+* ---------------------------------------------------------------------------
+.model D1N4148_J D(is=2.52n n=1.752 rs=0.568 bv=100 ibv=5u cjo=4p tt=4n tnom=25)
+.subckt D1N4148 a k params: ileak=25n
+D1 a k D1N4148_J
+Bleak k a I={ileak}*0.5*(1+tanh((V(k,a)-0.3)/0.1))
+.ends D1N4148
+
+* ---------------------------------------------------------------------------
+* BAT85 small-signal Schottky (D5, D6), B.5's model (Vishay BAT85S max VF table fit)
+* ---------------------------------------------------------------------------
+.model BAT85_J D(is=7.2e-9 n=1.0 rs=3.75 bv=30 ibv=10u cjo=10p tnom=25 eg=0.69 xti=2)
+.subckt BAT85 a k params: ileak=2u
+D1 a k BAT85_J
+Bleak k a I={ileak}*0.5*(1+tanh((V(k,a)-0.3)/0.1))
+.ends BAT85
+
+* ---------------------------------------------------------------------------
+* SMBJ28CA bidirectional TVS (D1, D2, D3). Figures as DEC 2.1 / 13 quote them (no
+* SMBJ datasheet text in sources/): VBR 31.1-34.4 V at 1 mA, VC 45.4 V at 13.3 A, 600 W.
+*   two junctions in anti-series; bv 33.7 so VBR at 1 mA is the 34.4 V MAXIMUM (the
+*   highest clamp); r 0.83 ohm so VC at 13.3 A is 45.4 V; nbv 2 ASSUMED knee
+* ---------------------------------------------------------------------------
+.model DTVS_J D(is=1e-12 n=1 rs=0.005 bv=33.7 ibv=1m nbv=2 cjo=1n tnom=25)
+.subckt SMBJ28CA 1 2 params: r=0.83
+R1 1 x {r}
+D1 x m DTVS_J
+D2 2 m DTVS_J
+.ends SMBJ28CA
+
+* ---------------------------------------------------------------------------
+* Indicator LEDs, no part numbers (all ASSUMED, n = 2):
+*   green (LED1) 2.0 V at 1 mA; violet or blue (LED2) 3.0 V at 2 mA;
+*   warm white or yellow (LED3) 2.8 V at 2 mA
+* ---------------------------------------------------------------------------
+.model DLED_GREEN D(is=1.5e-20 n=2 rs=10 tnom=25)
+.model DLED_BLUE D(is=1.4e-28 n=2 rs=10 tnom=25)
+.model DLED_WHITE D(is=6.2e-27 n=2 rs=10 tnom=25)
+
+* ---------------------------------------------------------------------------
+* Fuses as plain resistors (no trip model; trip times are hand figures)
+*   MF-R300 (F1) 0.08 ohm: DS R1max (DEC 2.3 uses it)
+*   MF-R185 (F3, F4) 0.11 ohm: DS R1max (DEC 5.2)
+*   ATOF 7.5 A (F2) 10.91 mohm cold (DEC 4.3; the 10 A part is 7.70 mohm)
+*   XF2 (the fuse holder) is in series with F2 in reality; the netlist draws it in
+*   parallel (both pins UV_IN to UV_IN_F), so it is not simulated (its contact
+*   resistance is not in F2's figure: ASSUMED negligible)
+* ---------------------------------------------------------------------------
+.subckt FUSE 1 2 params: r=0.08
+R1 1 2 {r}
+.ends FUSE
+
+* ---------------------------------------------------------------------------
+* Net ties NT1, NT2 (no value in the netlist): "at least 1 mm of 1 oz" ->
+*   ASSUMED 0.5 mohm (one square of 35 um copper) and 1 nH
+* ---------------------------------------------------------------------------
+.subckt NETTIE 1 2 params: r=0.5m l=1n
+R1 1 x {r}
+L1 x 2 {l}
+.ends NETTIE
+
+* ---------------------------------------------------------------------------
+* Capacitor ESR (series resistance put in every capacitor by run_sim.py)
+*   1000 uF 35 V Panasonic FR 12.5 x 20 (C15-C17): 18 mohm = DEC 4.7's 6 mohm for three
+*   100 uF 35 V general purpose (C4): 0.3 ohm ASSUMED
+*   22 uF 50 V (C5, C7, C34): 0.5 ohm ASSUMED (inside TI's 0.01-3 ohm for C34)
+*   470 uF 16 V general purpose (C6): 0.1 ohm (B.5's TN C2_ESR_LOW)
+*   220 uF 16 V general purpose (C8): 0.15 ohm ASSUMED
+*   220 uF 50 V Nichicon UHE (C22): 0.1 ohm ASSUMED (no ESR read)
+*   every ceramic: 10 mohm ASSUMED; no DC-bias derating (ASSUMED nominal values)
+* ---------------------------------------------------------------------------
+.param ESR_ELEC_1000U_35V=0.018 ESR_ELEC_100U_35V=0.3 ESR_ELEC_22U_50V=0.5 ESR_ELEC_470U_16V=0.1
+.param ESR_ELEC_220U_16V=0.15 ESR_ELEC_220U_50V=0.1 ESR_CER=0.01

@@ -1,0 +1,11 @@
+--- button/IdleState.cpp
++++ mutant/IdleState.cpp
+@@ -12,6 +12,8 @@
+     UVLight.SetBrightness(0.0f);
+     FridgeLight.SetBrightness(0.0f);
+     NeoPixels.SetAll(0, 0, 255);
++    NeoPixels.Ring3SetAll(255, 255, 255);
++    _ready = true;
+     Sound.Restart();
+     // Ring 3 (the white "press me" light by the button) is NOT switched on
+     // here: the restart above stops loop() for about 1.5 s, and at power-on

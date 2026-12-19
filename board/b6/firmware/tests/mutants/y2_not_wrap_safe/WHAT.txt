@@ -1,0 +1,1 @@
+(y2) the Introduction's end is worked out as now >= start + 52 s (wrong across the millis() wrap)

@@ -1,0 +1,1 @@
+(m) FIX 2: the length of a press is measured only between the reads that saw the button down

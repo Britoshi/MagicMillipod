@@ -1,0 +1,25 @@
+--- button/SoundBoard.cpp
++++ mutant/SoundBoard.cpp
+@@ -251,13 +251,10 @@
+         DrainFor(SFX_SETTLE_MS);           // the rest of its start-up text
+     else
+         Serial.println(F("[Sound] no \"Adafruit FX Sound Board\" line after the reset; carrying on"));
+-    SyncVolume();
+ }
+ 
+ void SoundBoard::PlayTrack(uint8_t track)
+ {
+-    if (!_volumeSet)
+-        SyncVolume();                      // never a track before the volume is set
+     if (IsPlaying())
+     {
+         // still playing the last track: stop it first, or "#N" may be ignored
+@@ -270,6 +267,8 @@
+     Serial1.print('#');
+     Serial1.print((unsigned)track);
+     Serial1.print(SFX_EOL);
++    if (!_volumeSet)
++        SyncVolume();
+     Serial.print(F("[Sound] track "));
+     Serial.println((unsigned)track);
+ }

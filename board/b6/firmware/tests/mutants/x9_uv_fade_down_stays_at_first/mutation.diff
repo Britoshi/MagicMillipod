@@ -1,0 +1,11 @@
+--- button/Schedule.hpp
++++ mutant/Schedule.hpp
+@@ -9,7 +9,7 @@
+     float up   = (rise > 0.0f) ? (t - onAt) / rise : (t >= onAt ? 1.0f : 0.0f);
+     float down = (fall > 0.0f) ? 1.0f - (t - offAt) / fall : (t < offAt ? 1.0f : 0.0f);
+     float v    = up < down ? up : down;
+-    if (v < 0.0f) return 0.0f;
++    if (v <= 0.0f) return t >= offAt ? 1.0e-6f : 0.0f;
+     if (v > 1.0f) return 1.0f;
+     return v;
+ }

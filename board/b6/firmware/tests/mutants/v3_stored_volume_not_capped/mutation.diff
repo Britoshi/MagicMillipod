@@ -1,0 +1,10 @@
+--- button/Settings.hpp
++++ mutant/Settings.hpp
+@@ -49,7 +49,6 @@
+     if (!ok)
+         level = VOLUME_DEFAULT;
+     int v = level;
+-    if (v > (int)VOLUME_MAX) v = VOLUME_MAX;
+     v -= v % VOLUME_STEP;
+     int floorLevel = VOLUME_MIN;
+     if (v < floorLevel) v = floorLevel;

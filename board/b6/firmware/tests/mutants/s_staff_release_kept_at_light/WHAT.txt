@@ -1,0 +1,1 @@
+(s) a staff release counted while ring 3 was off is not forgotten when it turns white

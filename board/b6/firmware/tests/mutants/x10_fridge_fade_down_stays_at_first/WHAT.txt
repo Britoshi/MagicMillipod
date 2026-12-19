@@ -1,0 +1,1 @@
+(x10) fridge schedule (a): the fade down stops at the first visible count and stays there (off only as the Presentation ends)

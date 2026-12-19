@@ -1,0 +1,1 @@
+(n) FIX 1: ring 3 may turn white in the same loop() pass as the reset, before the buttons are read again

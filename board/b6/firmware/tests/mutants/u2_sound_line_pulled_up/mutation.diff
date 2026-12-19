@@ -1,0 +1,11 @@
+--- button/SfxLine.hpp
++++ mutant/SfxLine.hpp
+@@ -24,7 +24,7 @@
+ // The AVR core's pinMode(INPUT) also clears the PORT bit: no pull-up to 5 V.
+ inline void Release(uint8_t pin)
+ {
+-    pinMode(pin, INPUT);
++    pinMode(pin, INPUT_PULLUP);
+ }
+ 
+ } // namespace SfxLine

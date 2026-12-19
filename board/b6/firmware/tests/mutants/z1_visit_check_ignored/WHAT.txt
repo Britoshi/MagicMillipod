@@ -1,0 +1,1 @@
+(z1) a visit record is taken without checking its check byte (blank records read as 4294967295)

@@ -1,0 +1,11 @@
+--- button/Config.hpp
++++ mutant/Config.hpp
+@@ -62,7 +62,7 @@
+ constexpr float UV_FADE_AFTER_RAMP_START_S = 80.0f;
+ constexpr float UV_FADE_S                  = 10.0f;
+ #if FRIDGE_SCHEDULE == FRIDGE_FIRST_30S_OF_PRESENTATION
+-constexpr float UV_RAMP_START_S = FRIDGE_ON_S;     // (b): the UV starts as the fridge LED begins to fade out
++constexpr float UV_RAMP_START_S = 0.0f;     // (b): the UV starts as the fridge LED begins to fade out
+ #else
+ constexpr float UV_RAMP_START_S = 0.0f;            // (a): as B.5
+ #endif

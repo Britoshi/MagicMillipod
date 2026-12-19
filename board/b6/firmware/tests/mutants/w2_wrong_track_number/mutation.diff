@@ -1,0 +1,11 @@
+--- button/Config.hpp
++++ mutant/Config.hpp
+@@ -107,7 +107,7 @@
+ // not by name. BENCH: check with "L" that the order is T00, T01, T02 (copy them onto the board in that
+ // order), or change these three numbers.
+ const uint8_t TRACK_INTRO        = 0;
+-const uint8_t TRACK_PRESENTATION = 1;
++const uint8_t TRACK_PRESENTATION = 2;
+ const uint8_t TRACK_EXIT         = 2;
+ 
+ const uint32_t SFX_BAUD = 9600UL;

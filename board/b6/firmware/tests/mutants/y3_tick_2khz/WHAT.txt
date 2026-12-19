@@ -1,0 +1,1 @@
+(y3) Timer2 prescaler 32 instead of 64 (a 0.5 ms tick: 40 samples are 20 ms)

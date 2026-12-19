@@ -1,0 +1,1 @@
+(k) FIX 1: the visitor button also listens while ring 3 is off (a press begun in the dark counts once the light is on)

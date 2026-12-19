@@ -1,0 +1,106 @@
+
+=== A. Thermal anchors (SO-8FL / DFN5 5x6, case 488AA)
+NTMFS5C628NL: RthJA 40 C/W on 650 mm2 of 2 oz [fact]; RthJC 1.3 C/W [fact]
+NTMFS4C08N (same case): RthJA 49.8 C/W on 1 in2 (645 mm2) of 1 oz; 164.6 C/W on the minimum recommended pad; RthJC 4.9 C/W [fact]
+Taken for Q3-Q5: 50 C/W on 645 mm2 of 1 oz on the top layer (the 49.8 C/W anchor; this part's RthJC is 3.6 C/W lower, kept as margin); the matching bottom-layer copper and thermal vias are not credited
+
+=== B. Q3/Q4 (DC) and Q5 (25 kHz) at 8, 10.1 and 13.5 A continuous
+Q5 edges (Qsw 10.5 nC): VDD 7.6 V t_on 43 ns, t_off 68 ns; VDD 8.4 V t_on 37 ns, t_off 68 ns
+  8.0 A, 50 C air, 645 mm2 1 oz : Q3/Q4 0.18 W -> Tj 59 C;  Q5 0.20 W cond + 0.15 W sw = 0.35 W -> Tj 67 C
+  8.0 A, 50 C air, 650 mm2 2 oz : Q3/Q4 0.17 W -> Tj 57 C;  Q5 0.20 W cond + 0.15 W sw = 0.35 W -> Tj 64 C
+  8.0 A, 50 C air, min pad      : Q3/Q4 0.20 W -> Tj 82 C;  Q5 0.25 W cond + 0.15 W sw = 0.40 W -> Tj 116 C
+  8.0 A, 60 C air, 645 mm2 1 oz : Q3/Q4 0.18 W -> Tj 69 C;  Q5 0.21 W cond + 0.15 W sw = 0.36 W -> Tj 78 C
+  8.0 A, 60 C air, 650 mm2 2 oz : Q3/Q4 0.18 W -> Tj 67 C;  Q5 0.21 W cond + 0.15 W sw = 0.35 W -> Tj 74 C
+  8.0 A, 60 C air, min pad      : Q3/Q4 0.21 W -> Tj 94 C;  Q5 0.27 W cond + 0.15 W sw = 0.41 W -> Tj 128 C
+ 10.1 A, 50 C air, 645 mm2 1 oz : Q3/Q4 0.29 W -> Tj 64 C;  Q5 0.33 W cond + 0.18 W sw = 0.52 W -> Tj 76 C
+ 10.1 A, 50 C air, 650 mm2 2 oz : Q3/Q4 0.28 W -> Tj 61 C;  Q5 0.32 W cond + 0.18 W sw = 0.51 W -> Tj 70 C
+ 10.1 A, 50 C air, min pad      : Q3/Q4 0.35 W -> Tj 108 C;  Q5 0.51 W cond + 0.18 W sw = 0.70 W -> Tj 165 C
+ 10.1 A, 60 C air, 645 mm2 1 oz : Q3/Q4 0.30 W -> Tj 75 C;  Q5 0.35 W cond + 0.18 W sw = 0.54 W -> Tj 87 C
+ 10.1 A, 60 C air, 650 mm2 2 oz : Q3/Q4 0.30 W -> Tj 72 C;  Q5 0.34 W cond + 0.18 W sw = 0.53 W -> Tj 81 C
+ 10.1 A, 60 C air, min pad      : Q3/Q4 0.37 W -> Tj 122 C;  Q5 0.54 W cond + 0.18 W sw = 0.72 W -> Tj 179 C
+ 13.5 A, 50 C air, 645 mm2 1 oz : Q3/Q4 0.54 W -> Tj 77 C;  Q5 0.65 W cond + 0.25 W sw = 0.89 W -> Tj 95 C
+ 13.5 A, 50 C air, 650 mm2 2 oz : Q3/Q4 0.53 W -> Tj 71 C;  Q5 0.62 W cond + 0.25 W sw = 0.86 W -> Tj 85 C
+ 13.5 A, 50 C air, min pad      : Q3/Q4 0.87 W -> Tj 194 C;  Q5 0.96 W cond + 0.25 W sw = 1.21 W -> Tj 249 C
+ 13.5 A, 60 C air, 645 mm2 1 oz : Q3/Q4 0.57 W -> Tj 89 C;  Q5 0.69 W cond + 0.25 W sw = 0.93 W -> Tj 107 C
+ 13.5 A, 60 C air, 650 mm2 2 oz : Q3/Q4 0.56 W -> Tj 82 C;  Q5 0.65 W cond + 0.25 W sw = 0.90 W -> Tj 96 C
+ 13.5 A, 60 C air, min pad      : Q3/Q4 0.87 W -> Tj 204 C;  Q5 0.96 W cond + 0.25 W sw = 1.21 W -> Tj 259 C
+Tj <= 125 C at 13.5 A, 60 C: Q3/Q4 need RthJA <= 96 C/W (0.68 W), Q5 <= 66 C/W (0.99 W)
+Tj <= 125 C at 13.5 A, 70 C with +10 C local board rise: Q3/Q4 need RthJA <= 81 C/W (0.68 W), Q5 <= 55 C/W (0.99 W)
+sensitivity, 8.0 A, 60 C air + 10 C local board rise (70 C), 645 mm2: Q3/Q4 80 C, Q5 88 C
+sensitivity, 10.1 A, 60 C air + 10 C local board rise (70 C), 645 mm2: Q3/Q4 86 C, Q5 98 C
+sensitivity, 13.5 A, 60 C air + 10 C local board rise (70 C), 645 mm2: Q3/Q4 100 C, Q5 118 C
+three FETs together at 13.5 A, 60 C air: 2.08 W
+
+=== C. Q5 (NTMFS5C628NL) at 8 A by frequency, 645 mm2 1 oz (50 C/W), VDD 7.6 V
+1 kHz: switching 6 mW, conduction 195 mW, Tj 60.0 C (50 C air), 70.5 C (60 C air); gate drive 0.4 mW
+2 kHz: switching 12 mW, conduction 195 mW, Tj 60.3 C (50 C air), 70.8 C (60 C air); gate drive 0.7 mW
+4 kHz: switching 24 mW, conduction 195 mW, Tj 61.0 C (50 C air), 71.4 C (60 C air); gate drive 1.4 mW
+25 kHz: switching 148 mW, conduction 201 mW, Tj 67.4 C (50 C air), 77.9 C (60 C air); gate drive 8.8 mW
+
+=== D. Q5 drain overshoot (20 nH loop, not stated)
+8.0 A: current fall 28 ns, L di/dt 5.7 V, D4 VF 0.77 V -> drain peak 18.8 V (limit 40 V)
+10.1 A: current fall 28 ns, L di/dt 7.3 V, D4 VF 0.85 V -> drain peak 20.3 V (limit 40 V)
+13.5 A: current fall 28 ns, L di/dt 9.7 V, D4 VF 0.99 V -> drain peak 22.9 V (limit 40 V)
+
+=== E. D4 (SB560) freewheel at 25 kHz, 5 uH lead (not stated), RthJA 25 C/W (9.5 mm leads) [fact]
+6.0 A: decay 2.4 us, average 0.18 A, loss 0.11 W, Tj 53 C (50 C air) / 63 C (60 C air)
+8.0 A: decay 3.2 us, average 0.32 A, loss 0.21 W, Tj 55 C (50 C air) / 65 C (60 C air)
+10.1 A: decay 4.0 us, average 0.51 A, loss 0.36 W, Tj 59 C (50 C air) / 69 C (60 C air)
+13.5 A: decay 5.4 us, average 0.90 A, loss 0.73 W, Tj 68 C (50 C air) / 78 C (60 C air)
+
+=== F. C15-C17 (EEU-FR1V102) ripple, D = 0.5, all 25 kHz ripple in the bulk capacitors
+rating 2.6 A rms (100 kHz, 105 C) x 0.98 (10 kHz factor, 390-1000 uF; 25 kHz lies between 10 k and 100 k) = 2.55 A
+6.0 A: 3.00 A rms total, 1.00 A each = 39 % of 2.55 A
+8.0 A: 4.00 A rms total, 1.33 A each = 52 % of 2.55 A
+10.1 A: 5.05 A rms total, 1.68 A each = 66 % of 2.55 A
+13.5 A: 6.75 A rms total, 2.25 A each = 88 % of 2.55 A
+
+=== G. UV guard Q3/Q4 = NTMFS5C628NL
+VCAP: C12 0.47 uF against 10 x 2 x 3.6 nF = 72 nF: met
+first plug-in, I_GATE 40 uA: inrush 0.55 A, ramp 67 ms; Q3 energy 0.5 C V^2 = 0.22 J, peak power 6.7 W
+first plug-in, I_GATE 60 uA: inrush 0.82 A, ramp 45 ms; Q3 energy 0.5 C V^2 = 0.22 J, peak power 10.0 W
+first plug-in, I_GATE 77 uA: inrush 1.05 A, ramp 35 ms; Q3 energy 0.5 C V^2 = 0.22 J, peak power 12.9 W
+first plug-in, junction over case: peak 10.0 W x ZthJC(45 ms) 1.10 C/W = 11 C (case rise [sim])
+re-plug (C14 still charged), source 12.24 V behind 84 mOhm and 1 uH (cable, not stated), C_OUT 3 mF from 0 V:
+  I_GATE 40 uA, Vth 1.2 V: Q3 energy 89 mJ over 448 us (90 %), average 198 W, peak 293 W; junction over case 34 C (ZthJC 0.170 C/W)
+  I_GATE 40 uA, Vth 2.0 V: Q3 energy 62 mJ over 307 us (90 %), average 204 W, peak 322 W; junction over case 28 C (ZthJC 0.138 C/W)
+  I_GATE 77 uA, Vth 1.2 V: Q3 energy 63 mJ over 341 us (90 %), average 185 W, peak 325 W; junction over case 27 C (ZthJC 0.146 C/W)
+  I_GATE 77 uA, Vth 2.0 V: Q3 energy 40 mJ over 243 us (90 %), average 164 W, peak 332 W; junction over case 20 C (ZthJC 0.122 C/W)
+  worst: 89 mJ, 198 W average over 448 us. Fig. 11 at about 13 V: 500 us line about 66 A (about 860 W) at Tc 25 C (rev 2 reading)
+  bound 0.5 C V^2 = 0.22 J; if all of it fell on Q3 within 250 us: 899 W average
+
+=== H. Q5 gate kick through Crss when UV_SW rises with U7 unpowered (R10 = 10k)
+step to 12.24 V -> tau 1 us: 0.54 V; tau 44 us: 0.26 V; tau 250 us: 0.11 V; tau 9000 us: 0.01 V
+step to 23.3 V -> tau 1 us: 0.69 V; tau 44 us: 0.35 V; tau 250 us: 0.17 V; tau 9000 us: 0.01 V
+VGS(th) min 1.2 V at 25 C, -5 mV/C -> about 1.0 V at 60 C
+
+=== I. Lowest ten 62.5 ns steps: fully-on time for Q5 (NTMFS at 8 A) and Q8 (NTMFS at 1.5 A)
+Q5 8 A, plateau 2.6 V, VDD 7.6 V (ns fully on, n = 1..10): 1:26  2:121  3:196  4:265  5:330  6:394  7:457  8:520  9:583  10:645
+Q5 8 A, plateau 2.6 V, VDD 8.4 V (ns fully on, n = 1..10): 1:40  2:134  3:209  4:277  5:343  6:407  7:470  8:533  9:596  10:658
+Q5 8 A, plateau 2.8 V, VDD 7.6 V (ns fully on, n = 1..10): 1:17  2:112  3:187  4:256  5:321  6:385  7:448  8:511  9:574  10:637
+Q5 8 A, plateau 2.8 V, VDD 8.4 V (ns fully on, n = 1..10): 1:32  2:126  3:201  4:269  5:335  6:399  7:462  8:525  9:587  10:650
+Q8 1.5 A (rev 2 curve), VDD 7.6 V (ns fully on, n = 1..10): 1:49  2:141  3:214  4:282  5:348  6:411  7:475  8:538  9:600  10:663
+Q8 1.5 A (rev 2 curve), VDD 8.4 V (ns fully on, n = 1..10): 1:61  2:152  3:226  4:294  5:359  6:423  7:486  8:549  9:612  10:674
+strip current through a 5 uH lead: 3.3 us = 52 counts to 8 A; 39 counts to 6 A
+
+=== J. F2 (Littelfuse ATOF 287): 7.5 A or 10 A by the measured reel current
+max allowed load at 50 C (straight line between table points): 7.5 A part 6.33 A; 10 A part 8.67 A
+max allowed load at 60 C (straight line between table points): 7.5 A part 6.11 A; 10 A part 8.22 A
+max allowed load at 65 C (straight line between table points): 7.5 A part 6.00 A; 10 A part 8.00 A
+7.5 A: 110 % 8.25 A (>= 100 h); 135 % 10.12 A (0.75-600 s); 160 % 12.0 A (0.25-50 s); 200 % 15 A (0.15-5 s); 13.5 A = 180 %; cold R 10.91 mOhm: 0.39 W at 6 A, 0.70 W at 8 A, 1.99 W at 13.5 A (cold figure)
+10.0 A: 110 % 11.00 A (>= 100 h); 135 % 13.50 A (0.75-600 s); 160 % 16.0 A (0.25-50 s); 200 % 20 A (0.15-5 s); 13.5 A = 135 %; cold R 7.70 mOhm: 0.28 W at 6 A, 0.49 W at 8 A, 1.40 W at 13.5 A (cold figure)
+jack/plug contact at 8.0 A, 30 mOhm max: 1.9 W per contact pair; 100 % of an 8 A part, 80 % of a 10 A part
+jack/plug contact at 10.0 A, 30 mOhm max: 3.0 W per contact pair; 125 % of an 8 A part, 100 % of a 10 A part
+jack/plug contact at 10.1 A, 30 mOhm max: 3.1 W per contact pair; 126 % of an 8 A part, 101 % of a 10 A part
+jack/plug contact at 13.5 A, 30 mOhm max: 5.5 W per contact pair; 169 % of an 8 A part, 135 % of a 10 A part
+
+=== K. Mis-plug numbers
+F4 (MF-R185) at 13.5 A: trips within about 4.1 s (scaled from 8.7 s at 9.25 A); hold 1.26 A at 60 C, trip 3.7 A (23 C)
+D8 (SB560) at 13.5 A (VF taken 0.99 V): 13.4 W for that time [sim]; at S24's assumed 1.5 A limit: 0.75 W
+C22 charge at 26.4 V: 77 mJ through Q8's body diode (IS 120 A rated)
+UV cut-off window (rev 2, unchanged): trip 13.98-16.82 V, release >= 12.75 V -> S24 back-fed into S12 through the UV guard stops at <= 16.82 V
+
+=== L. U7 supply current
+NTMFS gate charge at 8 V (straight line between 24 nC at 4.5 V and 52 nC at 10 V) = 42 nC
+U7: 1 mA + (Q5 42 + Q8 42) nC x 25 kHz = 3.1 mA (rev 2: 4.3 mA with the CSD18536KCS in Q5)
+gate-drive power: 18 mW in U7 and R9/R14 (rev 2: 27 mW)

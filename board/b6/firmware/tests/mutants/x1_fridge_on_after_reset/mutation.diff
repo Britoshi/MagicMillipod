@@ -1,0 +1,20 @@
+--- button/IdleState.cpp
++++ mutant/IdleState.cpp
+@@ -10,7 +10,6 @@
+     Serial.println(F("[Idle] Entered"));
+     _ready = false;
+     UVLight.SetBrightness(0.0f);
+-    FridgeLight.SetBrightness(0.0f);
+     NeoPixels.SetAll(0, 0, 255);
+     Sound.Restart();
+     // Ring 3 (the white "press me" light by the button) is NOT switched on
+--- button/StateMachine.cpp
++++ mutant/StateMachine.cpp
+@@ -23,7 +23,6 @@
+     // Staff reset: UV and fridge LED off before anything else (the Introduction
+     // leaves the fridge LED on when it ends, for the Presentation to fade out).
+     UVLight.SetBrightness(0.0f);
+-    FridgeLight.SetBrightness(0.0f);
+     currentState->Exit();
+     currentState = &factory.idleState;
+     currentState->Enter();

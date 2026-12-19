@@ -1,0 +1,11 @@
+--- button/DimmedLight.hpp
++++ mutant/DimmedLight.hpp
+@@ -32,7 +32,7 @@
+         // the first count that shows, in a straight line, to full
+         uint32_t on = 0;
+         if (brightness > 0.0f)
+-            on = _firstCounts + (uint32_t)(brightness * (float)(Hal::DIM_PERIOD_COUNTS - _firstCounts) + 0.5f);
++            on = (uint32_t)(brightness * (float)Hal::DIM_PERIOD_COUNTS + 0.5f);
+         Hal::DimmerSet(_channel, on);
+         // Log only the changes that matter (off, on, full): a fade has hundreds of steps.
+         uint8_t state = on == 0 ? 0 : (on >= Hal::DIM_PERIOD_COUNTS ? 2 : 1);

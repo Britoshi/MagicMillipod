@@ -1,0 +1,1 @@
+(t) the tick interrupt does more than read pins (it writes the on-board LED)

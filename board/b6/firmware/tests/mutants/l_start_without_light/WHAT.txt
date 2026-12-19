@@ -1,0 +1,1 @@
+(l) StartShow() only checks for Idle, not for the light being on

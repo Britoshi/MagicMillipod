@@ -1,0 +1,1 @@
+(k) a visitor press still being debounced when ring 3 turns white counts

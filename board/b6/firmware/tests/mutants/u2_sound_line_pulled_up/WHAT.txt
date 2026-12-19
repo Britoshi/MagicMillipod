@@ -1,0 +1,1 @@
+(u2) a sound-board line is let go with INPUT_PULLUP (the Mega's pull-up to 5 V)

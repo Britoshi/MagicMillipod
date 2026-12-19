@@ -1,0 +1,1 @@
+(w1) a track still playing is not stopped (q) before the next "#N" (which the board then ignores)

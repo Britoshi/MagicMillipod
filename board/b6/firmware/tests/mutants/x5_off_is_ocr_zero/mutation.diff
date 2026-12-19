@@ -1,0 +1,12 @@
+--- button/Hal.cpp
++++ mutant/Hal.cpp
+@@ -41,7 +41,8 @@
+     {
+         // Off: the timer lets go of the pin, which is then LOW (its PORT bit). OCR = 0 would not do:
+         // in fast PWM it still gives a one-count spike every period (ATmega2560 datasheet 17.9.3).
+-        TCCR4A = TCCR4A & (uint8_t)~connect;
++        if (channel == DIM_UV) OCR4A = 0; else OCR4B = 0;
++        TCCR4A = TCCR4A | connect;
+     }
+     else
+     {

@@ -1,0 +1,1 @@
+(x5) off is OCR = 0 with the timer still on the pin (a one-count spike every period)

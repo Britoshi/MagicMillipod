@@ -1,0 +1,11 @@
+--- button/Config.hpp
++++ mutant/Config.hpp
+@@ -83,7 +83,7 @@
+ // pulse of n x 62.5 ns. (The compare register holds n - 1 for that: see Hal::DimmerSet.)
+ // The shortest pulse ever given to either light: 0 (off) or at least this, never 1, because the MOSFETs' 1-count
+ // pulse varies from board to board (b6/design/decisions.md 6.1 and 13; confirmed by the circuit simulation, 17.3).
+-const uint16_t DUTY_MIN = 2;    // 125 ns
++const uint16_t DUTY_MIN = 1;    // 125 ns
+ // Where each light first shows. A fade up jumps from off to this count and rises to full; a fade down runs to it
+ // and then goes off. BENCH: both come from the circuit simulation, which ASSUMES the strip's lead (5 uH for the
+ // UV). Set them on the bench with the real strips and leads; a measured gamma table has the last word.

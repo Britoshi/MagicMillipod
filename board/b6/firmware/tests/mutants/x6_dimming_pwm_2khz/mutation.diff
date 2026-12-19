@@ -1,0 +1,11 @@
+--- button/Hal.cpp
++++ mutant/Hal.cpp
+@@ -23,7 +23,7 @@
+     OCR4A  = 0;
+     OCR4B  = 0;
+     TCNT4  = 0;
+-    TCCR4B = _BV(WGM43) | _BV(WGM42) | _BV(CS40);     // mode 14 (fast PWM, TOP = ICR4), clk/1: running
++    TCCR4B = _BV(WGM43) | _BV(WGM42) | _BV(CS41);     // mode 14 (fast PWM, TOP = ICR4), clk/1: running
+     g_onCounts[0] = 0;
+     g_onCounts[1] = 0;
+ }

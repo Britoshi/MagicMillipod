@@ -1,0 +1,10 @@
+--- button/ButtonManager.hpp
++++ mutant/ButtonManager.hpp
+@@ -98,7 +98,6 @@
+     {
+         noInterrupts();
+         _visitor.ForgetPress();
+-        _staff.ForgetRelease();
+         interrupts();
+     }
+ 

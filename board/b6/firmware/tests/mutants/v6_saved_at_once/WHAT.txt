@@ -1,0 +1,1 @@
+(v6) the volume is saved to the EEPROM at every change, not 3 s after the last one

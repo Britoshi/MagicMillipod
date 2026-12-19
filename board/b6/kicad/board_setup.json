@@ -1,0 +1,164 @@
+{
+ "about": "Board-level settings make_board.py and make_power.py read besides design/netlist.json, design/placement.json and kicad/pinmap.json: design rules, net classes, pads that join the GND pour solid, silkscreen sizes. Lengths in mm.",
+ "design_rules": {
+  "source": "JLCPCB standard 2-layer process (as B.5), 1 oz",
+  "copper_oz": 1,
+  "copper_thickness": 0.035,
+  "min_clearance": 0.2,
+  "min_track_width": 0.2,
+  "min_via_diameter": 0.6,
+  "min_via_drill": 0.3,
+  "min_via_annular": 0.15,
+  "min_through_hole": 0.3,
+  "copper_to_edge": 0.5,
+  "hole_to_hole": 0.5,
+  "hole_to_copper": 0.25,
+  "silk_to_silk": 0.0,
+  "min_text_height": 0.8,
+  "min_text_thickness": 0.15
+ },
+ "ipc2221": {
+  "formula": "I = k * dT^0.44 * A^0.725, A = cross-section in square mils, k = 0.048 (external layer)",
+  "k": 0.048,
+  "temp_rise_C": 10,
+  "mil_per_oz": 1.378,
+  "round_up_to": 0.05,
+  "check": "with these numbers 5 A gives 2.765 mm, 3 A 1.367 mm and 2.24 A 0.912 mm, the same as tests/numbers/RESULTS.md 13.24, 13.25 and 13.26"
+ },
+ "default_netclass": {
+  "track_width": 0.25,
+  "clearance": 0.2,
+  "via_diameter": 0.6,
+  "via_drill": 0.3,
+  "note": "every signal net, and VSYS (about 0.1 A, the Pico alone) and +3V3 (a few mA: RESULTS.md section 8) which carry too little to need more"
+ },
+ "netclasses": [
+  {
+   "name": "UV_POWER",
+   "nets": [
+    "UV_IN",
+    "UV_IN_F",
+    "SRC_UV",
+    "UV_12V",
+    "UV_SW",
+    "PGND_UV"
+   ],
+   "current_A": 13.5,
+   "track_width_override": 4.2,
+   "via_diameter": 0.6,
+   "via_drill": 0.3,
+   "source": "STEP2_BRIEF.md gate G1: fill width >= 4.2 mm on both layers; 0.3 mm vias"
+  },
+  {
+   "name": "FR_POWER",
+   "nets": [
+    "FR_IN",
+    "FR_IN_F",
+    "SRC_FR",
+    "FR_24V",
+    "FR_OUT_P",
+    "FR_SW",
+    "PGND_FR"
+   ],
+   "current_A": 6.0,
+   "track_width_override": 1.5,
+   "via_diameter": 0.6,
+   "via_drill": 0.3,
+   "source": "STEP2_BRIEF.md gate G4: fridge current loop >= 1.5 mm"
+  },
+  {
+   "name": "GND_NET",
+   "nets": [
+    "GND"
+   ],
+   "current_A": 8.0,
+   "track_width_override": 1.0,
+   "carried_by": "zones",
+   "via_diameter": 0.6,
+   "via_drill": 0.3,
+   "source": "the GND fill carries it; 1.0 mm for stubs (as B.5)"
+  }
+ ],
+ "solid_zone_pins": {
+  "pins": [
+   [
+    "J1",
+    "sleeve"
+   ],
+   [
+    "U11",
+    "GND_2"
+   ],
+   [
+    "U11",
+    "GND_TAB"
+   ]
+  ],
+  "note": "pins that join the GND fill without thermal spokes (pin names as in netlist.json). All other GND pads keep thermal spokes so the owner can hand-solder them"
+ },
+ "zones": {
+  "net": "GND",
+  "layers": [
+   "F.Cu",
+   "B.Cu"
+  ],
+  "clearance": 0.3,
+  "min_thickness": 0.25,
+  "thermal_gap": 0.5,
+  "thermal_spoke": 0.5,
+  "remove_islands": true,
+  "note": "0.3 mm pour clearance (more than the 0.2 rule) to make hand soldering next to the pour easier"
+ },
+ "hole_rule_areas": {
+  "layers": [
+   "F.Cu",
+   "B.Cu"
+  ],
+  "no_tracks": true,
+  "no_vias": true,
+  "no_zone_fill": true,
+  "no_pads": false,
+  "no_footprints": false,
+  "segments": 32,
+  "note": "one round rule area per mounting hole, the size of placement.json's clear_diameter (the polygon is drawn just outside the circle)"
+ },
+ "silk": {
+  "ref_size": 1.0,
+  "ref_thickness": 0.15,
+  "label_size": 1.0,
+  "label_thickness": 0.18,
+  "mark_size": 0.8,
+  "mark_thickness": 0.15,
+  "board_name_size": 1.5,
+  "board_name_thickness": 0.25,
+  "board_name_near": [
+   98.0,
+   3.8
+  ],
+  "edge_margin": 0.6,
+  "gap": 0.2,
+  "text_gap": 0.6,
+  "label_adjacent": 1.5,
+  "ref_adjacent": 1.0,
+  "single_pad_label": [
+   0.0,
+   -2.0
+  ],
+  "single_pad_ref": [
+   0.0,
+   2.0
+  ],
+  "search_radius": 9.0,
+  "step": 0.25,
+  "fine_step": 0.1,
+  "fine_radius": 8.0,
+  "multi_line_at": 24,
+  "label_radius": 25.0,
+  "keep_labels_off": "amplifier",
+  "labels_above": [
+   "J5",
+   "J6"
+  ],
+  "labels_above_why": "J5 and J6 are the same 3-pin header (RING 1 FRONT, RING 2 BACK), so a label in the 3.25 mm gap between them could be read as either one's; their labels go above them, centred, where there is room. The other south-edge labels sit in the gap to the right of their own connector, and each of those connectors is the only one of its kind (J7 the UV OUT jack, J11 2-pin and J4 4-pin pluggable)"
+ }
+}

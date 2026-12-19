@@ -1,0 +1,11 @@
+--- button/Settings.hpp
++++ mutant/Settings.hpp
+@@ -84,8 +84,6 @@
+         uint16_t a = VisitSlotAddr(s);
+         uint32_t c = (uint32_t)EEPROM.read(a) | ((uint32_t)EEPROM.read(a + 1) << 8) |
+                      ((uint32_t)EEPROM.read(a + 2) << 16) | ((uint32_t)EEPROM.read(a + 3) << 24);
+-        if (EEPROM.read(a + 4) != VisitCheck(c))
+-            continue;
+         if (!found || c > best)
+         {
+             best  = c;

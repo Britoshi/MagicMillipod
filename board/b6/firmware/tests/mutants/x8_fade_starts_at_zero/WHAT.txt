@@ -1,0 +1,1 @@
+(x8) a fade starts at 0 counts instead of at the count where the light first shows

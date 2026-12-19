@@ -1,0 +1,10 @@
+--- button/StateMachine.cpp
++++ mutant/StateMachine.cpp
+@@ -55,7 +55,6 @@
+     if (next)
+     {
+         currentState->Exit();              // old state's lights and UV go off first
+-        Sound.Restart();                   // then the sound board reset (stops the track), about 1.5 s
+         TimeManager::Instance().Update(millis());   // the next state's clock starts now, not before the reset
+         currentState = next;
+         currentState->Enter();

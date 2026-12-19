@@ -1,0 +1,169 @@
+Sketch under test: PROJECT/b6/firmware/tests/mutants/w2_wrong_track_number//MagicMillipod
+PASS 01_boot_idle_one_hour  Boot goes to Idle and stays there for an hour; no track; UV and fridge LED 0
+PASS 02_press_with_bounce  Bouncy visitor press starts the show within 100 ms; track 0 once
+FAIL 03_full_timeline  One show: state changes, one track per state, one reset back in Idle, UV and fridge schedules
+FAIL 04_uv_safety  UV is 0 outside Presentation at every instant; ramp, hold, fade as specified; off at once on skip / reset
+FAIL 05_presses_during_show  Visitor presses during the show (incl. bursts of 50) change nothing
+FAIL 06_button_held_down  Visitor button held for 30 minutes: exactly one show
+PASS 07_noise_glitches  1000 x 1 ms and 1000 x 5 ms glitches on D2 never start a show
+FAIL 07b_noise_through_shows  Constant noise on D2 through 8 staff-started shows starts no extra show
+PASS 07c_39_samples_are_nothing  39 samples at a new level are nothing, 40 are a press or a release (both buttons); glitches each side of a stall
+FAIL 08_staff_button  Staff button: long press to Idle from every state (UV 0 at once), short press skips / starts
+PASS 09_responsiveness  Idle loop at least 50 passes a second, no wait over 5 ms; the only long pass is the sound-board restart (under 2 s)
+PASS 09b_staff_skip_block_measured  MEASURED: how long staff skips block loop() (sound-board restart)
+FAIL 10_endurance_200_shows  200 shows back to back, all the same; visit counter +200 (also in the EEPROM)
+FAIL 11_clock_wrap  Show that starts 30 s before the 49.7-day millis() wrap runs normally, and so does the next
+FAIL 11b_press_across_wrap  Visitor press whose debounce spans the millis() wrap starts the show
+PASS 11c_staff_hold_across_wrap  Staff long press held across the millis() wrap is still a long press
+FAIL 11d_idle_across_wrap  A show, then the millis() wrap while waiting in Idle, then another show: both normal
+PASS 12_sound_lines_pull_low_only  Sound-board lines: only pulled LOW (deliberate pulses of the right length) or let go; never HIGH
+PASS 13_button_light_ring3  Ring 3 is off through setup() and every sound-board restart, white in Idle, not white during the show
+PASS 13b-0ms_tap_as_light_comes_on  A 100 ms tap that begins the instant ring 3 turns white starts the show (power-on, after a show, after staff presses)
+PASS 13b-1ms_tap_as_light_comes_on  The same, tap begins 1 ms after ring 3 turns white
+PASS 13b-50ms_tap_as_light_comes_on  The same, tap begins 50 ms after ring 3 turns white
+PASS 13b-500ms_tap_as_light_comes_on  The same, tap begins 500 ms after ring 3 turns white
+PASS 13b-sweep_tap_offsets  The same for 23 more offsets from 0 to 30 s after ring 3 turns white
+PASS 13c_presses_in_the_dark  While ring 3 is not white no visitor press and no short staff press starts a show (setup, show, restart)
+PASS 13d_held_as_light_comes_on  A press begun with ring 3 off and still held when it turns white starts no show; a new press does
+PASS 13e_staff_tap_as_show_ends  A staff tap let go as ExitRoom times out: nothing if counted with ring 3 off, next show if counted with it white
+PASS 14_pins_used  Only the PINS.md pins are used, each as it should be; buttons read once per 1 ms tick; DIP read once
+PASS 15_buttons_down_at_power_on  Buttons already down at power-on start nothing
+PASS 16_visit_counter_eeprom  Visit count is loaded from the EEPROM at power-on and saved (next record) at each show
+PASS 18_led_brightness_and_current  LED brightness cap stays 80; LED current stays within 220 mA
+PASS 20_press_inside_blocked_pass  A press made wholly inside one stuck loop() pass (light on) is seen when the pass returns; so is a staff tap inside a restart
+FAIL 22_late_and_merged_ticks  Ticks made late by interrupts held off count as one sample each; merged ticks as one; staff hold lengths unchanged
+PASS 23_dimming_pwm_and_tick_registers  Timer4 mode 14, clk/1, 25 kHz, 0 = pin LOW (no spike), 1 = steady HIGH; Timer2 CTC 1 kHz
+FAIL 19-0.25ms_loop_buttons  loop() pass 0.25 ms: 400 ms press starts the show; staff 0.95 s short, 1.05 s long; show timeline holds
+FAIL 19-1ms_slow_loop_buttons  loop() pass 1 ms: the same
+FAIL 19-5ms_slow_loop_buttons  loop() pass 5 ms: the same
+FAIL 19-25ms_slow_loop_buttons  loop() pass 25 ms: the same
+FAIL 19-30ms_slow_loop_buttons  loop() pass 30 ms: the same
+FAIL 19-50ms_slow_loop_buttons  loop() pass 50 ms: the same
+FAIL 19-100ms_slow_loop_buttons  loop() pass 100 ms: the same
+PASS 07-1ms_noise_glitches  loop() pass 1 ms: 1000 x 1 ms and 1000 x 5 ms glitches on D2 never start a show
+PASS 07-5ms_noise_glitches  loop() pass 5 ms: the same
+PASS 07-25ms_noise_glitches  loop() pass 25 ms: the same
+PASS 07-30ms_noise_glitches  loop() pass 30 ms: the same
+PASS 07-50ms_noise_glitches  loop() pass 50 ms: the same
+PASS 07-100ms_noise_glitches  loop() pass 100 ms: the same
+FAIL 07b-1ms_noise_through_shows  loop() pass 1 ms: constant noise on D2 through 8 staff-started shows starts no extra show
+FAIL 07b-5ms_noise_through_shows  loop() pass 5 ms: the same
+FAIL 07b-25ms_noise_through_shows  loop() pass 25 ms: the same
+FAIL 07b-30ms_noise_through_shows  loop() pass 30 ms: the same
+FAIL 07b-50ms_noise_through_shows  loop() pass 50 ms: the same
+FAIL 07b-100ms_noise_through_shows  loop() pass 100 ms: the same
+PASS 07c-1ms_39_samples_are_nothing  loop() pass 1 ms: 39 samples at a new level are nothing, 40 are a press or a release (both buttons)
+PASS 07c-5ms_39_samples_are_nothing  loop() pass 5 ms: the same
+PASS 07c-25ms_39_samples_are_nothing  loop() pass 25 ms: the same
+PASS 07c-30ms_39_samples_are_nothing  loop() pass 30 ms: the same
+PASS 07c-50ms_39_samples_are_nothing  loop() pass 50 ms: the same
+PASS 07c-100ms_39_samples_are_nothing  loop() pass 100 ms: the same
+PASS 30_startup_order  Sound board start: UG LOW before the reset pulse, RST 10 ms, start-up awaited, volume set, then any track
+PASS 31_volume_buttons_and_cap  VOL+ / VOL-: one step per tap, repeat when held, both held nothing; held 30 s stops at the cap, held down stops at the floor
+PASS 32a_volume_blank_eeprom  Blank EEPROM: the default volume, set before the first track
+PASS 32b_volume_stored_above_cap  Stored 200 (above the cap): the cap is used
+PASS 32c_volume_stored_204  Stored 204 (the board's top): the cap is used
+PASS 32d_volume_stored_odd  Stored 77 (odd): 76
+PASS 32e_volume_bad_check  Volume record with a bad check byte: the default
+PASS 32f_volume_bad_magic  Volume record with a bad magic byte: the default
+PASS 32g_volume_restored  Stored 150: restored at power-up and set before the first track
+PASS 33_volume_saved_after_3s  Volume saved only 3 s after the last change (one save for a burst or a hold); set again after every board restart
+PASS 34_volume_while_playing  VOL+ during a track: (a) step sent directly, (b) pause, step, resume; a board that ignores steps while playing
+FAIL 36a_silent_board  Sound board never answers: carries on, volume set blind, show runs, never above the cap
+FAIL 36b_garbled_answers  Every volume answer garbled: volume set blind, show runs, never above the cap
+FAIL 36c_every_other_answer_garbled  Every other volume answer garbled: the same
+FAIL 36d_answers_150ms_late  Answers come 150 ms late (after the 100 ms wait): the same
+FAIL 36e_lines_end_crlf  Board lines end CR LF: answers understood
+FAIL 36f_lines_end_lfcr  Board lines end LF CR: answers understood
+FAIL 36g_board_starts_at_0  Board starts at volume 0: set up to the saved level
+FAIL 36h_board_starts_at_100  Board starts at volume 100
+FAIL 36i_board_starts_at_203  Board starts at an odd 203: 99, never above
+FAIL 37_track_still_playing  A track still playing when the next state begins is stopped (q) before the next one (#N is ignored while playing)
+FAIL 40_fridge_a_skip_and_reset  Fridge LED (a): last 30 s of the Introduction, out over the Presentation's first 2 s; skips and long presses
+FAIL 42_thirty_days_uptime  A show after 30 days of uptime runs to the millisecond (no float seconds since power-on)
+PASS 44_dip_and_act_logged  DIP switches read once at power-up and logged; ACT (A0) read and logged
+PASS 45_eeprom_wear_and_power_cut  Visit records spread the wear; a power cut mid-save leaves the old or the new value
+FAIL 46_constants_defaults  The named constants have their specified defaults
+PASS 50_fade_sweep  Every count and every millisecond of every fade, both lights: never 1 count, starts and ends at the first count, never steps back
+FAIL 51_fades_in_a_show  The fades of a real show: every change on the specified line, off at the end, start and end times unchanged
+PASS 52_fades_cut_short  Staff reset and skip in the middle of fades: off at once, or down through the first count to off; never 1 count
+FAIL fridgeB.03_full_timeline  One show: state changes, one track per state, one reset back in Idle, UV and fridge schedules
+FAIL fridgeB.04_uv_safety  UV is 0 outside Presentation at every instant; ramp, hold, fade as specified; off at once on skip / reset
+FAIL fridgeB.08_staff_button  Staff button: long press to Idle from every state (UV 0 at once), short press skips / starts
+FAIL fridgeB.11_clock_wrap  Show that starts 30 s before the 49.7-day millis() wrap runs normally, and so does the next
+PASS fridgeB.12_sound_lines_pull_low_only  Sound-board lines: only pulled LOW (deliberate pulses of the right length) or let go; never HIGH
+PASS fridgeB.23_dimming_pwm_and_tick_registers  Timer4 mode 14, clk/1, 25 kHz, 0 = pin LOW (no spike), 1 = steady HIGH; Timer2 CTC 1 kHz
+FAIL fridgeB.41_fridge_b_skip_and_reset  Fridge LED (b): first 30 s of the Presentation, UV 30 s later, off by 120 s; skips and long presses
+FAIL fridgeB.42_thirty_days_uptime  A show after 30 days of uptime runs to the millisecond (no float seconds since power-on)
+PASS fridgeB.50_fade_sweep  Every count and every millisecond of every fade, both lights: never 1 count, starts and ends at the first count, never steps back
+FAIL fridgeB.51_fades_in_a_show  The fades of a real show: every change on the specified line, off at the end, start and end times unchanged
+PASS fridgeB.52_fades_cut_short  Staff reset and skip in the middle of fades: off at once, or down through the first count to off; never 1 count
+FAIL volB.03_full_timeline  One show: state changes, one track per state, one reset back in Idle, UV and fridge schedules
+PASS volB.12_sound_lines_pull_low_only  Sound-board lines: only pulled LOW (deliberate pulses of the right length) or let go; never HIGH
+PASS volB.30_startup_order  Sound board start: UG LOW before the reset pulse, RST 10 ms, start-up awaited, volume set, then any track
+PASS volB.31_volume_buttons_and_cap  VOL+ / VOL-: one step per tap, repeat when held, both held nothing; held 30 s stops at the cap, held down stops at the floor
+PASS volB.34_volume_while_playing  VOL+ during a track: (a) step sent directly, (b) pause, step, resume; a board that ignores steps while playing
+PASS pins.01_boot_idle_one_hour  Boot goes to Idle and stays there for an hour; no track; UV and fridge LED 0
+FAIL pins.03_full_timeline  One show: state changes, one track per state, one reset back in Idle, UV and fridge schedules
+FAIL pins.08_staff_button  Staff button: long press to Idle from every state (UV 0 at once), short press skips / starts
+PASS pins.09b_staff_skip_block_measured  MEASURED: how long staff skips block loop() (sound-board restart)
+PASS pins.12_sound_lines_pull_low_only  Sound-board lines: only pulled LOW (deliberate pulses of the right length) or let go; never HIGH
+PASS pins.14_pins_used  Only the PINS.md pins are used, each as it should be; buttons read once per 1 ms tick; DIP read once
+PASS pins.30_startup_order  Sound board start: UG LOW before the reset pulse, RST 10 ms, start-up awaited, volume set, then any track
+PASS pins.31_volume_buttons_and_cap  VOL+ / VOL-: one step per tap, repeat when held, both held nothing; held 30 s stops at the cap, held down stops at the floor
+PASS pins.32a_volume_blank_eeprom  Blank EEPROM: the default volume, set before the first track
+PASS pins.32b_volume_stored_above_cap  Stored 200 (above the cap): the cap is used
+PASS pins.32e_volume_bad_check  Volume record with a bad check byte: the default
+PASS pins.32g_volume_restored  Stored 150: restored at power-up and set before the first track
+PASS pins.33_volume_saved_after_3s  Volume saved only 3 s after the last change (one save for a burst or a hold); set again after every board restart
+
+==============================================
+69 passed, 48 failed
+FAIL 03_full_timeline
+FAIL 04_uv_safety
+FAIL 05_presses_during_show
+FAIL 06_button_held_down
+FAIL 07b_noise_through_shows
+FAIL 08_staff_button
+FAIL 10_endurance_200_shows
+FAIL 11_clock_wrap
+FAIL 11b_press_across_wrap
+FAIL 11d_idle_across_wrap
+FAIL 22_late_and_merged_ticks
+FAIL 19-0.25ms_loop_buttons
+FAIL 19-1ms_slow_loop_buttons
+FAIL 19-5ms_slow_loop_buttons
+FAIL 19-25ms_slow_loop_buttons
+FAIL 19-30ms_slow_loop_buttons
+FAIL 19-50ms_slow_loop_buttons
+FAIL 19-100ms_slow_loop_buttons
+FAIL 07b-1ms_noise_through_shows
+FAIL 07b-5ms_noise_through_shows
+FAIL 07b-25ms_noise_through_shows
+FAIL 07b-30ms_noise_through_shows
+FAIL 07b-50ms_noise_through_shows
+FAIL 07b-100ms_noise_through_shows
+FAIL 36a_silent_board
+FAIL 36b_garbled_answers
+FAIL 36c_every_other_answer_garbled
+FAIL 36d_answers_150ms_late
+FAIL 36e_lines_end_crlf
+FAIL 36f_lines_end_lfcr
+FAIL 36g_board_starts_at_0
+FAIL 36h_board_starts_at_100
+FAIL 36i_board_starts_at_203
+FAIL 37_track_still_playing
+FAIL 40_fridge_a_skip_and_reset
+FAIL 42_thirty_days_uptime
+FAIL 46_constants_defaults
+FAIL 51_fades_in_a_show
+FAIL fridgeB.03_full_timeline
+FAIL fridgeB.04_uv_safety
+FAIL fridgeB.08_staff_button
+FAIL fridgeB.11_clock_wrap
+FAIL fridgeB.41_fridge_b_skip_and_reset
+FAIL fridgeB.42_thirty_days_uptime
+FAIL fridgeB.51_fades_in_a_show
+FAIL volB.03_full_timeline
+FAIL pins.03_full_timeline
+FAIL pins.08_staff_button

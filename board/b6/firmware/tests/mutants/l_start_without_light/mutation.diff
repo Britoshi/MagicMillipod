@@ -1,0 +1,11 @@
+--- button/StateMachine.cpp
++++ mutant/StateMachine.cpp
+@@ -37,7 +37,7 @@
+ 
+ void StateMachine::StartShow()
+ {
+-    if (!WaitingForPress())
++    if (currentState != &factory.idleState)
+         return; // a press does nothing outside Idle, or before the light is on
+ 
+     currentState->Exit();

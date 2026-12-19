@@ -1,0 +1,20 @@
+--- button/ExitRoomState.cpp
++++ mutant/ExitRoomState.cpp
+@@ -10,7 +10,6 @@
+     Serial.println(F("[ExitRoom] Entered"));
+     _enterMs = TimeManager::Instance().NowMs();
+     UVLight.SetBrightness(0.0f);
+-    FridgeLight.SetBrightness(0.0f);
+     NeoPixels.Ring1Fade(255, 0, 0, 0.0f);
+     NeoPixels.Ring2Fade(255, 255, 255, 0.0f);
+     NeoPixels.Ring3Fade(255, 0, 0, 0.0f);
+--- button/PresentationState.cpp
++++ mutant/PresentationState.cpp
+@@ -25,7 +25,6 @@
+ {
+     Serial.println(F("[Presentation] Exited"));
+     UVLight.SetBrightness(0.0f);
+-    FridgeLight.SetBrightness(0.0f);
+ }
+ 
+ void PresentationState::OnStateUpdate()

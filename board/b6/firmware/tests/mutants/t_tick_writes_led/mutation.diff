@@ -1,0 +1,12 @@
+--- button/ButtonManager.hpp
++++ mutant/ButtonManager.hpp
+@@ -108,7 +108,8 @@
+     // Runs inside the Timer2 interrupt. Keep it this small.
+     static void OnTick()
+     {
+-        Instance().SampleAll();      // constructed before the tick was started (Begin)
++        digitalWrite(LED_BUILTIN, HIGH);
++        Instance().SampleAll();
+     }
+ 
+     void SampleAll()

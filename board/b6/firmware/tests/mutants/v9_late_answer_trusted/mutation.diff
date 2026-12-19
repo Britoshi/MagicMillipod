@@ -1,0 +1,16 @@
+--- button/SoundBoard.cpp
++++ mutant/SoundBoard.cpp
+@@ -309,10 +309,10 @@
+     }
+ #endif
+     int r = SendStep(dir);
+-    if (r >= 0 && _sure)
+-    {
+-        // Every earlier step was answered, so this answer is to this step.
++    if (r >= 0)
++    {
+         _level = (uint8_t)r;
++        _sure  = true;
+         StepDownToCap();
+         if (_sure)
+             _target = _level;              // the board's answer is what is heard

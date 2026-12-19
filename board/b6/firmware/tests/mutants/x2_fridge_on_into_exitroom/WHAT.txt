@@ -1,0 +1,1 @@
+(x2) the fridge LED is not switched off when the Presentation is left (schedule b: on into ExitRoom after a skip)

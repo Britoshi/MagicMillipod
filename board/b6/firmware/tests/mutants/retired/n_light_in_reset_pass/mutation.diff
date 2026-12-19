@@ -1,0 +1,11 @@
+--- button/IdleState.cpp
++++ mutant/IdleState.cpp
+@@ -29,7 +29,7 @@
+ 
+ void IdleState::OnStateUpdate()
+ {
+-    if (!_ready && _buttonsRead)
++    if (!_ready)
+     {
+         // The buttons were read at the top of this pass, after the reset,
+         // and are read on every pass from now on: the light may come on.

@@ -1,0 +1,13 @@
+--- button/Config.hpp
++++ mutant/Config.hpp
+@@ -87,8 +87,8 @@
+ // Where each light first shows. A fade up jumps from off to this count and rises to full; a fade down runs to it
+ // and then goes off. BENCH: both come from the circuit simulation, which ASSUMES the strip's lead (5 uH for the
+ // UV). Set them on the bench with the real strips and leads; a measured gamma table has the last word.
+-const uint16_t UV_FIRST_LIGHT_COUNTS     = 13;
+-const uint16_t FRIDGE_FIRST_LIGHT_COUNTS = 2;
++const uint16_t UV_FIRST_LIGHT_COUNTS     = 2;
++const uint16_t FRIDGE_FIRST_LIGHT_COUNTS = 13;
+ static_assert(UV_FIRST_LIGHT_COUNTS >= DUTY_MIN && UV_FIRST_LIGHT_COUNTS <= DIM_PWM_TOP, "UV_FIRST_LIGHT_COUNTS: DUTY_MIN..DIM_PWM_TOP");
+ static_assert(FRIDGE_FIRST_LIGHT_COUNTS >= DUTY_MIN && FRIDGE_FIRST_LIGHT_COUNTS <= DIM_PWM_TOP, "FRIDGE_FIRST_LIGHT_COUNTS: DUTY_MIN..DIM_PWM_TOP");
+ 

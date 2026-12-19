@@ -1,0 +1,11 @@
+--- button/PresentationState.cpp
++++ mutant/PresentationState.cpp
+@@ -35,7 +35,7 @@
+ #if FRIDGE_SCHEDULE == FRIDGE_LAST_30S_OF_INTRO
+     // (a): the fridge LED fades out over the first FRIDGE_FADE_S, from where the Introduction left it
+     float f = 1.0f - t / FRIDGE_FADE_S;
+-    if (f < 0.0f) f = 0.0f;
++    if (f < 1.0e-6f) f = 1.0e-6f;
+     FridgeLight.SetBrightness(_fridgeFrom * f);
+ #else
+     // (b): the fridge for the first 30 s of the Presentation; the UV starts as it fades out

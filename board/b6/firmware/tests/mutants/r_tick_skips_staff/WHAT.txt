@@ -1,0 +1,1 @@
+(r) the 1 ms tick samples the visitor and volume buttons but not the staff button

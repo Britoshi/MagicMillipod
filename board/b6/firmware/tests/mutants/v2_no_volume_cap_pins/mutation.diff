@@ -1,0 +1,12 @@
+--- button/SoundBoard.cpp
++++ mutant/SoundBoard.cpp
+@@ -386,8 +386,7 @@
+ {
+     if (dir > 0)
+     {
+-        // THE CAP
+-        if (_target + VOLUME_STEP > VOLUME_MAX || _level + VOLUME_STEP > VOLUME_MAX)
++        if (_target + VOLUME_STEP > VOLUME_BOARD_TOP)
+         {
+             LogVolume(F("at the cap"));
+             return;

@@ -1,0 +1,1 @@
+(v1) the volume cap is removed from VOL+ (serial mode): only the board's own top, 204, limits it

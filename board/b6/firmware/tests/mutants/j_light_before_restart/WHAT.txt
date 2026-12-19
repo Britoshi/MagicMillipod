@@ -1,0 +1,1 @@
+(j) ring 3 turns white before the sound-board restart in Idle (B.5 FIX 1 undone)

@@ -1,0 +1,11 @@
+--- button/SoundBoard.cpp
++++ mutant/SoundBoard.cpp
+@@ -209,7 +209,7 @@
+ {
+     _sure  = false;
+     _level = VOLUME_BOARD_TOP;
+-    int r = SendStep(-1);
++    int r = SendStep(+1);
+     if (r < 0)
+     {
+         SetBlind();
