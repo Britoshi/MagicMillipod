@@ -307,10 +307,18 @@ def stage_wires():
     # --- C24, C25 ground pads to the same GND wire
     track('GND', 'top', 0.25, [(105.0, 32.9), (102.5, 32.9)])
     track('GND', 'top', 0.25, [(102.5, 33.2), (102.5, 32.3), (98.0, 32.3), (98.0, 35.5)])
-    # --- PGND_FR: Q8's source side (J3's sleeve) to NT2 pin 1, 1.0 wide, bottom layer, along the bottom edge
-    track('PGND_FR', 'bottom', 1.0, [(94.55, 44.6), (94.55, 60.6), (95.4, 63.0), (95.4, 75.9), (85.6, 75.9), (85.6, 98.95), (119.0, 98.95), (119.0, 94.5), (124.5, 94.5)])
+    # --- PGND_FR: Q8's own source pins to NT2 pin 1 (brief G item 3), 1.0 wide, bottom layer, along the bottom edge.
+    # 2026-12-19 (drafted without KiCad, NOT YET RUN): the link used to end on J3's sleeve (124.5, 94.5), so the fridge
+    # current's drop between Q8 and J3 sat inside the gate driver's ground loop. It now passes J3 at y 98.95, goes up
+    # x 132.8 between J3's right lugs (x <= 131.75) and FR_SW's bottom copper (x >= 133.8), and lands on two vias at
+    # x 134.4 inside the top PGND_FR copper that touches Q8's source pads 1-3 (x 135.3). Hand-measured gaps: 0.50 to
+    # FR_SW, 0.55 to J3's lugs, 0.55 to the board edge, 0.6 from the vias to Q8's pads. Rerun make_power.py and
+    # check_board.py --power (G5.link) before trusting it.
+    track('PGND_FR', 'bottom', 1.0, [(94.55, 44.6), (94.55, 60.6), (95.4, 63.0), (95.4, 75.9), (85.6, 75.9), (85.6, 98.95),
+                                      (132.8, 98.95), (132.8, 82.6), (134.4, 81.0), (134.4, 79.5)])
     copper('PGND_FR', ['top'], [(94.0, 43.8, 95.1, 45.6)], prio=2)
     vrow('PGND_FR', 94.55, 44.7, 2, 0, 0.8)
+    vrow('PGND_FR', 134.4, 79.7, 2, 0, 0.8)          # Q8 end: lands in the top PGND_FR copper beside source pads 1-3
     # --- U7 pin 7 (UV_DRV_OUT) to R9, R9 to R10 and on to Q5's gate through the 0.97 gap under the chip
     track('UV_DRV_OUT', 'top', 0.3, [(100.4, 34.37), (101.4, 34.37), (101.4, 37.7), (103.6, 37.7)])
     track('UV_GATE', 'top', 0.3, [(104.36, 39.81), (104.9, 39.81), (104.9, 38.3), (107.08, 38.3), (107.08, 37.4)])

@@ -12,8 +12,8 @@ Work in progress. **Nothing here is ready to order.** The firmware in the repo's
 - **Circuit:** approved. `b6/design/decisions.md` (revision 3.6), `b6/design/netlist.json`.
 - **Firmware for the Mega:** `b6/firmware/MagicMillipod/`, with its tests in `b6/firmware/tests/`.
 - **Placement, version 3:** every part has its place and passed its checks, except two small points accepted on purpose. Picture: `b6/design/placement.png`.
-- **Board file:** `b6/kicad/magicmillipod_b6.kicad_pcb`, partly done. The thick power copper is in but not independently checked yet. Four control wires, the printed labels and all signal wires are missing. Open point: the fridge light's
-  ground wire was drawn to the FRIDGE IN plug and must go to the fridge switch (Q8) instead. Progress: `b6/kicad/PROGRESS.md`.
+- **Board file:** `b6/kicad/magicmillipod_b6.kicad_pcb`, partly done. The thick power copper is in but not independently checked yet. Four control wires, the printed labels and all signal wires are missing. The fridge light's ground wire
+  (NT2 to PGND_FR) now goes to the fridge switch Q8 in `make_power.py`, drafted without KiCad and not yet run: see step 4b in `b6/kicad/PROGRESS.md`.
 - **Still to come:** signal wires, factory files and price, case.
 
 ## Left out of this branch

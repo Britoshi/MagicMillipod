@@ -81,7 +81,7 @@
   {
    "type": "track_width",
    "refs": [],
-   "why": "PGND_FR is in the FR_POWER class (3.6 mm warning rule), but the wire from NT2 pin 1 to J3's sleeve carries no fridge current in normal use; decisions 4.4 and 11 row 31 size it for NT2's 2 A at 1.0 mm (gate G5.link, checked by check_board.py). It is drawn 1.0 mm on purpose"
+   "why": "PGND_FR is in the FR_POWER class (3.6 mm warning rule), but the wire from NT2 pin 1 to Q8's source pins carries no fridge current in normal use; decisions 4.4 and 11 row 31 size it for NT2's 2 A at 1.0 mm (gate G5.link, checked by check_board.py). It is drawn 1.0 mm on purpose"
   },
   {
    "type": "track_dangling",
