@@ -21,3 +21,6 @@ magicmillipod_b6.kicad_pcb has NOT been regenerated: it still has the old wire. 
 Watch: the link now runs 11 mm beside FR_SW (the switched node) at 0.5 mm on the bottom layer; it carries no current, but say so if the simulation cares.
 Step 5 silkscreen: the board file already holds all 18 placement labels, the 16 signal names at J4 J5 J6 J8 J10 J11, plus and minus at the five jacks and J9's DO NOT POPULATE (stage_silk ran). Not yet looked at in a render.
 Still not drawn: V8_REG, UV_DRV, FR_DRV, FR_DRV_OUT at U7 (left for a session with KiCad: the corridor needs the real copper to judge).
+## Step 4b RUN AND CHECKED (2026-12-21, Mac, KiCad 10.0.9): duet's PGND_FR link to Q8 works.
+build.sh passes; make_power.py ran; check_board --power PASS, 1129 checks, 0 FAIL (G4 18/18, G5 9/9 with the new link), 14 not confirmed = signal wires not drawn yet; --unrouted PASS 983; reach.py: 0 of 99 nets cut off.
+DRC: 43 unexplained, all silkscreen (40 silk_overlap, 17 silk_over_copper, of which 14 explained): labels from stage_silk run over connector outlines, pads and the sound board's pin names. They were already there before duet's change. Next = fix the labels, then the four wires at U7, then BOARD_NOTES.md.
