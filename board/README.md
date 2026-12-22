@@ -15,7 +15,9 @@ Work in progress. **Nothing here is ready to order.** The firmware in the repo's
 - **Board file:** `b6/kicad/magicmillipod_b6.kicad_pcb`, fully wired, not yet approved. The thick power copper is in. Printed labels placed and checked (2026-12-21). The four control wires at the gate driver U7 are drawn and checked (2026-12-21). All signal wires are drawn and checked (2026-12-21): every connection is made, two separate rebuilds from scratch give the identical board, and every check passes (power 1150, wiring 1257, KiCad's rule check with 0 open connections and 0 schematic differences). Still to come before ordering: the factory files, the price, the case and the owner's approval. **Do not order this board yet.** The fridge light's ground wire
   (NT2 to PGND_FR) now goes to the fridge switch Q8 in `make_power.py`, checked on 2026-12-21: the power copper passes all its checks. Still to fix: printed labels that overlap. See `b6/kicad/PROGRESS.md`.
 - **Case:** `b6/case/` (tray and lid for the Mega with our board on top), checked 2026-12-21: 19 of 19 checks, 12 of 12 planted faults caught, rebuilt and rechecked by the main agent. Not printed; the Mega and the plugs are not measured yet (see `b6/case/README.md`, NOT CONFIRMED).
-- **Still to come:** factory files and price, then the owner's approval.
+- **Factory files:** `b6/kicad/fab/` (Gerbers, drills, assembly parts list and placement file for JLCPCB Economic assembly, 77 parts on the top), checked 2026-12-21: 17 of 17 checks, 29 of 29 planted faults caught, rerun by the main agent; tied to the board by its hash. Not uploaded. Part rotations are NOT CONFIRMED until JLCPCB's preview.
+- **Parts list and price:** `b6/order/` (parts_to_buy.csv, PRICE_6.md): about $786 for 6 complete boards ($131 each) with 10 bare boards, shipping and tax not included; the bare-board price is an allowance (NOT CONFIRMED).
+- **Still to come:** the owner's approval of the board and the case, then real-part checks before ordering.
 
 ## Left out of this branch
 

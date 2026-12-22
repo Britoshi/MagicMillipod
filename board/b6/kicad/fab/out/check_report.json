@@ -1,0 +1,132 @@
+{
+ "ok": true,
+ "zip": "PROJECT/b6/kicad/fab/out/magicmillipod_b6-fab.zip",
+ "board": "PROJECT/b6/kicad/magicmillipod_b6.kicad_pcb",
+ "checks": [
+  {
+   "name": "zip",
+   "ok": true,
+   "summary": "10 files: 8 Gerbers + PTH + NPTH, nothing else; 10 loose copies identical",
+   "details": []
+  },
+  {
+   "name": "formats",
+   "ok": true,
+   "summary": "8 Gerbers read (RS-274X, mm, FSLAX46Y46), 2 Excellon files read (mm, decimal); X2 file functions match the extensions",
+   "details": []
+  },
+  {
+   "name": "outline",
+   "ok": true,
+   "summary": "Edge.Cuts: one closed loop, 150.000 x 100.000 mm from (0.000, 0.000), 4 corner arcs r2.000, within 0.0005 mm of the 150 x 100 r2 shape, area 14996.6 mm2",
+   "details": []
+  },
+  {
+   "name": "board_facts",
+   "ok": true,
+   "summary": "board magicmillipod_b6.kicad_pcb: 324 drilled pads (308 PTH + 16 NPTH) = the 324 drilled pins/holes of placement.json by position (4 jack pegs from the board); 214 SMD pads; 884 vias",
+   "details": []
+  },
+  {
+   "name": "holes_npth",
+   "ok": true,
+   "summary": "16 non-plated holes (H1, H10, H11, H12, H2, H3, H4, H5, H6, H7, H8, H9, J1, J2, J3, J7; board: 16 NPTH pads; 1.6/1.7/2.7/3.2 mm), NON-PLATED as the board says; at placement.json positions within 0.01 mm",
+   "details": []
+  },
+  {
+   "name": "holes_pth",
+   "ok": true,
+   "summary": "1192 plated holes = 308 pad holes (board: 308 PTH pads) + 884 vias (board: 884); every one at its placement.json position within 0.01 mm (vias: at the board's vias) and the board's size",
+   "details": []
+  },
+  {
+   "name": "slots",
+   "ok": true,
+   "summary": "22 of 22 board slots come out as slots (22 routed G00/M15/G01/M16, 0 G85) of the board's width, length and direction",
+   "details": [
+    "J1 pin centre at (24.000, 88.000): routed slot 1.000 wide x 3.000 long along x (board 1.000 x 3.000; placement None)",
+    "J1 pin sleeve at (24.000, 94.000): routed slot 1.000 wide x 2.300 long along x (board 1.000 x 2.300; placement None)",
+    "J1 pin sleeve at (19.500, 95.000): routed slot 1.000 wide x 2.500 long along y (board 1.000 x 2.500; placement None)",
+    "J1 pin sleeve at (28.500, 95.000): routed slot 1.000 wide x 2.500 long along y (board 1.000 x 2.500; placement None)",
+    "J2 pin sleeve at (93.000, 94.000): routed slot 0.900 wide x 3.100 long along x (board 0.900 x 3.100; placement None)",
+    "J2 pin sleeve at (88.250, 94.500): routed slot 0.900 wide x 2.100 long along y (board 0.900 x 2.100; placement None)",
+    "J2 pin sleeve at (97.750, 94.500): routed slot 0.900 wide x 2.100 long along y (board 0.900 x 2.100; placement None)",
+    "J2 pin sleeve at (88.250, 89.800): routed slot 0.900 wide x 2.100 long along y (board 0.900 x 2.100; placement None)",
+    "J2 pin sleeve at (97.750, 89.800): routed slot 0.900 wide x 2.100 long along y (board 0.900 x 2.100; placement None)",
+    "J3 pin sleeve at (126.000, 94.000): routed slot 0.900 wide x 3.100 long along x (board 0.900 x 3.100; placement None)",
+    "J3 pin sleeve at (121.250, 94.500): routed slot 0.900 wide x 2.100 long along y (board 0.900 x 2.100; placement None)",
+    "J3 pin sleeve at (130.750, 94.500): routed slot 0.900 wide x 2.100 long along y (board 0.900 x 2.100; placement None)",
+    "J3 pin sleeve at (121.250, 89.800): routed slot 0.900 wide x 2.100 long along y (board 0.900 x 2.100; placement None)",
+    "J3 pin sleeve at (130.750, 89.800): routed slot 0.900 wide x 2.100 long along y (board 0.900 x 2.100; placement None)",
+    "J7 pin sleeve at (112.000, 94.000): routed slot 0.900 wide x 3.100 long along x (board 0.900 x 3.100; placement None)",
+    "J7 pin sleeve at (107.250, 94.500): routed slot 0.900 wide x 2.100 long along y (board 0.900 x 2.100; placement None)",
+    "J7 pin sleeve at (116.750, 94.500): routed slot 0.900 wide x 2.100 long along y (board 0.900 x 2.100; placement None)",
+    "J7 pin sleeve at (107.250, 89.800): routed slot 0.900 wide x 2.100 long along y (board 0.900 x 2.100; placement None)",
+    "J7 pin sleeve at (116.750, 89.800): routed slot 0.900 wide x 2.100 long along y (board 0.900 x 2.100; placement None)",
+    "J12 pin centre at (138.000, 89.100): routed slot 1.000 wide x 1.500 long along x (board 1.000 x 1.500; placement None)",
+    "J12 pin sleeve at (138.000, 94.000): routed slot 1.000 wide x 1.500 long along x (board 1.000 x 1.500; placement None)",
+    "J12 pin switch at (140.800, 91.700): routed slot 1.000 wide x 1.500 long along y (board 1.000 x 1.500; placement None)"
+   ]
+  },
+  {
+   "name": "copper_pads",
+   "ok": true,
+   "summary": "every plated hole (1192) has a pad flash centred on it on F.Cu and B.Cu covering it; smallest copper ring: F.Cu pads 0.300 (U4 VCC), F.Cu vias 0.150, B.Cu pads 0.300 (U4 VCC), B.Cu vias 0.150 (min 0.15); 210 SMD pads on F.Cu; 0 stray flashes",
+   "details": []
+  },
+  {
+   "name": "mask_openings",
+   "ok": true,
+   "summary": "every plated pad hole (308) has an opening centred on it on F.Mask and B.Mask; smallest clearance past the hole: B.Mask 0.300, F.Mask 0.300; no opening off a hole or pad; vias tented (no opening): 884 of 884",
+   "details": []
+  },
+  {
+   "name": "edge_clearance",
+   "ok": true,
+   "summary": "all copper inside the outline; nearest copper to the outline: F.Cu 0.5005 mm (pour UV_12V at (149.497, 8.084)); B.Cu 0.5005 mm (pour UV_12V at (149.497, 8.084))",
+   "details": []
+  },
+  {
+   "name": "copper_content",
+   "ok": true,
+   "summary": "F.Cu 1402 flashes, 2429 tracks/arcs, 50 regions, GND fill 31 regions 5718 mm2 (38% of the board); B.Cu 1192 flashes, 3162 tracks/arcs, 66 regions, GND fill 55 regions 4128 mm2 (28% of the board)",
+   "details": []
+  },
+  {
+   "name": "npth_clear",
+   "ok": true,
+   "summary": "no copper on either layer within each non-plated hole's clear diameter from placement.json; nearest copper to a hole centre 1.05 mm",
+   "details": []
+  },
+  {
+   "name": "origin",
+   "ok": true,
+   "summary": "every file in placement.json's frame (x right, y = -file Y, board corner at 0,0); median offset x/y in mm: Edge.Cuts corner (0.000, 0.000), PTH +0.000/+0.000, NPTH +0.000/+0.000, F.Cu +0.000/+0.000, B.Cu +0.000/+0.000, F.Mask +0.000/+0.000, B.Mask +0.000/+0.000, F.Silkscreen +0.000/+0.000, B.Silkscreen +0.000/+0.000",
+   "details": []
+  },
+  {
+   "name": "cpl",
+   "ok": true,
+   "summary": "77 CPL rows; the board has 77 top-side SMD parts to assemble; positions = middle of pads, rotations = KiCad's (NOT CONFIRMED in JLCPCB's preview)",
+   "details": []
+  },
+  {
+   "name": "bom",
+   "ok": true,
+   "summary": "25 lines, 77 parts, 204 solder joints (copper pads); LCSC numbers as decisions.md 15b",
+   "details": []
+  },
+  {
+   "name": "paste",
+   "ok": true,
+   "summary": "207 paste openings, all on pads of assembled parts; every pad of every assembled part has paste and a mask opening",
+   "details": []
+  },
+  {
+   "name": "board_hash",
+   "ok": true,
+   "summary": "zip, its 10 members, BOM and CPL are the ones made from board sha1 ef60ae059abd261a...",
+   "details": []
+  }
+ ]
+}

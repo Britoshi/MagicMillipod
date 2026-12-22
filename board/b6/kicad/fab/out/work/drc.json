@@ -1,0 +1,5010 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-21T20:28:20",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.9",
+    "schematic_parity": [],
+    "source": "magicmillipod_b6.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C19",
+                    "pos": {
+                        "x": 127.445,
+                        "y": 67.845
+                    },
+                    "uuid": "0418797c-84ad-56d5-8ccd-c376ba255c97"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C13",
+                    "pos": {
+                        "x": 113.245,
+                        "y": 11.275
+                    },
+                    "uuid": "04209c51-5405-5cfe-947d-104a14609873"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R5",
+                    "pos": {
+                        "x": 45.975,
+                        "y": 67.995
+                    },
+                    "uuid": "044a2db8-cf69-5de8-94a3-ae4e28bd6079"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R21",
+                    "pos": {
+                        "x": 53.245,
+                        "y": 26.475
+                    },
+                    "uuid": "063d224b-e73f-5063-9fb1-5bcfabcb5319"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R8",
+                    "pos": {
+                        "x": 118.725,
+                        "y": 14.245
+                    },
+                    "uuid": "0794e716-3f8f-5e64-a6d2-ebcbf9cd4efb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint H5",
+                    "pos": {
+                        "x": 3.159,
+                        "y": 33.189
+                    },
+                    "uuid": "0cf27697-1272-5d43-b36e-c8e173da7c11"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'LED_THT'",
+            "items": [
+                {
+                    "description": "Footprint LED2",
+                    "pos": {
+                        "x": 117.195,
+                        "y": 8.755
+                    },
+                    "uuid": "0d12fa09-1e13-5ef9-9282-8e2396ac31d6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R18",
+                    "pos": {
+                        "x": 76.975,
+                        "y": 76.995
+                    },
+                    "uuid": "0e433483-71b8-5eef-9ab1-12f6e5f2f3e7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R36",
+                    "pos": {
+                        "x": 53.975,
+                        "y": 29.745
+                    },
+                    "uuid": "0e557915-0501-5cb9-8fdc-a740d5a10d51"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 93.0,
+                        "y": 100.0
+                    },
+                    "uuid": "0e73ac83-ae11-5428-8f3a-e0b44a1f689d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Jumper'",
+            "items": [
+                {
+                    "description": "Footprint JP1",
+                    "pos": {
+                        "x": 49.195,
+                        "y": 28.045
+                    },
+                    "uuid": "0fc31764-c21b-5016-885f-a34d964b108b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint H8",
+                    "pos": {
+                        "x": 49.641,
+                        "y": 51.731
+                    },
+                    "uuid": "0fcadaf3-7a27-57dd-a6c6-cb18dc3ea858"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'LED_THT'",
+            "items": [
+                {
+                    "description": "Footprint LED3",
+                    "pos": {
+                        "x": 135.985,
+                        "y": 52.255
+                    },
+                    "uuid": "114e2984-a218-5c39-ab7f-12d225331533"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D9",
+                    "pos": {
+                        "x": 24.465,
+                        "y": 48.545
+                    },
+                    "uuid": "135ab48c-ff5f-5bed-ac27-7f26d771c8a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint Q5",
+                    "pos": {
+                        "x": 103.75,
+                        "y": 47.25
+                    },
+                    "uuid": "16542844-760b-556b-a4aa-858eb222e762"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'TestPoint'",
+            "items": [
+                {
+                    "description": "Footprint TP8",
+                    "pos": {
+                        "x": 106.1,
+                        "y": 30.2
+                    },
+                    "uuid": "17635a36-81cf-588a-a5ea-82ebb7d81a85"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D6",
+                    "pos": {
+                        "x": 31.545,
+                        "y": 42.965
+                    },
+                    "uuid": "18ea2401-cf65-51ce-b5e4-5fb5eb2e51a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R35",
+                    "pos": {
+                        "x": 60.725,
+                        "y": 29.745
+                    },
+                    "uuid": "19589eeb-7d1a-57e3-b00c-9c7d521e481f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C18",
+                    "pos": {
+                        "x": 102.0,
+                        "y": 42.4
+                    },
+                    "uuid": "19c107d1-3b74-5880-89e6-b61adc2700f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Button_Switch_THT'",
+            "items": [
+                {
+                    "description": "Footprint SW3",
+                    "pos": {
+                        "x": 78.395,
+                        "y": 26.395
+                    },
+                    "uuid": "1e0eac60-a76c-5d80-ba6b-eb845a413d7f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C11",
+                    "pos": {
+                        "x": 95.37,
+                        "y": 57.5
+                    },
+                    "uuid": "1e424f8c-d23f-5315-94e6-1db0abb30fde"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 8.62,
+                        "y": 32.299999
+                    },
+                    "uuid": "1f74854f-e1af-52e6-adba-a761160540d6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C2",
+                    "pos": {
+                        "x": 6.495,
+                        "y": 58.775
+                    },
+                    "uuid": "20d4c0c8-2451-5314-8943-5a78441ae2b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint Q7",
+                    "pos": {
+                        "x": 139.045,
+                        "y": 67.075
+                    },
+                    "uuid": "22887edf-19f7-534e-9033-9ce52aa11bc7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint F1",
+                    "pos": {
+                        "x": 16.594999,
+                        "y": 68.045
+                    },
+                    "uuid": "23e6f2d5-1e3d-5bfa-bc98-a4dab214d9b2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R20",
+                    "pos": {
+                        "x": 74.975,
+                        "y": 73.995
+                    },
+                    "uuid": "25c9ce5a-9b23-5833-a6aa-18b69c7ed535"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint H2",
+                    "pos": {
+                        "x": 146.0,
+                        "y": 4.0
+                    },
+                    "uuid": "29ae64f0-9fea-56df-ad18-295777645bba"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Package_TO_SOT_SMD'",
+            "items": [
+                {
+                    "description": "Footprint U8",
+                    "pos": {
+                        "x": 2.495,
+                        "y": 57.095
+                    },
+                    "uuid": "2fd58a00-6448-5f20-b759-087f21e1dc1c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R39",
+                    "pos": {
+                        "x": 116.225,
+                        "y": 16.995
+                    },
+                    "uuid": "32be275a-eab6-54a1-9fc6-8cdfb6163b5c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint H11",
+                    "pos": {
+                        "x": 77.67,
+                        "y": 23.2
+                    },
+                    "uuid": "32ca9b22-dcfe-5fb0-8860-12de8ee7144f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C35",
+                    "pos": {
+                        "x": 49.945,
+                        "y": 87.345
+                    },
+                    "uuid": "372d9d03-2d4e-54ad-8aaa-b56d5ed64919"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D13",
+                    "pos": {
+                        "x": 43.465,
+                        "y": 46.545
+                    },
+                    "uuid": "38a5d6a4-8f9b-52d3-b955-9ec34cd39e8e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_SMD'",
+            "items": [
+                {
+                    "description": "Footprint D2",
+                    "pos": {
+                        "x": 95.35,
+                        "y": 52.0
+                    },
+                    "uuid": "3a9e3da4-7269-5fb8-a56d-4e9d3b848eb8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C1",
+                    "pos": {
+                        "x": 7.095,
+                        "y": 55.945
+                    },
+                    "uuid": "3f050d70-cb86-5842-9a4c-bee2af35fb3c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C10",
+                    "pos": {
+                        "x": 41.745,
+                        "y": 68.775
+                    },
+                    "uuid": "3ffeeee2-990a-5bda-9e56-8ec81f91474f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R14",
+                    "pos": {
+                        "x": 133.995,
+                        "y": 87.475
+                    },
+                    "uuid": "4377ee5d-67be-5873-91bb-f6a96d8d3814"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Package_TO_SOT_SMD'",
+            "items": [
+                {
+                    "description": "Footprint U10",
+                    "pos": {
+                        "x": 131.095,
+                        "y": 71.245
+                    },
+                    "uuid": "43a748b5-e308-58f1-a616-267174b88810"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D4",
+                    "pos": {
+                        "x": 123.0,
+                        "y": 41.25
+                    },
+                    "uuid": "43c85235-9c3a-5291-a3f4-fd0b3b4bddce"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C26",
+                    "pos": {
+                        "x": 53.525,
+                        "y": 13.245
+                    },
+                    "uuid": "479ee1a7-668c-54b1-ba68-eb216c6ef267"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J6",
+                    "pos": {
+                        "x": 60.165,
+                        "y": 8.295
+                    },
+                    "uuid": "48df9484-bf28-525a-9e3b-3cc2ebb4101b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C32",
+                    "pos": {
+                        "x": 17.775,
+                        "y": 60.745
+                    },
+                    "uuid": "49a5b6f9-fae8-53fc-afb0-0d3f28253b5f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint H6",
+                    "pos": {
+                        "x": 49.641,
+                        "y": 33.189
+                    },
+                    "uuid": "4a834494-601f-5476-a37d-d6e5892c6d42"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_SMD'",
+            "items": [
+                {
+                    "description": "Footprint D3",
+                    "pos": {
+                        "x": 132.044999,
+                        "y": 79.445
+                    },
+                    "uuid": "4aaafe11-4651-507d-af86-e8f863f8b32e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_SMD'",
+            "items": [
+                {
+                    "description": "Footprint D18",
+                    "pos": {
+                        "x": 138.895,
+                        "y": 71.695
+                    },
+                    "uuid": "4ad3c0b5-3f96-5e8f-83e0-ced5b024857d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J9",
+                    "pos": {
+                        "x": 77.065,
+                        "y": 37.565
+                    },
+                    "uuid": "4b7fa812-5be1-533c-8123-4d7fcbf140b0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint Q6",
+                    "pos": {
+                        "x": 132.074999,
+                        "y": 65.545
+                    },
+                    "uuid": "4d207d8e-c3da-5b4c-a3fe-8db908489934"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C3",
+                    "pos": {
+                        "x": 3.495,
+                        "y": 61.525
+                    },
+                    "uuid": "4d7fa17a-b0b4-58dc-ba1c-d8dc662fac4d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R2",
+                    "pos": {
+                        "x": 3.975,
+                        "y": 68.745
+                    },
+                    "uuid": "5048c49c-6ac8-530d-a1fb-f4277e92cd44"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J16",
+                    "pos": {
+                        "x": 15.44,
+                        "y": 71.46
+                    },
+                    "uuid": "5239011f-4e16-5e3e-87a2-272d59d4685a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C23",
+                    "pos": {
+                        "x": 139.595,
+                        "y": 74.445
+                    },
+                    "uuid": "52d50c69-1f95-5b3f-8b99-3049ad22416a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R31",
+                    "pos": {
+                        "x": 17.845,
+                        "y": 43.795
+                    },
+                    "uuid": "551bcd4c-4c77-5e99-95c5-64ddfe7e2f15"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R1",
+                    "pos": {
+                        "x": 3.245,
+                        "y": 65.474999
+                    },
+                    "uuid": "57b2dde5-cc2a-5c24-aa4f-00c2af9b235b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C14",
+                    "pos": {
+                        "x": 119.525,
+                        "y": 17.495
+                    },
+                    "uuid": "583d25c6-c958-5cc4-916f-b3985436d3cb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R22",
+                    "pos": {
+                        "x": 63.245,
+                        "y": 26.475
+                    },
+                    "uuid": "589d5c66-a068-5b94-979c-7bc91873421e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R19",
+                    "pos": {
+                        "x": 70.975,
+                        "y": 73.995
+                    },
+                    "uuid": "5a48c8bc-55c5-5b23-ac84-e0fb1343f90e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint U11",
+                    "pos": {
+                        "x": 41.5,
+                        "y": 79.0
+                    },
+                    "uuid": "5f531207-0233-5730-9e4d-d9faf79a7a49"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C25",
+                    "pos": {
+                        "x": 102.5,
+                        "y": 34.2
+                    },
+                    "uuid": "600c5a6a-0a39-5dae-a2c1-07cf5aa48606"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint F4",
+                    "pos": {
+                        "x": 144.345,
+                        "y": 61.795
+                    },
+                    "uuid": "63e5a5f8-4477-5f87-a55f-5ec73f63dcc0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R37",
+                    "pos": {
+                        "x": 13.225,
+                        "y": 63.995
+                    },
+                    "uuid": "658ba7b7-39c9-5b9f-9c56-9f792a603ec8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R25",
+                    "pos": {
+                        "x": 38.505,
+                        "y": 16.295
+                    },
+                    "uuid": "67d800fc-960a-5949-adca-7e1edba1bd28"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C8",
+                    "pos": {
+                        "x": 8.6975,
+                        "y": 19.445
+                    },
+                    "uuid": "69eb1796-44fd-56fc-8af7-fc95223cb130"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D5",
+                    "pos": {
+                        "x": 37.595,
+                        "y": 39.545
+                    },
+                    "uuid": "6a6f17ad-5127-5083-9eeb-8cdfd5d75876"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint U4",
+                    "pos": {
+                        "x": 57.775,
+                        "y": 20.035
+                    },
+                    "uuid": "6b5a830f-93ed-5678-8f2c-83e9b5b99409"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C15",
+                    "pos": {
+                        "x": 114.8,
+                        "y": 34.1
+                    },
+                    "uuid": "6d50b6dc-84fb-52e7-b730-76ff72569485"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R29",
+                    "pos": {
+                        "x": 56.475,
+                        "y": 25.745
+                    },
+                    "uuid": "6daa0fde-693d-59ff-a01f-a867eb555d59"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D12",
+                    "pos": {
+                        "x": 45.465,
+                        "y": 29.045
+                    },
+                    "uuid": "6fe88db5-f054-5835-a5bd-a0dc40bb3344"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C16",
+                    "pos": {
+                        "x": 128.5,
+                        "y": 34.1
+                    },
+                    "uuid": "71674ba5-8184-56c5-82dc-419df563f9a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D15",
+                    "pos": {
+                        "x": 59.545,
+                        "y": 56.845
+                    },
+                    "uuid": "7338864a-44b1-5e18-b9c8-8034c8cbe779"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'LED_THT'",
+            "items": [
+                {
+                    "description": "Footprint LED1",
+                    "pos": {
+                        "x": 32.445,
+                        "y": 67.255
+                    },
+                    "uuid": "7421c571-fa52-5ee3-8926-2333eeae96d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R33",
+                    "pos": {
+                        "x": 16.845,
+                        "y": 35.795
+                    },
+                    "uuid": "78c322f7-7ee4-59c8-97e8-c3f8e2f72162"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R27",
+                    "pos": {
+                        "x": 49.225,
+                        "y": 42.245
+                    },
+                    "uuid": "79e29965-e4a0-53f4-92bf-9e073c48e0e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C4",
+                    "pos": {
+                        "x": 54.9425,
+                        "y": 85.4475
+                    },
+                    "uuid": "7b087bc3-9789-58e6-b31d-d3faaadfa887"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'TestPoint'",
+            "items": [
+                {
+                    "description": "Footprint TP2",
+                    "pos": {
+                        "x": 33.0476,
+                        "y": 88.045
+                    },
+                    "uuid": "7b177422-2791-5ca6-8506-75e2a7af9162"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint XF2",
+                    "pos": {
+                        "x": 89.8,
+                        "y": 79.25
+                    },
+                    "uuid": "7b7d3268-e397-5429-b150-be76c3999402"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint H4",
+                    "pos": {
+                        "x": 146.0,
+                        "y": 96.0
+                    },
+                    "uuid": "7ee66f73-680b-5c77-9c1b-fd10c5fc010e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C22",
+                    "pos": {
+                        "x": 142.7925,
+                        "y": 56.795
+                    },
+                    "uuid": "7efa0936-1f00-54b5-bb7b-902920b6a36b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C28",
+                    "pos": {
+                        "x": 44.995,
+                        "y": 25.775
+                    },
+                    "uuid": "80634f53-14b8-5e47-882a-242b59f1db84"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D10",
+                    "pos": {
+                        "x": 62.965,
+                        "y": 32.545
+                    },
+                    "uuid": "842d5bb2-697c-587d-b2bc-21610bc74b96"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint Q2",
+                    "pos": {
+                        "x": 33.795,
+                        "y": 93.575
+                    },
+                    "uuid": "870ae837-be20-5137-beed-7dcc61bccb09"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint U5",
+                    "pos": {
+                        "x": 27.795,
+                        "y": 57.955
+                    },
+                    "uuid": "8769d564-38c3-5ad2-84e2-0fe71353e0c7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R11",
+                    "pos": {
+                        "x": 133.005,
+                        "y": 8.795
+                    },
+                    "uuid": "879a1efc-c67e-51ab-94cb-b4fae816b234"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R10",
+                    "pos": {
+                        "x": 107.08,
+                        "y": 36.25
+                    },
+                    "uuid": "88f7b880-e750-53ea-87eb-f197e7ac423c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C9",
+                    "pos": {
+                        "x": 8.525,
+                        "y": 28.745
+                    },
+                    "uuid": "890ee227-146c-5193-bd98-cc10c6b06ad0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint H3",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 96.0
+                    },
+                    "uuid": "8983d595-c45e-5ecc-8679-23f2f05b1544"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_SMD'",
+            "items": [
+                {
+                    "description": "Footprint D17",
+                    "pos": {
+                        "x": 113.895,
+                        "y": 14.195
+                    },
+                    "uuid": "8a4d82d1-5278-5830-bd60-7d4c1b145368"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C27",
+                    "pos": {
+                        "x": 70.995,
+                        "y": 37.275
+                    },
+                    "uuid": "8e8530bf-85e0-5012-9de9-6b2d9e6df24c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C30",
+                    "pos": {
+                        "x": 57.275,
+                        "y": 28.995
+                    },
+                    "uuid": "906b568f-e266-5e73-8b16-d38e150da338"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C20",
+                    "pos": {
+                        "x": 131.495,
+                        "y": 74.275
+                    },
+                    "uuid": "9534df45-4486-57e8-b22b-fd6ee7c327c0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Package_SO'",
+            "items": [
+                {
+                    "description": "Footprint U7",
+                    "pos": {
+                        "x": 97.6,
+                        "y": 35.0
+                    },
+                    "uuid": "99175a30-c048-59ea-8a5d-f80b14077fad"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'TestPoint'",
+            "items": [
+                {
+                    "description": "Footprint TP11",
+                    "pos": {
+                        "x": 112.0,
+                        "y": 62.0
+                    },
+                    "uuid": "998d2fa1-0b74-5f3c-87ef-4a49de5ebb20"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C7",
+                    "pos": {
+                        "x": 27.7925,
+                        "y": 66.0425
+                    },
+                    "uuid": "99c49b5c-c22e-5eee-a028-71e0dd877608"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J10",
+                    "pos": {
+                        "x": 71.425,
+                        "y": 60.895
+                    },
+                    "uuid": "9bc657e6-72ab-5b13-88e2-af5e76d32097"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D8",
+                    "pos": {
+                        "x": 145.395,
+                        "y": 72.395
+                    },
+                    "uuid": "9cc37720-8914-5892-9f16-83f5827316ed"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R15",
+                    "pos": {
+                        "x": 132.975,
+                        "y": 84.495
+                    },
+                    "uuid": "9cd13699-2ec6-5ff5-b355-f2b2dae762fe"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R13",
+                    "pos": {
+                        "x": 130.475,
+                        "y": 55.995
+                    },
+                    "uuid": "9eb804b5-95ea-568c-b165-13f5fbfd5beb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint U6",
+                    "pos": {
+                        "x": 59.415,
+                        "y": 37.275
+                    },
+                    "uuid": "a02134b8-c93d-5275-a63f-db3d30dde8a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R32",
+                    "pos": {
+                        "x": 22.845,
+                        "y": 26.295
+                    },
+                    "uuid": "a65a7761-d557-5eac-962e-8b8552b1afc3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 24.0,
+                        "y": 100.0
+                    },
+                    "uuid": "a6dcd92e-197e-5a7a-a216-74a9e61a9402"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R40",
+                    "pos": {
+                        "x": 133.245,
+                        "y": 59.975
+                    },
+                    "uuid": "a79239c8-5417-55db-af4b-1de504c4b60f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R7",
+                    "pos": {
+                        "x": 113.475,
+                        "y": 8.495
+                    },
+                    "uuid": "a8dee40c-8fc0-512c-883a-089c94e83ec7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C17",
+                    "pos": {
+                        "x": 130.4,
+                        "y": 17.7
+                    },
+                    "uuid": "ab9992f2-d9ff-59af-9f93-ba23b5fbbb75"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'TestPoint'",
+            "items": [
+                {
+                    "description": "Footprint TP4",
+                    "pos": {
+                        "x": 16.0476,
+                        "y": 87.7924
+                    },
+                    "uuid": "acd79491-2ad1-57bc-95e4-fafb995b1b56"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J14",
+                    "pos": {
+                        "x": 33.22,
+                        "y": 23.2
+                    },
+                    "uuid": "acf5c30f-0d0e-5899-a111-cef3a16777b2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint Q3",
+                    "pos": {
+                        "x": 104.5,
+                        "y": 3.6
+                    },
+                    "uuid": "ae980b2d-4bf2-5b10-852b-c3dfe3600361"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint H12",
+                    "pos": {
+                        "x": 84.02,
+                        "y": 71.46
+                    },
+                    "uuid": "b064e8a7-5768-5e35-8d09-0c95d2abf8b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'TestPoint'",
+            "items": [
+                {
+                    "description": "Footprint TP1",
+                    "pos": {
+                        "x": 22.7976,
+                        "y": 66.0424
+                    },
+                    "uuid": "b06923f1-8909-5b99-a84d-85220400c3c7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'NetTie'",
+            "items": [
+                {
+                    "description": "Footprint NT1",
+                    "pos": {
+                        "x": 99.4,
+                        "y": 39.15
+                    },
+                    "uuid": "b1104dbb-4229-56de-932e-97ef9a08fcb9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 46.235,
+                        "y": 63.295
+                    },
+                    "uuid": "b18022f4-d722-5967-a8b2-87a28eb27b35"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J15",
+                    "pos": {
+                        "x": 56.08,
+                        "y": 23.2
+                    },
+                    "uuid": "b386c7a0-02a0-56b7-972d-5b73340ddc33"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint Q8",
+                    "pos": {
+                        "x": 138.545,
+                        "y": 81.075
+                    },
+                    "uuid": "b38c38c7-9a21-5eb1-9e77-5ec75f2e3c58"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_SMD'",
+            "items": [
+                {
+                    "description": "Footprint D16",
+                    "pos": {
+                        "x": 8.145,
+                        "y": 64.194999
+                    },
+                    "uuid": "b3eff1ae-2476-52f1-ab8d-14cbcd8f66c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R24",
+                    "pos": {
+                        "x": 38.505,
+                        "y": 12.295
+                    },
+                    "uuid": "b4fb07b8-319a-575a-84a8-535e06a49a39"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D14",
+                    "pos": {
+                        "x": 70.545,
+                        "y": 40.095
+                    },
+                    "uuid": "b588d787-cd2b-566e-b7f4-63b76a6451ae"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'TestPoint'",
+            "items": [
+                {
+                    "description": "Footprint TP9",
+                    "pos": {
+                        "x": 136.7924,
+                        "y": 86.0476
+                    },
+                    "uuid": "b6c0287b-d885-5d36-9552-3cfa60588e08"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C12",
+                    "pos": {
+                        "x": 107.495,
+                        "y": 14.525
+                    },
+                    "uuid": "b7797832-985b-55a1-9bc0-9863c1aa911f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C34",
+                    "pos": {
+                        "x": 54.0425,
+                        "y": 76.5425
+                    },
+                    "uuid": "b87270a1-1c83-57a5-8fea-97bce12dd5b2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R26",
+                    "pos": {
+                        "x": 38.505,
+                        "y": 20.045
+                    },
+                    "uuid": "b8b3b810-26f5-5b29-a918-7ecd76608c85"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J12",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 100.0
+                    },
+                    "uuid": "b936bc9a-3828-5768-bf1b-be8dca2ff4de"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R4",
+                    "pos": {
+                        "x": 44.245,
+                        "y": 92.225
+                    },
+                    "uuid": "bbd42790-040a-5247-9177-39f3ebd8bc2f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'TestPoint'",
+            "items": [
+                {
+                    "description": "Footprint TP10",
+                    "pos": {
+                        "x": 3.2924,
+                        "y": 88.0476
+                    },
+                    "uuid": "bd9432a3-0cb3-5d9b-b037-6c2ed9128f4d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint H10",
+                    "pos": {
+                        "x": 53.54,
+                        "y": 38.44
+                    },
+                    "uuid": "bd96e3b1-035b-57dd-bf70-4743010d1dee"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J18",
+                    "pos": {
+                        "x": 61.16,
+                        "y": 71.46
+                    },
+                    "uuid": "bf7d1002-b755-5060-9fdb-9ca82891688d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R34",
+                    "pos": {
+                        "x": 17.845,
+                        "y": 39.795
+                    },
+                    "uuid": "c1128b95-8603-56c0-9cb5-898eae777897"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_THT'",
+            "items": [
+                {
+                    "description": "Footprint R42",
+                    "pos": {
+                        "x": 46.845,
+                        "y": 92.545
+                    },
+                    "uuid": "c1a071fd-5b31-5baa-9e2a-a7964516bbe9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C29",
+                    "pos": {
+                        "x": 40.495,
+                        "y": 25.775
+                    },
+                    "uuid": "c41af7aa-7e40-5807-8e3f-8198ec91a9c3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'NetTie'",
+            "items": [
+                {
+                    "description": "Footprint NT2",
+                    "pos": {
+                        "x": 94.7,
+                        "y": 41.2
+                    },
+                    "uuid": "c700c83f-f407-5879-a312-a0d91218eb34"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D11",
+                    "pos": {
+                        "x": 44.965,
+                        "y": 35.545
+                    },
+                    "uuid": "c862137a-b883-58d8-b811-880815202e0d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint SW2",
+                    "pos": {
+                        "x": 42.315,
+                        "y": 20.305
+                    },
+                    "uuid": "c8b039ca-2475-51eb-ad84-d1703b7ff9ba"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J13",
+                    "pos": {
+                        "x": 6.3,
+                        "y": 23.2
+                    },
+                    "uuid": "c8fa4c7b-1578-5fc9-8e2e-14ec99ce53a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 45.915,
+                        "y": 8.295
+                    },
+                    "uuid": "ccab33a9-5f20-5026-883d-742612132977"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R3",
+                    "pos": {
+                        "x": 40.975,
+                        "y": 91.995
+                    },
+                    "uuid": "ce6da29e-b491-5c2b-99a2-a814c53a34cf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R16",
+                    "pos": {
+                        "x": 134.825,
+                        "y": 56.175
+                    },
+                    "uuid": "ce9c9a73-bf42-57dc-9702-827397991ddd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R23",
+                    "pos": {
+                        "x": 53.745,
+                        "y": 17.475
+                    },
+                    "uuid": "d2313baf-5164-563d-b4de-aafee82f2e83"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint Q1",
+                    "pos": {
+                        "x": 10.295,
+                        "y": 90.075
+                    },
+                    "uuid": "d3cb3f65-89c4-52a4-a40b-951530e903c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R6",
+                    "pos": {
+                        "x": 109.225,
+                        "y": 8.495
+                    },
+                    "uuid": "d3d2e4ea-58e7-5dfd-8d92-e146cb2964e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Button_Switch_THT'",
+            "items": [
+                {
+                    "description": "Footprint SW1",
+                    "pos": {
+                        "x": 13.895,
+                        "y": 18.895
+                    },
+                    "uuid": "d3de7acf-295e-5ea8-8863-990b7a4c053e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C31",
+                    "pos": {
+                        "x": 60.275,
+                        "y": 26.495
+                    },
+                    "uuid": "d58c2f0b-567d-521b-b4c8-073826025c70"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 126.0,
+                        "y": 100.0
+                    },
+                    "uuid": "d71cd59e-a4dc-57ad-947f-435062fe6794"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_THT'",
+            "items": [
+                {
+                    "description": "Footprint D7",
+                    "pos": {
+                        "x": 36.645,
+                        "y": 88.145
+                    },
+                    "uuid": "d7a2d3f5-0681-500f-8be2-6ff88c3a9119"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C33",
+                    "pos": {
+                        "x": 130.245,
+                        "y": 58.275
+                    },
+                    "uuid": "da151fc5-f951-57fd-9eb6-b50a70fecbc5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C6",
+                    "pos": {
+                        "x": 37.545,
+                        "y": 58.7962
+                    },
+                    "uuid": "db612fbc-4f5a-51d5-aaba-59bf5d965480"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J7",
+                    "pos": {
+                        "x": 112.0,
+                        "y": 100.0
+                    },
+                    "uuid": "dc3351f0-ef85-5496-bacf-94cad9848900"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'TestPoint'",
+            "items": [
+                {
+                    "description": "Footprint TP6",
+                    "pos": {
+                        "x": 130.0,
+                        "y": 44.0
+                    },
+                    "uuid": "dc89ba9e-0ddc-5de4-8031-68207c896064"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C21",
+                    "pos": {
+                        "x": 135.025,
+                        "y": 73.745
+                    },
+                    "uuid": "df2ae909-0770-5428-b26e-7248b109cd48"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R28",
+                    "pos": {
+                        "x": 55.475,
+                        "y": 47.495
+                    },
+                    "uuid": "df4cee52-7ca8-51bb-8c77-3c5bc04da895"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R30",
+                    "pos": {
+                        "x": 54.975,
+                        "y": 52.745
+                    },
+                    "uuid": "e200eed9-5793-5b8c-8f94-578e10be6d54"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint H9",
+                    "pos": {
+                        "x": 53.54,
+                        "y": 66.379999
+                    },
+                    "uuid": "e32ff06a-b859-5020-a271-a458b58b3dba"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J11",
+                    "pos": {
+                        "x": 70.605,
+                        "y": 8.295
+                    },
+                    "uuid": "e385d461-5b05-541c-8a94-d7271cd50967"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'TestPoint'",
+            "items": [
+                {
+                    "description": "Footprint TP3",
+                    "pos": {
+                        "x": 38.5476,
+                        "y": 65.2924
+                    },
+                    "uuid": "e4930f03-bbe9-56bc-ad52-f836e3a0818a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R38",
+                    "pos": {
+                        "x": 17.225,
+                        "y": 63.995
+                    },
+                    "uuid": "e6d01a90-ce78-56d0-b72d-b2d9679e70cc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R41",
+                    "pos": {
+                        "x": 127.245,
+                        "y": 61.475
+                    },
+                    "uuid": "e7d058e5-47b4-5250-8caa-caed8a04f17d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R17",
+                    "pos": {
+                        "x": 72.975,
+                        "y": 76.495
+                    },
+                    "uuid": "e8d67e09-192a-547a-8b3e-2d9e37bfca3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C5",
+                    "pos": {
+                        "x": 52.0425,
+                        "y": 59.7925
+                    },
+                    "uuid": "e9bc19e6-6b7a-52dd-a9b6-27be3ecd8f05"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Diode_SMD'",
+            "items": [
+                {
+                    "description": "Footprint D1",
+                    "pos": {
+                        "x": 12.445,
+                        "y": 60.045
+                    },
+                    "uuid": "e9bf0d57-f4eb-5846-b709-69ca01d07291"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C24",
+                    "pos": {
+                        "x": 104.75,
+                        "y": 34.15
+                    },
+                    "uuid": "eb47b950-3176-55d7-943b-8ff454c73679"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint Q4",
+                    "pos": {
+                        "x": 137.6,
+                        "y": 8.5
+                    },
+                    "uuid": "ebfd32ff-9b08-5db8-af64-02fbc1c6eb0b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J8",
+                    "pos": {
+                        "x": 11.495,
+                        "y": 2.895
+                    },
+                    "uuid": "f050c3a3-0869-583c-81cf-6afabd7d1fa0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'TestPoint'",
+            "items": [
+                {
+                    "description": "Footprint TP7",
+                    "pos": {
+                        "x": 144.5476,
+                        "y": 67.0424
+                    },
+                    "uuid": "f0e47946-c68b-58dc-966d-b33870bd1671"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R12",
+                    "pos": {
+                        "x": 130.225,
+                        "y": 60.745
+                    },
+                    "uuid": "f149ce8f-274f-57f4-978d-de9fb853cbd4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R9",
+                    "pos": {
+                        "x": 103.85,
+                        "y": 38.9
+                    },
+                    "uuid": "f159eb1c-8602-5cf2-a81d-27c90bf2a4c9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J4",
+                    "pos": {
+                        "x": 31.725,
+                        "y": 8.295
+                    },
+                    "uuid": "f1bc5597-b684-5070-9200-6ffa5d705896"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'TestPoint'",
+            "items": [
+                {
+                    "description": "Footprint TP5",
+                    "pos": {
+                        "x": 16.0476,
+                        "y": 91.7924
+                    },
+                    "uuid": "f448455f-62ac-545d-ba0f-181dcf8e4ff6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J19",
+                    "pos": {
+                        "x": 81.48,
+                        "y": 23.2
+                    },
+                    "uuid": "f44a067d-d133-5e19-b6c3-5a85473d86d8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Button_Switch_THT'",
+            "items": [
+                {
+                    "description": "Footprint SW4",
+                    "pos": {
+                        "x": 70.395,
+                        "y": 26.395
+                    },
+                    "uuid": "f45d8ac7-92f5-5a1f-97e2-1b0d8a6fdc88"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint H1",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 4.0
+                    },
+                    "uuid": "f4bcf9cb-f20b-5288-b4db-306546c08bcb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint H7",
+                    "pos": {
+                        "x": 3.159,
+                        "y": 51.731
+                    },
+                    "uuid": "f668d85b-613d-5d34-a266-19bf1f7354ce"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint F3",
+                    "pos": {
+                        "x": 127.545,
+                        "y": 82.095
+                    },
+                    "uuid": "f6cb51eb-658a-5e94-ac7a-885cbb051ccf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'MagicMillipod'",
+            "items": [
+                {
+                    "description": "Footprint J17",
+                    "pos": {
+                        "x": 38.3,
+                        "y": 71.46
+                    },
+                    "uuid": "fa22554a-c9cc-56be-8a1f-7542028e90c0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Package_TO_SOT_SMD'",
+            "items": [
+                {
+                    "description": "Footprint U9",
+                    "pos": {
+                        "x": 109.0,
+                        "y": 11.5
+                    },
+                    "uuid": "fb9f0316-9f42-5deb-b59b-cba570416fe6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 128.55,
+                        "y": 70.35
+                    },
+                    "uuid": "0e619d3c-1e10-5794-812a-286315cd9cef"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.5657 mm",
+                    "pos": {
+                        "x": 131.449999,
+                        "y": 72.25
+                    },
+                    "uuid": "137b79dc-af01-5e97-a1a7-d632a87e4f9e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.4950 mm",
+                    "pos": {
+                        "x": 130.75,
+                        "y": 62.1
+                    },
+                    "uuid": "1c8bad40-0f7f-5e66-81dc-b26466345661"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.1000 mm",
+                    "pos": {
+                        "x": 128.65,
+                        "y": 70.35
+                    },
+                    "uuid": "1d3d9476-40ed-5c94-a37e-7008a8215646"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.7500 mm",
+                    "pos": {
+                        "x": 130.75,
+                        "y": 61.35
+                    },
+                    "uuid": "224c69a0-d9bf-5ab4-b10d-5effe5c2b806"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 130.9,
+                        "y": 70.5
+                    },
+                    "uuid": "468cab1f-d5e8-5a60-b480-f47fa181ebb9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.2500 mm",
+                    "pos": {
+                        "x": 131.699999,
+                        "y": 72.25
+                    },
+                    "uuid": "5919db1e-6090-5734-a62a-acfd5d45e772"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 132.15,
+                        "y": 72.5
+                    },
+                    "uuid": "6d9376d7-1f88-592f-a779-b8d9163245ca"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 1.2000 mm",
+                    "pos": {
+                        "x": 131.05,
+                        "y": 71.85
+                    },
+                    "uuid": "8a677cc0-b60a-5fa6-ad63-ae6b2ba0d7eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.2121 mm",
+                    "pos": {
+                        "x": 130.85,
+                        "y": 70.5
+                    },
+                    "uuid": "8dbb88a8-615d-59af-bb62-b3d61daceda3"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 130.55,
+                        "y": 70.3
+                    },
+                    "uuid": "915036a9-7c04-5059-890e-e23198738b60"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.1000 mm",
+                    "pos": {
+                        "x": 130.699999,
+                        "y": 70.35
+                    },
+                    "uuid": "9173cd75-8f7f-55db-8d05-56fe1ee66d61"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 1.3500 mm",
+                    "pos": {
+                        "x": 132.15,
+                        "y": 76.2
+                    },
+                    "uuid": "99b929ef-0a13-5fe7-a2d2-2963861c59ee"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.7500 mm",
+                    "pos": {
+                        "x": 129.449999,
+                        "y": 70.3
+                    },
+                    "uuid": "a07eda8b-1dde-5e4e-a105-832b14d645e1"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 132.199999,
+                        "y": 72.7
+                    },
+                    "uuid": "ad682370-f93c-53a5-898b-299030cf7a37"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.1500 mm",
+                    "pos": {
+                        "x": 132.1,
+                        "y": 72.45
+                    },
+                    "uuid": "b1d9d840-613a-5095-aab4-ec853bc7458a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 130.6,
+                        "y": 70.35
+                    },
+                    "uuid": "b802b1c7-0e1c-5288-9b5e-99e64aeb1b97"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 130.8,
+                        "y": 61.3
+                    },
+                    "uuid": "be82272a-0760-5ff1-8b21-0e576c9a39a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.1500 mm",
+                    "pos": {
+                        "x": 132.15,
+                        "y": 72.65
+                    },
+                    "uuid": "c41fd87e-2034-590b-a86c-38063ec28f74"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 1.0000 mm",
+                    "pos": {
+                        "x": 132.199999,
+                        "y": 73.7
+                    },
+                    "uuid": "c68b326e-675e-564e-9827-c00687c0f591"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.2121 mm",
+                    "pos": {
+                        "x": 131.05,
+                        "y": 70.65
+                    },
+                    "uuid": "d54bde0a-3ef2-5080-98c8-13915cf30e6e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 128.699999,
+                        "y": 70.3
+                    },
+                    "uuid": "f384eeaf-2d34-50f5-b192-5cc6b07405e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_IN_F] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 128.5,
+                        "y": 70.3
+                    },
+                    "uuid": "639eb2e6-bc2c-5999-b7a4-287b2211b870"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 129.0,
+                        "y": 72.55
+                    },
+                    "uuid": "061139f3-c7f9-5a62-88ab-12de4358dafb"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.1414 mm",
+                    "pos": {
+                        "x": 127.95,
+                        "y": 70.7
+                    },
+                    "uuid": "07e3a41d-89ba-5a68-bef1-6fbf7f42662d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 1.5000 mm",
+                    "pos": {
+                        "x": 128.949999,
+                        "y": 72.5
+                    },
+                    "uuid": "090403f2-49d5-54c1-b18d-ef4522253233"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 1.5000 mm",
+                    "pos": {
+                        "x": 128.9,
+                        "y": 58.85
+                    },
+                    "uuid": "0f2553a5-ac76-55b5-892d-3a595ec89b87"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 126.3,
+                        "y": 60.0
+                    },
+                    "uuid": "0f646fbc-d474-50b0-81ee-44f730db5283"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 127.85,
+                        "y": 70.5
+                    },
+                    "uuid": "12918a4f-7263-5526-b3e1-ff464c09a6df"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.1000 mm",
+                    "pos": {
+                        "x": 126.25,
+                        "y": 66.9
+                    },
+                    "uuid": "161889d1-6cb2-5497-8178-f3e9430ce925"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 1.2021 mm",
+                    "pos": {
+                        "x": 131.05,
+                        "y": 56.55
+                    },
+                    "uuid": "174b28ac-48a3-5e5c-b72e-14647a5e8bcb"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 1.2000 mm",
+                    "pos": {
+                        "x": 126.2,
+                        "y": 60.15
+                    },
+                    "uuid": "2e8afd99-078b-5334-b10c-8fbf1fe48bd8"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 128.949999,
+                        "y": 58.8
+                    },
+                    "uuid": "3217ae11-8a32-55a2-af60-3dca6e82b17a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 127.95,
+                        "y": 70.75
+                    },
+                    "uuid": "337c8bf6-f041-5c04-ba92-57a19917b829"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.4950 mm",
+                    "pos": {
+                        "x": 130.15,
+                        "y": 57.4
+                    },
+                    "uuid": "35dc8132-b296-507a-a315-f5c53710fae3"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 134.45,
+                        "y": 74.4
+                    },
+                    "uuid": "42fc37ea-b412-5d58-95e7-507632ddda18"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 126.25,
+                        "y": 60.1
+                    },
+                    "uuid": "4593057c-2dae-537a-ad44-2656bbbfc04b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 5.1500 mm",
+                    "pos": {
+                        "x": 141.9,
+                        "y": 51.5
+                    },
+                    "uuid": "471c874b-681b-57df-ba32-986d9bde4311"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 129.0,
+                        "y": 72.6
+                    },
+                    "uuid": "4ce7a321-5d4f-5ac7-a711-83c4852503ec"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 1.4000 mm",
+                    "pos": {
+                        "x": 126.75,
+                        "y": 67.5
+                    },
+                    "uuid": "52512c53-7906-5484-9ddb-fb2dd1c26699"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 1.0607 mm",
+                    "pos": {
+                        "x": 135.25,
+                        "y": 53.0
+                    },
+                    "uuid": "5b86ad0c-f81c-5016-9e35-b07ca37d46b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 126.8,
+                        "y": 61.95
+                    },
+                    "uuid": "5f1f8604-3b7c-5860-8375-956e262121d4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.1500 mm",
+                    "pos": {
+                        "x": 129.8,
+                        "y": 57.75
+                    },
+                    "uuid": "6833b8d3-6dbf-5124-a407-a125b64d0d92"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.1500 mm",
+                    "pos": {
+                        "x": 128.3,
+                        "y": 70.95
+                    },
+                    "uuid": "763b9e8e-bad4-5ada-8ec6-679f22e99aab"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 2.1000 mm",
+                    "pos": {
+                        "x": 137.7,
+                        "y": 74.4
+                    },
+                    "uuid": "8508585d-3ea4-5022-9c9c-625ad733c2ae"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.6364 mm",
+                    "pos": {
+                        "x": 133.449999,
+                        "y": 53.75
+                    },
+                    "uuid": "88f7f8ac-d250-56b8-9a09-3cb312156d39"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.8485 mm",
+                    "pos": {
+                        "x": 126.2,
+                        "y": 61.35
+                    },
+                    "uuid": "894f394f-552b-5b74-8180-b32df0847357"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 129.35,
+                        "y": 70.95
+                    },
+                    "uuid": "8e103065-2082-5d23-ba1c-9e1c5f044333"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 128.35,
+                        "y": 71.0
+                    },
+                    "uuid": "a1156319-4b71-58e3-b1da-33476e1ff32c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 141.95,
+                        "y": 51.55
+                    },
+                    "uuid": "a1465816-d717-5561-8998-2af3826892b5"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.6000 mm",
+                    "pos": {
+                        "x": 134.4,
+                        "y": 74.35
+                    },
+                    "uuid": "a8d987eb-f3f3-5141-8c2d-4eb098e39033"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.7071 mm",
+                    "pos": {
+                        "x": 126.7,
+                        "y": 62.75
+                    },
+                    "uuid": "aad92775-a119-5f1f-a179-12e8fd72f454"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.1000 mm",
+                    "pos": {
+                        "x": 127.85,
+                        "y": 70.6
+                    },
+                    "uuid": "ae6804db-ddb9-51c6-a48d-0bdd05e4003b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 1.0500 mm",
+                    "pos": {
+                        "x": 134.5,
+                        "y": 53.75
+                    },
+                    "uuid": "aeb3c1ee-7556-54c4-b467-23bee37cbf70"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 133.0,
+                        "y": 54.2
+                    },
+                    "uuid": "bb9afd1e-cef7-5cae-b0cd-09f419cdeaf2"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.7071 mm",
+                    "pos": {
+                        "x": 126.25,
+                        "y": 67.0
+                    },
+                    "uuid": "be2267bc-74f7-5274-b7f3-199a09bf3496"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 126.2,
+                        "y": 66.849999
+                    },
+                    "uuid": "c06073cc-9c6c-51ef-a977-c3e5a3ad1032"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 1.5556 mm",
+                    "pos": {
+                        "x": 127.4,
+                        "y": 58.85
+                    },
+                    "uuid": "c1b63e0c-8a9a-523d-860d-fdebbfd32fd5"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 1.7678 mm",
+                    "pos": {
+                        "x": 133.0,
+                        "y": 54.25
+                    },
+                    "uuid": "c76dbcdc-c2f8-5574-8877-5129121a69b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.9500 mm",
+                    "pos": {
+                        "x": 129.3,
+                        "y": 71.0
+                    },
+                    "uuid": "cc64e4ab-fbb1-50ad-9bd9-c0c5c83a45a3"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.2828 mm",
+                    "pos": {
+                        "x": 128.15,
+                        "y": 70.95
+                    },
+                    "uuid": "cd673605-5260-5752-b5a0-c012ddb08fe5"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 126.75,
+                        "y": 62.75
+                    },
+                    "uuid": "cf10fbd1-9504-5fe1-b129-f4e2fce51703"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 130.199999,
+                        "y": 57.4
+                    },
+                    "uuid": "d410810f-5608-535a-a9a3-82cd6d8401e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 1.8000 mm",
+                    "pos": {
+                        "x": 120.4,
+                        "y": 93.05
+                    },
+                    "uuid": "d679dc95-a281-58c6-a4b4-0a06dd391559"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.7000 mm",
+                    "pos": {
+                        "x": 127.8,
+                        "y": 70.45
+                    },
+                    "uuid": "d9d429cc-903e-50ff-b2b5-4d04db18cdbb"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.9899 mm",
+                    "pos": {
+                        "x": 129.699999,
+                        "y": 73.3
+                    },
+                    "uuid": "e8b595f3-d44a-5dbd-95dd-a7362e576424"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 3.6000 mm",
+                    "pos": {
+                        "x": 126.2,
+                        "y": 63.25
+                    },
+                    "uuid": "ea2f7842-72e9-550f-a773-320197ff9045"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 126.3,
+                        "y": 59.95
+                    },
+                    "uuid": "ef7f5d9e-46c9-5fc1-829b-cfd9b7a5b3f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.1000 mm",
+                    "pos": {
+                        "x": 129.449999,
+                        "y": 70.95
+                    },
+                    "uuid": "f5f7aed7-9d47-5d9f-8de5-fa0bbaa12b27"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on F.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 126.25,
+                        "y": 60.05
+                    },
+                    "uuid": "fd253225-ef56-514b-923d-c9a6569a524e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 1.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 16.3500 mm",
+                    "pos": {
+                        "x": 132.8,
+                        "y": 98.95
+                    },
+                    "uuid": "0d83e8ec-48f2-50e9-bcb7-c49520b40c2d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 4.2000 mm",
+                    "pos": {
+                        "x": 122.1,
+                        "y": 89.85
+                    },
+                    "uuid": "10b9d53e-4da7-5de4-860b-ec73122ec6cd"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 2.5456 mm",
+                    "pos": {
+                        "x": 128.949999,
+                        "y": 76.15
+                    },
+                    "uuid": "1354b64a-8670-5447-acbe-2e9815acc15e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 1.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 0.4950 mm",
+                    "pos": {
+                        "x": 87.9,
+                        "y": 77.0
+                    },
+                    "uuid": "17b11e66-f867-56b4-a19a-5dc869da6255"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 5.9000 mm",
+                    "pos": {
+                        "x": 128.8,
+                        "y": 87.55
+                    },
+                    "uuid": "1e199588-806c-5d16-b6db-13560daca8ab"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 0.9192 mm",
+                    "pos": {
+                        "x": 127.05,
+                        "y": 89.55
+                    },
+                    "uuid": "208be53a-6f74-5e3a-9e5b-c1e104bdcbdd"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 0.1000 mm",
+                    "pos": {
+                        "x": 126.8,
+                        "y": 89.65
+                    },
+                    "uuid": "267027a0-4383-56d2-ba54-12609a00b0de"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 1.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 4.1500 mm",
+                    "pos": {
+                        "x": 87.55,
+                        "y": 77.35
+                    },
+                    "uuid": "27ccbbdb-054c-53a5-95e9-c31fa4dc3a52"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 5.3500 mm",
+                    "pos": {
+                        "x": 128.949999,
+                        "y": 81.5
+                    },
+                    "uuid": "2a872ac6-f603-58af-9050-69ff81ed31be"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 0.3000 mm",
+                    "pos": {
+                        "x": 129.1,
+                        "y": 87.55
+                    },
+                    "uuid": "2d49c00e-00a7-5d3f-9639-ee1f8a60c293"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 1.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 1.5556 mm",
+                    "pos": {
+                        "x": 94.55,
+                        "y": 56.0
+                    },
+                    "uuid": "32cde9b1-e68d-562a-81e5-ace96e3d91e0"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 0.1414 mm",
+                    "pos": {
+                        "x": 126.9,
+                        "y": 89.65
+                    },
+                    "uuid": "3690b423-b4d1-5be3-8e17-ce2d717a87d9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 3.0500 mm",
+                    "pos": {
+                        "x": 133.8,
+                        "y": 74.35
+                    },
+                    "uuid": "3ecb43ae-3fa8-59c7-85d2-bcb1a7a7bdf8"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 1.1314 mm",
+                    "pos": {
+                        "x": 129.9,
+                        "y": 88.35
+                    },
+                    "uuid": "50732174-b476-5d3f-8758-e7f6358c5312"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 1.4849 mm",
+                    "pos": {
+                        "x": 127.7,
+                        "y": 88.7
+                    },
+                    "uuid": "52cade1e-0029-5e51-8c91-461d1e0d8dad"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 1.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 11.4000 mm",
+                    "pos": {
+                        "x": 94.55,
+                        "y": 44.6
+                    },
+                    "uuid": "5c222855-dfc3-5b8c-9ff8-14247ffee365"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 0.1414 mm",
+                    "pos": {
+                        "x": 126.7,
+                        "y": 89.75
+                    },
+                    "uuid": "81b1bf57-3486-5ff9-809f-023b677df488"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 1.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 14.7000 mm",
+                    "pos": {
+                        "x": 96.45,
+                        "y": 61.6
+                    },
+                    "uuid": "89857a28-90a8-571d-890b-6eb9ae3b04f5"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 1.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 7.8500 mm",
+                    "pos": {
+                        "x": 95.75,
+                        "y": 77.0
+                    },
+                    "uuid": "8cfeb597-ad1f-59ad-b7f5-c69e350c05d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 0.1500 mm",
+                    "pos": {
+                        "x": 126.55,
+                        "y": 89.75
+                    },
+                    "uuid": "92eaaf9e-f10a-5ee0-899f-531bd9c734b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 1.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 47.2000 mm",
+                    "pos": {
+                        "x": 85.6,
+                        "y": 98.95
+                    },
+                    "uuid": "9911aa29-f686-5156-b2a1-bb97a112741f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 0.2000 mm",
+                    "pos": {
+                        "x": 127.7,
+                        "y": 88.9
+                    },
+                    "uuid": "a024a23a-4ab8-59ed-bfd1-c6409bf45ff0"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 0.2121 mm",
+                    "pos": {
+                        "x": 128.8,
+                        "y": 81.65
+                    },
+                    "uuid": "a37cd2ff-b5c9-59e7-bfc2-733b0b3deb8f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 128.75,
+                        "y": 87.6
+                    },
+                    "uuid": "a86d79e4-fb86-5568-90b2-72f45e29a237"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 1.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 3.7000 mm",
+                    "pos": {
+                        "x": 95.65,
+                        "y": 57.1
+                    },
+                    "uuid": "aa87d95c-ee2b-5abd-835d-275dab8d9dbf"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 1.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 0.9899 mm",
+                    "pos": {
+                        "x": 96.45,
+                        "y": 76.3
+                    },
+                    "uuid": "ab98b59e-ef37-56e8-b2fa-04b577bdacb0"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 1.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 2.7577 mm",
+                    "pos": {
+                        "x": 87.55,
+                        "y": 81.5
+                    },
+                    "uuid": "b117fac4-1b76-5460-9897-3b7ebd74630f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 1.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 1.1314 mm",
+                    "pos": {
+                        "x": 95.65,
+                        "y": 60.8
+                    },
+                    "uuid": "b97ad3d6-089c-5086-a9e0-facddf86cc76"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 126.5,
+                        "y": 89.8
+                    },
+                    "uuid": "b99756fe-b2c4-5f98-b2f7-fb58ec0ba29f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 1.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 15.5000 mm",
+                    "pos": {
+                        "x": 85.6,
+                        "y": 83.45
+                    },
+                    "uuid": "bf7dd445-c46f-51cf-9f65-b3569d54da57"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 1.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 2.2627 mm",
+                    "pos": {
+                        "x": 132.8,
+                        "y": 82.6
+                    },
+                    "uuid": "c56af3c4-75df-54c9-8cd1-a8fdaed86df0"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 127.0,
+                        "y": 89.55
+                    },
+                    "uuid": "c797ab0c-5648-57c7-aac8-f799a693a3a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 1.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 1.5000 mm",
+                    "pos": {
+                        "x": 134.4,
+                        "y": 81.0
+                    },
+                    "uuid": "cd7b99fe-9c08-5607-bbe8-22885a8b98e6"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 1.4849 mm",
+                    "pos": {
+                        "x": 130.75,
+                        "y": 74.35
+                    },
+                    "uuid": "cfd47023-6b8c-537c-857e-abda2247568e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 126.3,
+                        "y": 89.85
+                    },
+                    "uuid": "d3cc495d-8d3c-52c2-89d7-3937b60335c3"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 0.1500 mm",
+                    "pos": {
+                        "x": 126.35,
+                        "y": 89.8
+                    },
+                    "uuid": "f0590735-f051-51cf-b5d5-dc2a08b47f22"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_FR] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 128.75,
+                        "y": 87.65
+                    },
+                    "uuid": "f2cb7f63-1b8a-5e41-b424-fa03636513c9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_UV] on F.Cu, length 0.1414 mm",
+                    "pos": {
+                        "x": 107.55,
+                        "y": 34.95
+                    },
+                    "uuid": "41e836af-ed94-55ee-b8b5-f6a8302b0c93"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_UV] on F.Cu, length 0.4243 mm",
+                    "pos": {
+                        "x": 107.65,
+                        "y": 34.75
+                    },
+                    "uuid": "88b3f8d1-d1ba-572c-8a0f-564f6234d94c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_UV] on F.Cu, length 1.7000 mm",
+                    "pos": {
+                        "x": 114.75,
+                        "y": 8.05
+                    },
+                    "uuid": "ac31db1d-2522-582a-b165-379e57850604"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_UV] on F.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 119.0,
+                        "y": 18.1
+                    },
+                    "uuid": "ad8cb228-f338-5938-a31c-41382ec1afd8"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_UV] on F.Cu, length 0.6364 mm",
+                    "pos": {
+                        "x": 118.95,
+                        "y": 18.1
+                    },
+                    "uuid": "afb25d93-a773-5da4-bb51-bc9678cecf10"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_UV] on F.Cu, length 0.7000 mm",
+                    "pos": {
+                        "x": 107.35,
+                        "y": 11.15
+                    },
+                    "uuid": "c125ca03-2502-5fcd-ab32-2867dbd760d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_UV] on F.Cu, length 1.6500 mm",
+                    "pos": {
+                        "x": 114.05,
+                        "y": 10.7
+                    },
+                    "uuid": "e219d5ab-9903-5b08-9006-7b9731c55307"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_UV] on F.Cu, length 0.6364 mm",
+                    "pos": {
+                        "x": 115.65,
+                        "y": 16.45
+                    },
+                    "uuid": "eac15c06-1767-56db-b43a-c6177855d518"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_UV] on F.Cu, length 0.1000 mm",
+                    "pos": {
+                        "x": 107.65,
+                        "y": 34.85
+                    },
+                    "uuid": "f44da539-81b0-5b92-9a6f-387b240e9bb5"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_UV] on B.Cu, length 1.1314 mm",
+                    "pos": {
+                        "x": 89.3,
+                        "y": 91.25
+                    },
+                    "uuid": "ae9df31b-0351-5535-8ae9-be19e34e0bcd"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_UV] on B.Cu, length 0.2000 mm",
+                    "pos": {
+                        "x": 89.1,
+                        "y": 91.25
+                    },
+                    "uuid": "c78ad498-4053-50c7-b43b-42c5d52e54f5"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [PGND_UV] on B.Cu, length 1.0000 mm",
+                    "pos": {
+                        "x": 89.1,
+                        "y": 93.05
+                    },
+                    "uuid": "e3ded809-b988-542f-9522-f481a9f9da97"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [UV_SW] on B.Cu, length 1.6000 mm",
+                    "pos": {
+                        "x": 115.9,
+                        "y": 93.05
+                    },
+                    "uuid": "888f7a56-b9e5-59cd-8125-501b13dd14ab"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [UV_SW] on B.Cu, length 1.8000 mm",
+                    "pos": {
+                        "x": 115.9,
+                        "y": 91.25
+                    },
+                    "uuid": "d4c0aace-b4dd-51d6-8348-73c117ad103c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [UV_12V] on F.Cu, length 0.5000 mm",
+                    "pos": {
+                        "x": 134.1,
+                        "y": 8.15
+                    },
+                    "uuid": "869e6da7-331b-5d7c-b853-7500181ede26"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [UV_12V] on F.Cu, length 0.6364 mm",
+                    "pos": {
+                        "x": 133.65,
+                        "y": 8.6
+                    },
+                    "uuid": "b4ec133d-37d7-5a22-965c-d2bfaa24ba8f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [UV_IN_F] on F.Cu, length 2.1500 mm",
+                    "pos": {
+                        "x": 107.9,
+                        "y": 7.95
+                    },
+                    "uuid": "0fb1f8e4-5a79-5505-8189-b8355027cf6a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [UV_IN_F] on F.Cu, length 2.5350 mm",
+                    "pos": {
+                        "x": 110.135,
+                        "y": 15.7
+                    },
+                    "uuid": "3d58b92f-5e9e-54a5-9430-9d6a2a6b1c34"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [UV_IN_F] on F.Cu, length 0.6000 mm",
+                    "pos": {
+                        "x": 104.75,
+                        "y": 12.55
+                    },
+                    "uuid": "4ac34274-be5a-597b-a07a-021d36bfa5c3"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [UV_IN_F] on F.Cu, length 3.2300 mm",
+                    "pos": {
+                        "x": 110.135,
+                        "y": 12.47
+                    },
+                    "uuid": "625c0015-a6fa-5d11-9fa1-824d3fd5ad63"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [UV_IN_F] on F.Cu, length 2.0506 mm",
+                    "pos": {
+                        "x": 106.2,
+                        "y": 14.0
+                    },
+                    "uuid": "6d1b19ba-1380-55e9-9ed8-1fd341fc85fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [UV_IN_F] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 107.95,
+                        "y": 8.0
+                    },
+                    "uuid": "78bf6821-e03f-5ae1-ada5-90f564432773"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [UV_IN_F] on F.Cu, length 1.4849 mm",
+                    "pos": {
+                        "x": 107.6,
+                        "y": 15.7
+                    },
+                    "uuid": "7c4b4ad6-52e8-5d01-b943-4a8699c1f51c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [UV_IN_F] on F.Cu, length 0.1414 mm",
+                    "pos": {
+                        "x": 105.75,
+                        "y": 7.95
+                    },
+                    "uuid": "878b03d9-135c-5f75-8a01-284d2721bdcf"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [UV_IN_F] on F.Cu, length 0.2350 mm",
+                    "pos": {
+                        "x": 108.1,
+                        "y": 10.53
+                    },
+                    "uuid": "8e6dba0d-8ce5-5ef1-8651-41c4502ad4aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [UV_IN_F] on F.Cu, length 2.0400 mm",
+                    "pos": {
+                        "x": 108.1,
+                        "y": 8.49
+                    },
+                    "uuid": "b974909f-e7ee-5b6e-a2dc-9cfd41b3305a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [SRC_FR] on F.Cu, length 0.7000 mm",
+                    "pos": {
+                        "x": 131.699999,
+                        "y": 70.15
+                    },
+                    "uuid": "8ec96511-dbb0-5247-8298-4ce99b571347"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_24V] on F.Cu, length 5.2500 mm",
+                    "pos": {
+                        "x": 136.7,
+                        "y": 56.0
+                    },
+                    "uuid": "403c4ba1-f6ae-587e-9db6-200c3995cfec"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_24V] on F.Cu, length 3.4000 mm",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 61.05
+                    },
+                    "uuid": "864bc617-d6fb-5bd7-9de2-e3aefafc7082"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_24V] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 141.5,
+                        "y": 73.75
+                    },
+                    "uuid": "c664b96c-d56b-528b-b800-f6ea2ac0c74c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'FR_POWER width (6 A)' min width 3.6000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [FR_24V] on F.Cu, length 2.4000 mm",
+                    "pos": {
+                        "x": 141.55,
+                        "y": 73.7
+                    },
+                    "uuid": "e86f858f-06f0-51c9-8bdf-0c33dd0c105b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [SRC_UV] on F.Cu, length 0.7900 mm",
+                    "pos": {
+                        "x": 109.0,
+                        "y": 10.53
+                    },
+                    "uuid": "06cdf176-55fb-5a38-8789-aaa64da4cc21"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [SRC_UV] on F.Cu, length 1.1350 mm",
+                    "pos": {
+                        "x": 110.135,
+                        "y": 10.53
+                    },
+                    "uuid": "301467a3-e086-54bd-a6b4-c8bfe2c44cb3"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'UV_POWER width (13.5 A)' min width 10.9000 mm; actual 0.3000 mm)",
+            "items": [
+                {
+                    "description": "Track [SRC_UV] on B.Cu, length 4.2400 mm",
+                    "pos": {
+                        "x": 109.0,
+                        "y": 9.74
+                    },
+                    "uuid": "c4ced306-2e1e-50dc-ac2e-4e41ea9c5e6b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_width"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of D11 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.275,
+                        "y": 36.665
+                    },
+                    "uuid": "518cec92-88a9-55d4-b7fd-cc74d4fa4712"
+                },
+                {
+                    "description": "Footprint text of U2 (L)",
+                    "pos": {
+                        "x": 39.1,
+                        "y": 34.899999
+                    },
+                    "uuid": "e72a7a64-f097-550c-bf79-25ac171c5e93"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of D11 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.275,
+                        "y": 36.665
+                    },
+                    "uuid": "518cec92-88a9-55d4-b7fd-cc74d4fa4712"
+                },
+                {
+                    "description": "Footprint text of U2 (Gnd)",
+                    "pos": {
+                        "x": 41.64,
+                        "y": 34.899999
+                    },
+                    "uuid": "e054058e-3045-5e56-9236-a1319f186af9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of D9 on F.Silkscreen",
+                    "pos": {
+                        "x": 22.775,
+                        "y": 49.665
+                    },
+                    "uuid": "b06c804a-1611-5c31-8c83-d596d0da49e8"
+                },
+                {
+                    "description": "Footprint text of U2 (3)",
+                    "pos": {
+                        "x": 18.78,
+                        "y": 50.019999
+                    },
+                    "uuid": "fbc61843-b565-5047-8961-31cda1638100"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of U2 (4)",
+                    "pos": {
+                        "x": 21.32,
+                        "y": 50.019999
+                    },
+                    "uuid": "098c7859-277b-58d1-b4a3-f7998c341a5f"
+                },
+                {
+                    "description": "Rectangle of D9 on F.Silkscreen",
+                    "pos": {
+                        "x": 22.775,
+                        "y": 49.665
+                    },
+                    "uuid": "b06c804a-1611-5c31-8c83-d596d0da49e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of D9 (K)",
+                    "pos": {
+                        "x": 24.465,
+                        "y": 50.345
+                    },
+                    "uuid": "7f0379b5-2022-5823-94c7-d9a7130743e7"
+                },
+                {
+                    "description": "Footprint text of U2 (5)",
+                    "pos": {
+                        "x": 23.86,
+                        "y": 50.019999
+                    },
+                    "uuid": "e5aa8d1b-7a28-541e-ae64-8194b26261f8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of C15 on F.Silkscreen",
+                    "pos": {
+                        "x": 111.225,
+                        "y": 38.417082
+                    },
+                    "uuid": "abfeb905-4916-584a-baa7-4908e07354d6"
+                },
+                {
+                    "description": "Rectangle of D4 on F.Silkscreen",
+                    "pos": {
+                        "x": 120.25,
+                        "y": 43.97
+                    },
+                    "uuid": "fae55787-dcb7-5160-a3db-23388d820830"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of U2 (TX)",
+                    "pos": {
+                        "x": 18.78,
+                        "y": 34.899999
+                    },
+                    "uuid": "762eaba7-9a7e-5fd6-bd18-45885b05be71"
+                },
+                {
+                    "description": "Rectangle of R33 on F.Silkscreen",
+                    "pos": {
+                        "x": 18.655,
+                        "y": 34.425
+                    },
+                    "uuid": "c7d8b608-f6f0-53cb-bf85-2624ed29c969"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of U2 (RX)",
+                    "pos": {
+                        "x": 21.32,
+                        "y": 34.899999
+                    },
+                    "uuid": "bd263584-7308-585d-a677-d4ae8566b565"
+                },
+                {
+                    "description": "Rectangle of R33 on F.Silkscreen",
+                    "pos": {
+                        "x": 18.655,
+                        "y": 34.425
+                    },
+                    "uuid": "c7d8b608-f6f0-53cb-bf85-2624ed29c969"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of R33 on F.Silkscreen",
+                    "pos": {
+                        "x": 18.655,
+                        "y": 34.425
+                    },
+                    "uuid": "c7d8b608-f6f0-53cb-bf85-2624ed29c969"
+                },
+                {
+                    "description": "Footprint text of U2 (UG)",
+                    "pos": {
+                        "x": 23.86,
+                        "y": 34.899999
+                    },
+                    "uuid": "fa427593-5a19-5496-b2a2-719604fc382e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of U2 (V+)",
+                    "pos": {
+                        "x": 26.4,
+                        "y": 34.899999
+                    },
+                    "uuid": "c791fdc0-e92c-5f92-8294-32477535adaa"
+                },
+                {
+                    "description": "Segment of R33 on F.Silkscreen",
+                    "pos": {
+                        "x": 25.965,
+                        "y": 35.795
+                    },
+                    "uuid": "c7e1f73d-1ddc-5386-8902-5af1f576fc27"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Footprint text of U2 (CS)",
+                    "pos": {
+                        "x": 31.48,
+                        "y": 34.899999
+                    },
+                    "uuid": "0013fa28-42cb-5fd8-a166-1023672b6210"
+                },
+                {
+                    "description": "PTH pad 2 [STAFF_BTN] of D6",
+                    "pos": {
+                        "x": 31.545,
+                        "y": 35.345
+                    },
+                    "uuid": "b90e784f-9ed0-561b-91a0-c05ca7336c12"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Footprint text of U2 (R)",
+                    "pos": {
+                        "x": 36.56,
+                        "y": 34.899999
+                    },
+                    "uuid": "c488a6f8-dee5-5d7f-bf5a-9ad609c9686a"
+                },
+                {
+                    "description": "PTH pad 2 [SFX_VOLUP_3V3] of D11",
+                    "pos": {
+                        "x": 37.345,
+                        "y": 35.545
+                    },
+                    "uuid": "fc4d280f-9a6b-5fe1-a58f-be9dad574304"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Footprint text of U2 (V+)",
+                    "pos": {
+                        "x": 26.4,
+                        "y": 34.899999
+                    },
+                    "uuid": "c791fdc0-e92c-5f92-8294-32477535adaa"
+                },
+                {
+                    "description": "PTH pad 2 [+5V_MEGA] of R33",
+                    "pos": {
+                        "x": 27.005,
+                        "y": 35.795
+                    },
+                    "uuid": "cf50ca86-24cc-5b97-b5a7-900f8e94372a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Footprint text of U2 (PB)",
+                    "pos": {
+                        "x": 16.24,
+                        "y": 34.899999
+                    },
+                    "uuid": "2d558b52-d08d-51d0-80b2-0eeb1cfe32db"
+                },
+                {
+                    "description": "PTH pad 1 [STAFF_EXT] of R33",
+                    "pos": {
+                        "x": 16.845,
+                        "y": 35.795
+                    },
+                    "uuid": "c2a4264b-7228-5fcf-9994-bb8df6034e0a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

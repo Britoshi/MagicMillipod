@@ -1,0 +1,22 @@
+{
+ "board": "magicmillipod_b6.kicad_pcb",
+ "board_sha1": "ef60ae059abd261ab5ab6187542cc142e8fccb3b",
+ "zip": "magicmillipod_b6-fab.zip",
+ "zip_sha1": "a71ff2b24b6e3ace562c41482c1d9fe6c77a6228",
+ "members": {
+  "magicmillipod_b6-F_Cu.gtl": "c95ee4fbe7fa45f7a7d457eebd086ebb9af20bba",
+  "magicmillipod_b6-B_Cu.gbl": "44862ca6b2bce9b52169939a9aaa0941dfe416cc",
+  "magicmillipod_b6-F_Mask.gts": "02dbbf76e3db93b29e3fde9dc25f8387473280d3",
+  "magicmillipod_b6-B_Mask.gbs": "2b05cc2dc62118e59cd86cea3a554d25a00b35cb",
+  "magicmillipod_b6-F_Silkscreen.gto": "390fee26d7e918756c608688dfcea4c618a43b2f",
+  "magicmillipod_b6-B_Silkscreen.gbo": "c83186e451fc31b27bb141da566a9d23e68464d7",
+  "magicmillipod_b6-F_Paste.gtp": "b4d3edda69d5971766a7867787b7bd1842ad78cf",
+  "magicmillipod_b6-Edge_Cuts.gm1": "60dea3ee8487c06429c1b4d5c574aeba8ec01f57",
+  "magicmillipod_b6-PTH.drl": "f00a6e82f9ee7bc011a08ef1a9d8df9b6b7cb22c",
+  "magicmillipod_b6-NPTH.drl": "271ccb727315d3dde8b5d4784e4fcf48fabf5bb3"
+ },
+ "assembly": {
+  "magicmillipod_b6-bom.csv": "ccdc71a303086b62d8a7d289fbb76fe8f91961dd",
+  "magicmillipod_b6-cpl.csv": "19aceddf97fea24f01018884b7d01ba43be4e144"
+ }
+}
