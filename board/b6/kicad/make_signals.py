@@ -11,6 +11,7 @@ import collections
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -19,6 +20,8 @@ import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)     # python -I leaves the script's folder off the path
+import mm_ids  # noqa: E402
 BUILD = os.path.join(HERE, 'build')
 OUT = os.path.join(HERE, 'magicmillipod_b6.kicad_pcb')
 BASE = os.path.join(BUILD, 'power.kicad_pcb')
@@ -29,13 +32,49 @@ PLC = json.load(open(os.path.join(ROOT, 'design', 'placement.json')))
 mm, tomm, FCU, BCU = pcbnew.FromMM, pcbnew.ToMM, pcbnew.F_Cu, pcbnew.B_Cu
 CU = (FCU, BCU)
 
+def fixed_uuids(path):
+    """Give every item in the board file a UUID made from its own content.  make_power.py's UUIDs are new on every run, and
+    KiCad uses them (a) to decide which of two zones of equal priority gets the copper where they overlap, so the filled
+    areas differed from run to run, and (b) to order the items in the file.  With these both are the same every time."""
+    text = open(path).read()
+    stack, found, tops = [], [], []          # open brackets; (uuid span, its item, its top-level item)
+    for m in re.finditer(r'"(?:[^"\\]|\\.)*"|\(|\)', text):
+        if m.group() == '(':
+            stack.append([m.start(), []])
+        elif m.group() == ')':
+            start, mine = stack.pop()
+            body = text[start:m.end()]
+            if body.startswith('(uuid '):
+                stack[-1][1].append((start, m.end()))
+            else:
+                for span in mine:
+                    found.append((span, body, len(tops)))
+            if len(stack) == 1:
+                tops.append(body)
+
+    def bare(t):
+        t = re.sub(r'\(uuid "[^"]*"\)', '', t)
+        i = t.find('(filled_polygon')
+        return t if i < 0 else t[:i]        # a zone's fill comes last and is what KiCad makes from it
+    seen, new = collections.Counter(), {}
+    for span, body, top in sorted(found, key=lambda f: (bare(tops[f[2]]), bare(f[1]), f[0])):
+        key = (bare(tops[top]), bare(body))
+        seen[key] += 1
+        new[span] = '(uuid "%s")' % mm_ids.item_uuid('board', *key, seen[key])
+    out, last = [], 0
+    for (a, z), rep_ in sorted(new.items()):
+        out += [text[last:a], rep_]
+        last = z
+    open(path, 'w').write(''.join(out) + text[last:])
+
+
 b = pcbnew.LoadBoard(OUT)
-if b.GetTitleBlock().GetComment(8) == MARK:
-    b = pcbnew.LoadBoard(BASE)
-else:
+if b.GetTitleBlock().GetComment(8) != MARK:
     shutil.copy2(OUT, BASE)
     shutil.copy2(PRO[0], BASE[:-len('pcb')] + 'pro')
-    b = pcbnew.LoadBoard(BASE)
+    fixed_uuids(BASE)
+b = pcbnew.LoadBoard(BASE)
+pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 
 
 # ------------------------------------------------------------------ geometry
@@ -55,9 +94,20 @@ class Item:
         self.net, self.kind, self.layers, self.polys, self.ref, self.num, self.pos = net, kind, layers, polys, ref, num, pos
 
 
+def order(i):
+    """A sort key made of geometry only.  KiCad saves tracks, zones and footprints in the order of their UUIDs, which are new
+    on every run, so nothing that reaches the router may keep the board's own order."""
+    return (i.net, i.kind, i.ref, i.num, i.layers,
+            tuple(tuple((round(x, 4), round(y, 4)) for k in range(i.polys[l].OutlineCount()) for x, y in contour(i.polys[l], k)) for l in i.layers))
+
+
+def footprints():
+    return sorted(b.GetFootprints(), key=lambda f: f.GetReference())
+
+
 def items():
     out = []
-    for f in b.GetFootprints():
+    for f in footprints():
         for p in f.Pads():
             npth = p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH
             polys = {l: item_poly(p, l) for l in CU if p.IsOnLayer(l) or npth}
@@ -67,7 +117,7 @@ def items():
         ls = CU if t.GetClass() == 'PCB_VIA' else (t.GetLayer(),)
         out.append(Item(t.GetNetname(), 'via' if t.GetClass() == 'PCB_VIA' else 'track', tuple(ls), {l: item_poly(t, l) for l in ls},
                         pos=(tomm(t.GetPosition().x), tomm(t.GetPosition().y))))
-    return out
+    return sorted(out, key=order)
 
 
 def zone_items():
@@ -89,7 +139,7 @@ def zone_items():
             p = pcbnew.SHAPE_POLY_SET()
             p.AddOutline(s.COutline(i))
             fills.append(Item(z.GetNetname(), 'fill', (l,), {l: p}))
-    return walls, fills
+    return sorted(walls, key=order), sorted(fills, key=order)
 
 
 def touch(a, c):
@@ -193,7 +243,7 @@ def run(nets, w, clear, sclear, via=0.6, viacost=15, iters=60, extra_keep=(), lo
         if list(nets) == ['GND'] and r[:2] == (23.9, 53.6):      # the neck is the sound return's own way to U5
             continue
         poly(-1, mask, -2, 0, -clear, box(*r))
-    for f in b.GetFootprints():      # stay off through-hole GND pads, so their thermal spokes keep their copper
+    for f in footprints():      # stay off through-hole GND pads, so their thermal spokes keep their copper
         for p in f.Pads():
             if p.GetNetname() == 'GND' and p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH and w < 1:
                 bb = p.GetBoundingBox()
@@ -202,7 +252,7 @@ def run(nets, w, clear, sclear, via=0.6, viacost=15, iters=60, extra_keep=(), lo
         lines.append('K %d %g %g %g %g %g' % s)
     for mask, novia, r in GND_BAN:
         lines.append('B %d %d %d %g %g %g %g' % ((code('GND'), mask, novia) + r))
-    for f in b.GetFootprints():      # the sound board's own ground pins: no bottom wire from outside reaches them
+    for f in footprints():      # the sound board's own ground pins: no bottom wire from outside reaches them
         for p in f.Pads():
             if f.GetReference() == 'U2' and p.GetNetname() == 'GND':
                 x_, y_ = tomm(p.GetPosition().x), tomm(p.GetPosition().y)
@@ -275,39 +325,70 @@ def draw(segs, vias, width):
 
 
 def stitch_islands():
-    """A piece of GND fill that holds through-hole GND pads but no via hangs on those pads alone (KiCad then reports their
-    thermal spokes as going to an isolated island): give it one via into the fill on the other layer."""
-    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    """A piece of GND fill that holds one through-hole GND pad and nothing else (no via, no track) hangs on that pad alone
+    (KiCad then reports its thermal spokes as going to an isolated island): give it one via into the GND fill or a GND track
+    on the other layer.  Returns the number of vias added."""
+    save()
     all_ = items()
     fills = [i for i in zone_items()[1] if i.net == 'GND']
-    gvias = [i for i in all_ if i.net == 'GND' and i.kind == 'via']
+    ties = [i for i in all_ if i.net == 'GND' and i.kind in ('via', 'track')]
     pads = [i for i in all_ if i.net == 'GND' and i.kind == 'pad' and len(i.layers) == 2]
+    holes = [i.pos for i in all_ if i.kind == 'via']
+    added = 0
     for f in fills:
         l = f.layers[0]
-        if any(touch(f, v) for v in gvias) or sum(touch(f, p) for p in pads) != 1:
+        if any(touch(f, t) for t in ties) or sum(touch(f, p) for p in pads) != 1:
             continue
-        other = [o for o in fills if o.layers[0] != l]
+        other = [o for o in fills + ties if o.layers[0] != l and o.kind != 'via']
         box_ = f.polys[l].BBox()
         x0, y0, x1, y1 = (tomm(v) for v in (box_.GetX(), box_.GetY(), box_.GetRight(), box_.GetBottom()))
-        spots = [(x0 + 0.25 * i, y0 + 0.25 * j) for i in range(int((x1 - x0) * 4) + 1) for j in range(int((y1 - y0) * 4) + 1)]
+        spots = [(round(x0 + 0.1 * i, 3), round(y0 + 0.1 * j, 3)) for i in range(int((x1 - x0) * 10) + 1) for j in range(int((y1 - y0) * 10) + 1)]
         for x, y in spots:
             pt = pcbnew.VECTOR2I(mm(x), mm(y))
-            around = [pcbnew.VECTOR2I(mm(x + dx), mm(y + dy)) for dx, dy in ((0, 0), (0.32, 0), (-0.32, 0), (0, 0.32), (0, -0.32))]
-            if not all(f.polys[l].Collide(q) for q in around):
+            if not f.polys[l].Collide(pt) or not any(o.polys[o.layers[0]].Collide(pt) for o in other):
                 continue
-            if any(all(o.polys[o.layers[0]].Collide(q) for q in around) for o in other) and via_fits('GND', x, y, 0.6, all_) \
-                    and all(math.dist((x, y), p.pos) > 1.6 for p in pads):
+            if via_fits('GND', x, y, 0.6, all_) and all(math.dist((x, y), p.pos) > 1.2 for p in pads) \
+                    and all(math.dist((x, y), v) >= 0.9 for v in holes):
                 add_via('GND', x, y)
-                print('  stitched a GND island at', round(x, 2), round(y, 2))
+                holes.append((x, y))
+                added += 1
+                print('  stitched a GND island at', x, y)
                 break
+        else:
+            print('  GND island with no room for a via, bbox', round(x0, 2), round(y0, 2), round(x1, 2), round(y1, 2))
+    return added
+
+
+def drop_dangling():
+    """Remove every GND via that, on KiCad's own fill, has copper (fill, track or pad) on fewer than two layers."""
+    save()
+    others = [i for i in items() + zone_items()[1] if i.net == 'GND' and i.kind != 'via']
+    drop = []
+    for t in b.GetTracks():
+        if t.GetClass() != 'PCB_VIA' or t.GetNetname() != 'GND':
+            continue
+        me = Item('GND', 'via', CU, {l: item_poly(t, l) for l in CU})
+        if len({l for o in others for l in o.layers if touch(Item('GND', 'via', (l,), {l: me.polys[l]}), o)}) < 2:
+            drop.append(t)
+    for t in sorted(drop, key=lambda t: (t.GetPosition().x, t.GetPosition().y)):
+        print('  removed a GND via with nothing on one side at', tomm(t.GetPosition().x), tomm(t.GetPosition().y))
+        b.Delete(t)
+    return len(drop)
 
 
 def save():
+    """Fill and write the board, then read it back with content-made UUIDs and fill again.  New tracks have random UUIDs,
+    and the filler's corner points follow the order of the items, so only a re-read board gives the same fill every run."""
+    global b
     b.GetTitleBlock().SetComment(8, MARK)
-    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
-    pcbnew.SaveBoard(OUT, b)
-    for p, data in KEEP.items():
-        open(p, 'wb').write(data)
+    for again in (True, False):
+        pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+        pcbnew.SaveBoard(OUT, b)
+        fixed_uuids(OUT)
+        for p, data in KEEP.items():
+            open(p, 'wb').write(data)
+        if again:
+            b = pcbnew.LoadBoard(OUT)
 
 
 ROUTER = os.path.join(BUILD, 'sig_router')
@@ -383,12 +464,6 @@ for n, its in grouped.items():
         cl = clusters(its)
         if len(cl) > 1:
             netmap[n] = cl
-# Two pins at U9 cannot be joined while make_power.py's GATE_UV wire runs north and east of U9.7 / U9.8 and PGND_UV covers the
-# whole bottom layer there: the only way out of that pocket is the 0.96 mm slot under U9, room for one wire.  They are left
-# out (and reported) so that the rest can settle.  See BOARD_NOTES.md section 5 for the change that frees them.
-LEFT = [('SRC_UV', 'U9', '8'), ('UV_IN_F', 'U9', '5')]
-for n, ref, num in LEFT:
-    netmap[n] = [c for c in netmap[n] if not any(i.kind == 'pad' and i.ref == ref and i.num == num for i in c)]
 netmap = {n: c for n, c in netmap.items() if len(c) > 1}
 # short wires first
 span = lambda n: (lambda xs, ys: max(xs) - min(xs) + max(ys) - min(ys))([i.pos[0] for c in netmap[n] for i in c if i.kind == 'pad'],
@@ -409,12 +484,11 @@ for w_ in WHERE:
 if bad:
     segs = [s for s in segs if s[0] not in bad]
     vias = [v for v in vias if v[0] not in bad]
-print('left out on purpose', LEFT)
 draw(segs, vias, 0.25)
 
 # ------------------------------------------------------------------ GND: join what the new wires cut off the fill
 for turn in range(4):
-    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    save()
     cl = clusters(by_net(items() + zone_items()[1])['GND'], hold=('pad', 'via'))
     cl.sort(key=lambda c: -sum(i.kind == 'pad' for i in c))
     print('GND pieces', len(cl))
@@ -428,13 +502,16 @@ for turn in range(4):
             print('    piece', [('%s.%s' % (i.ref, i.num)) if i.kind == 'pad' else i.kind for i in c if i.kind in ('pad', 'via')][:6])
         if not failed:
             break
-        pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+        save()
         cl = clusters(by_net(items() + zone_items()[1])['GND'], hold=('pad', 'via'))
         cl.sort(key=lambda c: -sum(i.kind == 'pad' for i in c))
         if len(cl) == 1:
             break
-save()
+# ground, judged on the fill KiCad makes from the saved file (its rule check refills the same way): again until nothing changes
 stitch_islands()
+for turn in range(6):
+    if not drop_dangling() + stitch_islands():
+        break
 save()
 left_ = {}
 for n_, g_ in by_net(items() + zone_items()[1]).items():

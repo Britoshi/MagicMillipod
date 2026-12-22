@@ -9,3 +9,6 @@
 	(severity warning)
 	(condition "A.hasNetclass('FR_POWER')")
 	(constraint track_width (min 3.6mm)))
+(rule "SOT-23-8 pad gaps"
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.memberOfFootprint('U8') && B.memberOfFootprint('U8')) || (A.memberOfFootprint('U9') && B.memberOfFootprint('U9')) || (A.memberOfFootprint('U10') && B.memberOfFootprint('U10')))")
+	(constraint clearance (min 0.15mm)))

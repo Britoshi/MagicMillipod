@@ -406,6 +406,9 @@ for c in NC_ROWS:
         continue
     dru.append('(rule "%s width (%.3g A)"\n\t(severity warning)\n\t(condition "A.hasNetclass(\'%s\')")\n\t(constraint track_width (min %gmm)))'
                % (c['name'], c['current_A'], c['name'], c['width']))
+# the 0.15 mm gaps between the pads of KiCad's stock SOT-23-8 land pattern (reason: drc_explained.json); only these three parts
+dru.append('(rule "SOT-23-8 pad gaps"\n\t(condition "A.Type == \'Pad\' && B.Type == \'Pad\' && (%s)")\n\t(constraint clearance (min 0.15mm)))'
+           % ' || '.join("(A.memberOfFootprint('%s') && B.memberOfFootprint('%s'))" % (r, r) for r in ('U8', 'U9', 'U10')))
 DRU = '\n'.join(dru) + '\n'
 
 

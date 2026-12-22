@@ -54,3 +54,6 @@ Now 4 left (U9.8, U9.5 pocket; VOL_UP, RING1_DATA not converged at 60 its), --po
 Cleaned make_signals.py; now the clean end-to-end run from build/power.kicad_pcb.
 Pictures + BOARD_NOTES section 5 next.
 ## Brief K ENDED (2026-12-21): signals drawn by make_signals.py; NOT complete: U9.8 and U9.5 left (walled by make_power's GATE_UV wire). --power 0 FAIL, drc_check PASSED, --routed 4 FAIL. See BOARD_NOTES.md section 5.
+Brief L: U9 corner wired in make_power (all nets now route), SOT-23-8 pad-gap rule, GND cleanup; make_signals makes UUIDs from content so two full runs give a byte-identical board.
+Brief L done: DRC 0 unconnected, --routed 0 FAIL, --power 0 FAIL (G1 unchanged), drc_check PASSED. See BOARD_NOTES.md section 5.
+## Brief L CHECKED by the main agent (2026-12-21): two from-scratch runs (build.sh, make_power, make_signals) in separate copies gave byte-identical boards, identical to the helper's. --power PASS 1150, 0 FAIL (G1 PGND_UV 4.21 F / 4.24 B, UV_12V 4.24 / 4.24); --routed PASS 1257, 0 FAIL; KiCad DRC 0 unconnected, parity 0, 155 warnings (141 track_width, 10 silk_overlap, 4 silk_over_copper); drc_check PASSED.

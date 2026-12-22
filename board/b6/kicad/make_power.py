@@ -364,7 +364,18 @@ def stage_wires():
     track('UV_GATE', 'top', 0.3, [(104.36, 39.81), (104.9, 39.81), (104.9, 38.3), (107.08, 38.3), (107.08, 37.4)])
     track('UV_GATE', 'top', 0.3, [(101.0, 49.16), (102.0, 49.16), (102.0, 40.6), (103.6, 40.6), (103.6, 40.0)])   # last step onto R9 pad 2 (it ended 0.12 short)
     # --- Q3's gate through the 0.97 gap under the chip to U9 pin 6; Q4's gate pad out to the left
-    track('GATE_UV', 'top', 0.3, [(107.25, 1.7), (106.265, 1.7), (106.265, 9.74), (111.2, 9.74), (111.2, 11.82), (110.5, 11.82)])
+    track('GATE_UV', 'top', 0.3, [(107.25, 1.7), (106.265, 1.7), (106.265, 6.95), (113.48, 6.95), (113.48, 9.6),
+                                  (113.245, 9.835), (113.245, 13.2), (112.245, 14.2)])     # between R7's and C13's pads to D17.2
+    track('GATE_UV', 'top', 0.3, [(112.245, 14.2), (111.3, 14.2), (111.3, 11.82), (110.135, 11.82)])          # D17.2 to U9 pin 6
+    # --- the U9 corner (brief L): short wires as drawn, so no wire fences U9 in
+    track('OV_UV', 'top', 0.25, [(110.135, 11.18), (112.3, 11.18)])                        # U9.7 to C13.1
+    track('OV_UV', 'top', 0.25, [(110.135, 8.49), (112.565, 8.49)])                        # R6.2 to R7.1
+    track('OV_UV', 'top', 0.25, [(112.4, 8.49), (112.4, 11.18)])                           # R7.1 to C13.1
+    track('UV_IN_F', 'top', 0.25, [(108.1, 8.49), (108.1, 10.53), (107.865, 10.53)])       # R6.1 to U9.1
+    track('UV_IN_F', 'top', 0.25, [(110.135, 12.47), (110.135, 15.7), (107.6, 15.7), (106.55, 14.65)])   # U9.5 to C12.2
+    track('SRC_UV', 'top', 0.25, [(110.135, 10.53), (109.0, 10.53), (109.0, 9.74)])        # U9.8
+    sig_via('SRC_UV', 109.0, 9.74)
+    track('SRC_UV', 'bottom', 0.3, [(109.0, 9.74), (109.0, 5.5)])                          # into the SRC_UV bottom area
     track('GATE_UV', 'top', 0.3, [(135.69, 5.75), (134.0, 5.75), (134.0, 7.2)])
     # --- C18 / D4 loop: UV_12V top copper at C18 and under D4 joined to the bottom copper
     vrow('UV_12V', 104.75, 41.5, 3, 0, 0.9)

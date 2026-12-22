@@ -51,28 +51,26 @@ Differences from the brief:
 - V8_REG's bridge to pin 6 runs at x 98.7, and pin 1 joins pin 8 straight across on top.
 
 
-## 5. Signal wiring (brief K, `make_signals.py`, 2026-12-21)
-**Result: 2 connections are NOT drawn: U9.8 (SRC_UV) and U9.5 (UV_IN_F).** The board must not be ordered like this: U9 is the UV-side gate driver.
+## 5. Signal wiring (brief K, finished by brief L, `make_signals.py`, 2026-12-21)
+**Result: every connection is drawn.** DRC on the finished board: 0 unconnected, parity 0; left are warnings only (141 `track_width`, 10 `silk_overlap`, 4 `silk_over_copper`). `--routed` PASS 1257 checks, 0 FAIL; `--power` PASS 1150 checks, 0 FAIL, 0 not confirmed; `drc_check.py` PASSED.
 
-Why: the GATE_UV wire from `make_power.py` (`stage_wires`) runs north and east of U9.7 / U9.8, and PGND_UV covers the whole bottom layer there. The only way out of that corner is the 0.96 mm slot under U9, room for one wire, and no 0.6 mm via fits.
-Smallest fix found (two changes, neither made, both need the owner's yes):
-1. In `stage_wires`, let GATE_UV go (106.265, 9.74) to (109.0, 9.74), down the slot to y 11.6 and enter U9.6 from the west, instead of running east to x 111.2.
-2. Let signal vias pass through the bottom PGND_UV plate in the U9 corner (about x 103 to 130, y 6.5 to 26, away from the G1 loop).
-Tried only on the U9 signal nets alone, in a scratch copy: all joined. With the PGND_UV pads' own vias routed in the same trial, one UV_IN_F pin was still left, and it was not tried on the whole board. With change 1 alone, one pin is left.
-
-**Method.** `sig_router.c` (compiled into `build/` with clang on each run): 0.05 mm grid, A*, negotiated congestion (PathFinder, McMurchie and Ebeling 1995). It starts from `build/power.kicad_pcb` (a copy of make_power's board), so it can be rerun. One run takes about 6 minutes.
+**Method.** `sig_router.c` (compiled into `build/` with clang on each run): 0.05 mm grid, A*, negotiated congestion (PathFinder, McMurchie and Ebeling 1995). It starts from `build/power.kicad_pcb` (a copy of make_power's board), so it can be rerun. A full run (build.sh, make_power, make_signals) takes about 6 minutes on this Mac.
 
 **Widths** (stage 1, mm; needed by IPC-2221 in brackets): VIN_SETUP and VIN_SETUP_F 2.5 (1.37); SRC_S 2.0 (1.37); VIN_PROT to U3 and U5 1.5 (0.67), to U11 1.0; V8_REG 0.8 and 0.5; VIN_MEGA 0.8; +5V 1.5 (0.41); +5V_SFX 1.2 (0.30); SPK_P and SPK_N 0.6 (0.14); GND U3 to J4/J6 1.5 / 1.0 (0.41); sound return U2.2 to U5.2 0.6 (0.30).
-Stage-1 vias are 0.8 / 0.4 mm, in groups of 2 to 4 where one barrel is not enough. Everything else: 0.25 mm tracks, 0.6 / 0.3 vias.
+Stage-1 vias are 0.8 / 0.4 mm, in groups of 2 to 4 where one barrel is not enough. Everything else: 0.25 mm tracks, 0.6 / 0.3 vias. Signal-to-signal clearance ends at 0.20 mm (the board rule), not 0.25.
 
-**Totals:** 273 vias added (869 on the board); 3.75 m of track added (4.37 m in all).
+**Totals:** 884 vias on the board (597 from make_power); 4.46 m of track (0.65 m from make_power).
+
+**What brief L changed.**
+- *Same board every run.* KiCad saves items in UUID order and breaks ties between zones of equal priority by UUID, and make_power's UUIDs are new every run. `make_signals.py` now gives every item a UUID made from its content (`fixed_uuids`), refills from the re-read file (`save`), and sorts what it hands the router. Three runs from build.sh and two more from make_power gave a byte-identical `magicmillipod_b6.kicad_pcb`. The router's input is still not always the same: in two dumped runs the first 22 router jobs matched and job 23 (a late GND join) differed in filled-outline points (for example 192 against 191); the cause is not found and the board came out the same. make_power's own output still differs from run to run in its filled areas (for example FR_IN top 13.36 or 14.29 mm2, bottom PGND_UV 1215.3 or 1217.8 mm2): use the board only after make_signals.
+- *U9 corner* (`stage_wires`): fixed wires as in brief L, no step moved. GATE_UV runs along y 6.95 and between the pads of R7 and C13 to D17.2; OV_UV, UV_IN_F and the SRC_UV escape (via at 109.0, 9.74, then bottom to y 5.5) are drawn too. G1 is unchanged by it: PGND_UV 4.21 / 4.24 mm, UV_12V 4.24 / 4.24 mm (needs 4.2 split over both layers).
+- *Ground*, judged on KiCad's own fill: GND vias with copper on only one layer are removed (2: at 63, 57 and 75, 51), and a fill island that hangs on one through-hole pad gets a via where one fits. Two islands have no room for one (near 40.6, 53.5 and 55.4, 75.9); the DRC reports nothing for them.
+- *Rule* "SOT-23-8 pad gaps" (in `make_board.py`): 0.15 mm between two pads of U8, of U9 or of U10. The `.kicad_dru` beside the board is a copy of the generated `build/unrouted.kicad_dru` (make_board leaves it alone once the board exists).
 
 **Unusual, to know:**
-- Signal-to-signal clearance ended at 0.20 mm (the board rule), not the brief's 0.25.
-- Every GND pad has its own 0.25 mm wire as well as the fill, because the signal wires cut the fill into pieces. 8 extra vias tie fill islands.
+- Every GND pad has its own 0.25 mm wire as well as the fill, because the signal wires cut the fill into pieces.
 - No wire or via of GND crosses the edge of the sound ground pour (gate G7).
 - Pads U6.1, U6.10, JP1.2, R27.2, SW3.2, SW4.2, C28.2, C29.2 keep 0.6 mm extra room round them (thermal spokes).
-- DRC `track_width` warnings went from 15 to 137. All are on UV_POWER / FR_POWER nets or PGND (thin sense and supply taps). `drc_check.py` passes them only because its PGND_FR entry names no part, so read them as not individually reviewed. G1, G4 and the W rows still pass.
-- `--routed` keeps one FAIL that wiring cannot clear: `D.drc:clearance 18`, the 0.15 mm pad gaps of U8, U9 and U10 (explained in `drc_explained.json`, identical on the unwired board).
+- The `track_width` warnings are all on UV_POWER / FR_POWER nets or PGND (thin sense and supply taps). `drc_check.py` passes them by net name, so read them as not individually reviewed. G1, G4 and the W rows pass.
 
-**Checks:** `--power` PASS, 0 FAIL. `--routed` 4 FAIL: the two U9 pins (R.net twice, D.unconnected once) and the clearance item above. `drc_check.py`: PASSED, 2 unconnected, parity 0. Pictures: `build/routed_top.png`, `build/routed_bottom.png`.
+Pictures: `build/routed_top.png`, `build/routed_bottom.png`.
