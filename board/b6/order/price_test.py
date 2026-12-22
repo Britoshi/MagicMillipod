@@ -115,7 +115,10 @@ w("\n- Splitting costs %s more than 6 assembled at once (%s if the later order m
 w("- Against PRICE_6's safe case (10 assembled) splitting is %s %s, only because 6 boards are assembled and not 10."%(money(abs(nob+later-once10)),"less" if nob+later<once10 else "more"))
 both=("2 x "+money(PCB5)) if PCB5 is not None else "two 5-board prices, NOT CONFIRMED"
 w("- Bare boards on top: split = %s = %s; all at once = one 10-board price, %s (JLCPCB's calculator, 2026-12-22; PRICE_6 had allowed $30). Shipping is likely paid twice when split (assumed; not priced)."%(both,money(2*PCB5),money(PCB10)))
-w("- **With bare boards:** split %s; all 6 at once with 6 assembled %s, with 10 assembled %s."%(money(nob+later+2*PCB5),money(once6+PCB10),money(once10+PCB10)))
+w("- **With bare boards, if JLCPCB lets you assemble only some of the boards (4 of 5, 6 of 10):** split %s, all 6 at once %s: the split costs %s more."%(money(nob+later+2*PCB5),money(once6+PCB10),money(nob+later+2*PCB5-once6-PCB10)))
+w("- **With bare boards, if every board must be assembled (5 of 5, 10 of 10):** split %s, all 6 at once %s: the split costs %s more."%(money(nob+later5+2*PCB5),money(once10+PCB10),money(nob+later5+2*PCB5-once10-PCB10)))
+w("- Which case applies shows only after the board files are uploaded to JLCPCB (checked 2026-12-22: the assembly options say to upload the Gerber files first). Shipping is extra each time: the calculator showed about $26 for bare boards alone, to its default address; the hand-soldered parts come from other sellers with their own shipping.")
+w("- If the test finds a fault in the board, the split saves most of a full 6-board order; if it finds none, it costs the amount above plus a second shipping.")
 w("- The all-at-once figures include the pack rounding, so they differ by under $1 from PRICE_6 (about $735 and $785.55, both with its $30 bare-board allowance).")
 w("\n## Check\n")
 w("The same code, run for 6 boards (10 or 6 assembled, pack rounding off), against PRICE_6.md: %s (SMD parts for 10 assembled: %s)."%(OK,money(a10["smd"])))

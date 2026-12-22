@@ -57,7 +57,10 @@ All figures below are **without bare boards**.
 - Splitting costs $55.11 more than 6 assembled at once ($69.63 if the later order must assemble 5). Setup, stencil and extended-part fees are paid twice ($49.62 again); the rest is attrition, price tiers and packs.
 - Against PRICE_6's safe case (10 assembled) splitting is $4.47 more, only because 6 boards are assembled and not 10.
 - Bare boards on top: split = 2 x $12.70 = $25.40; all at once = one 10-board price, $20.30 (JLCPCB's calculator, 2026-12-22; PRICE_6 had allowed $30). Shipping is likely paid twice when split (assumed; not priced).
-- **With bare boards:** split $786.16; all 6 at once with 6 assembled $725.95, with 10 assembled $776.59.
+- **With bare boards, if JLCPCB lets you assemble only some of the boards (4 of 5, 6 of 10):** split $786.16, all 6 at once $725.95: the split costs $60.21 more.
+- **With bare boards, if every board must be assembled (5 of 5, 10 of 10):** split $800.68, all 6 at once $776.59: the split costs $24.09 more.
+- Which case applies shows only after the board files are uploaded to JLCPCB (checked 2026-12-22: the assembly options say to upload the Gerber files first). Shipping is extra each time: the calculator showed about $26 for bare boards alone, to its default address; the hand-soldered parts come from other sellers with their own shipping.
+- If the test finds a fault in the board, the split saves most of a full 6-board order; if it finds none, it costs the amount above plus a second shipping.
 - The all-at-once figures include the pack rounding, so they differ by under $1 from PRICE_6 (about $735 and $785.55, both with its $30 bare-board allowance).
 
 ## Check
