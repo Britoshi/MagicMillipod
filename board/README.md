@@ -14,7 +14,8 @@ Work in progress. **Nothing here is ready to order.** The firmware in the repo's
 - **Placement, version 3:** every part has its place and passed its checks, except two small points accepted on purpose. Picture: `b6/design/placement.png`.
 - **Board file:** `b6/kicad/magicmillipod_b6.kicad_pcb`, fully wired, not yet approved. The thick power copper is in. Printed labels placed and checked (2026-12-21). The four control wires at the gate driver U7 are drawn and checked (2026-12-21). All signal wires are drawn and checked (2026-12-21): every connection is made, two separate rebuilds from scratch give the identical board, and every check passes (power 1150, wiring 1257, KiCad's rule check with 0 open connections and 0 schematic differences). Still to come before ordering: the factory files, the price, the case and the owner's approval. **Do not order this board yet.** The fridge light's ground wire
   (NT2 to PGND_FR) now goes to the fridge switch Q8 in `make_power.py`, checked on 2026-12-21: the power copper passes all its checks. Still to fix: printed labels that overlap. See `b6/kicad/PROGRESS.md`.
-- **Still to come:** signal wires, factory files and price, case.
+- **Case:** `b6/case/` (tray and lid for the Mega with our board on top), checked 2026-12-21: 19 of 19 checks, 12 of 12 planted faults caught, rebuilt and rechecked by the main agent. Not printed; the Mega and the plugs are not measured yet (see `b6/case/README.md`, NOT CONFIRMED).
+- **Still to come:** factory files and price, then the owner's approval.
 
 ## Left out of this branch
 
