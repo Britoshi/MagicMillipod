@@ -6,7 +6,8 @@ Run with KiCad's Python after `kicad-cli pcb drc` (build.sh does both). Writes k
   - courtyards_overlap: measured here (size of the overlap of the two real courtyards) and compared with the two
     parts' outlines in design/placement.json. A pair passes only if placement.json lists it under "ganged" and the
     overlap is no deeper than the depth declared there (+0.05 mm).
-  - every other violation must match an entry in kicad/drc_explained.json (type + the parts it names).
+  - every other violation must match an entry in kicad/drc_explained.json (type + the parts it names; where the entry
+    lists "nets", every track or via it names must be on one of them).
   - schematic parity (the report must come from `kicad-cli pcb drc --schematic-parity`, with build/unrouted.kicad_sch
     beside the board): any difference between board and schematic fails; none can be explained away.
 Exit 0 when every violation passes; 1 when anything does not; 2 when the report is missing.
@@ -40,6 +41,17 @@ def refs_of(v):
     out = set()
     for it in v['items']:
         out.update(REF.findall(it['description']))
+    return out
+
+
+NET = re.compile(r'^(?:Track|Via|Arc) \[([^\]]+)\]')
+
+
+def nets_of(v):
+    # nets of the tracks/vias a violation names; an entry with "nets" matches only when every one is listed
+    out = set()
+    for it in v['items']:
+        out.update(NET.findall(it['description']))
     return out
 
 
@@ -111,7 +123,7 @@ for v in drc['violations']:
         continue
     hit = None
     for k, e in enumerate(explained):
-        if e['type'] == t and set(e['refs']) == refs:
+        if e['type'] == t and set(e['refs']) == refs and ('nets' not in e or (nets_of(v) and nets_of(v) <= set(e['nets']))):
             hit = k
             break
     if hit is None:

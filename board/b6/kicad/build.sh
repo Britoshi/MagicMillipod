@@ -3,6 +3,7 @@
 # schematic's netlist with design/netlist.json, run KiCad's DRC with schematic parity, gate every result, and draw
 # the pictures and the schematic PDF. Headless; nothing is downloaded or installed.
 #   sh kicad/build.sh
+# The finished board takes two more steps after this, with the same Python: make_power.py, then make_signals.py.
 # Exit status: 0 all good; otherwise the step that failed (its message is printed).
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"

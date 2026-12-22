@@ -1,0 +1,92 @@
+{
+ "about": "DRC violations (other than unconnected items and courtyard overlaps, which drc_check.py measures and lists) that are known and left as they are, each with the reason. drc_check.py fails on anything not listed here. Match is by violation type and the exact set of parts it names.",
+ "explained": [
+  {
+   "type": "clearance",
+   "refs": [
+    "U8"
+   ],
+   "why": "KiCad's stock SOT-23-8 footprint (pad pitch 0.65) leaves 0.15 mm between neighbouring pads; the board rule is 0.20. The 0.15 gap is the maker's own pad design and is above JLCPCB's 0.127 mm minimum (about the pad gap of every SOT-23-8 board); not changed"
+  },
+  {
+   "type": "clearance",
+   "refs": [
+    "U9"
+   ],
+   "why": "KiCad's stock SOT-23-8 footprint (pad pitch 0.65) leaves 0.15 mm between neighbouring pads; the board rule is 0.20. The 0.15 gap is the maker's own pad design and is above JLCPCB's 0.127 mm minimum (about the pad gap of every SOT-23-8 board); not changed"
+  },
+  {
+   "type": "clearance",
+   "refs": [
+    "U10"
+   ],
+   "why": "KiCad's stock SOT-23-8 footprint (pad pitch 0.65) leaves 0.15 mm between neighbouring pads; the board rule is 0.20. The 0.15 gap is the maker's own pad design and is above JLCPCB's 0.127 mm minimum (about the pad gap of every SOT-23-8 board); not changed"
+  },
+  {
+   "type": "silk_overlap",
+   "refs": [
+    "D9",
+    "U2"
+   ],
+   "why": "the pin names printed on the sound board's own silkscreen (footprint MagicMillipod:AudioFX_Amp_2217, read only) run over D9, a low part that stands under the sound board by design (placement.json keep-out 'U2'); the board is only a print overlap, mask clips the ink. Left as it is"
+  },
+  {
+   "type": "silk_overlap",
+   "refs": [
+    "D11",
+    "U2"
+   ],
+   "why": "the pin names printed on the sound board's own silkscreen (footprint MagicMillipod:AudioFX_Amp_2217, read only) run over D11, a low part that stands under the sound board by design (placement.json keep-out 'U2'); the board is only a print overlap, mask clips the ink. Left as it is"
+  },
+  {
+   "type": "silk_overlap",
+   "refs": [
+    "C15",
+    "D4"
+   ],
+   "why": "silk outline of C15 touches the outline of D4; the parts do not collide (placement.json has no courtyard overlap). Printing is clipped by the mask; left as it is"
+  },
+  {
+   "type": "silk_overlap",
+   "refs": [
+    "R33",
+    "U2"
+   ],
+   "why": "the pin names printed on the sound board's own silkscreen (footprint MagicMillipod:AudioFX_Amp_2217, read only) run over R33, a low part that stands under the sound board by design (placement.json keep-out 'U2'); the board is only a print overlap, mask clips the ink. Left as it is"
+  },
+  {
+   "type": "silk_over_copper",
+   "refs": [
+    "D6",
+    "U2"
+   ],
+   "why": "the pin names printed on the sound board's own silkscreen (footprint MagicMillipod:AudioFX_Amp_2217, read only) run over D6, a low part that stands under the sound board by design (placement.json keep-out 'U2'); the board is only a print overlap, mask clips the ink. Left as it is"
+  },
+  {
+   "type": "silk_over_copper",
+   "refs": [
+    "D11",
+    "U2"
+   ],
+   "why": "the pin names printed on the sound board's own silkscreen (footprint MagicMillipod:AudioFX_Amp_2217, read only) run over D11, a low part that stands under the sound board by design (placement.json keep-out 'U2'); the board is only a print overlap, mask clips the ink. Left as it is"
+  },
+  {
+   "type": "silk_over_copper",
+   "refs": [
+    "R33",
+    "U2"
+   ],
+   "why": "the pin names printed on the sound board's own silkscreen (footprint MagicMillipod:AudioFX_Amp_2217, read only) run over R33, a low part that stands under the sound board by design (placement.json keep-out 'U2'); the board is only a print overlap, mask clips the ink. Left as it is"
+  },
+  {
+   "type": "track_width",
+   "refs": [],
+   "why": "PGND_FR is in the FR_POWER class (3.6 mm warning rule), but the wire from NT2 pin 1 to Q8's source pins carries no fridge current in normal use; decisions 4.4 and 11 row 31 size it for NT2's 2 A at 1.0 mm (gate G5.link, checked by check_board.py). It is drawn 1.0 mm on purpose"
+  },
+  {
+   "type": "track_dangling",
+   "refs": [],
+   "why": "the stub that leaves Q4's gate pad at (135.69, 5.75) to the left, its way out (brief item 3); the signal router continues it to U9 pin 6 (net GATE_UV)"
+  }
+ ]
+}

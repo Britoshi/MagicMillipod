@@ -81,7 +81,25 @@
   {
    "type": "track_width",
    "refs": [],
-   "why": "PGND_FR is in the FR_POWER class (3.6 mm warning rule), but the wire from NT2 pin 1 to Q8's source pins carries no fridge current in normal use; decisions 4.4 and 11 row 31 size it for NT2's 2 A at 1.0 mm (gate G5.link, checked by check_board.py). It is drawn 1.0 mm on purpose"
+   "why": "PGND_FR is in the FR_POWER class (3.6 mm warning rule), but the wire from NT2 pin 1 to Q8's source pins carries no fridge current in normal use; decisions 4.4 and 11 row 31 size it for NT2's 2 A at 1.0 mm (gate G5.link, checked by check_board.py). It is drawn 1.0 mm on purpose Since brief K the same net also has 0.25 mm wires from make_signals.py to small-signal pads (U10.2, C19.2, C21.2, C23.2, C33.2, R13.2, R41.2, LED3.1, J3.2, C22.2): each of these pads also joins the PGND_FR copper, and the paths that carry fridge current are measured by check_board.py --power (G4, G5, W rows), which must pass. Narrowed to net PGND_FR on 2026-12-21 (it used to match a thin wire on any net).",
+   "nets": [
+    "PGND_FR"
+   ]
+  },
+  {
+   "type": "track_width",
+   "refs": [],
+   "nets": [
+    "FR_24V",
+    "FR_IN_F",
+    "SRC_FR",
+    "UV_IN_F",
+    "UV_12V",
+    "UV_SW",
+    "PGND_UV",
+    "SRC_UV"
+   ],
+   "why": "0.25 mm wires from make_signals.py to the small-signal pins of the UV and fridge power nets (the sense, enable, VS and SRC pins of U9 and U10, their resistor dividers and capacitors, and LED taps). These pins carry micro- to milliamps; the net classes ask 3.6 to 10.9 mm because they are sized for the load current, which flows in the planes and wide tracks that check_board.py --power measures (G1, G2, G4, G5, W rows). Added 2026-12-21 after reading every such wire by net."
   },
   {
    "type": "track_dangling",

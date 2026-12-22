@@ -1,0 +1,445 @@
+#!/usr/bin/env python3
+"""Draws the signal wires on magicmillipod_b6.kicad_pcb.  Run after make_power.py (brief K), with KiCad's Python:
+    sh build.sh ; $KPY make_power.py ; $KPY make_signals.py
+Order: (1) the current-carrying nets, one at a time, at the widths below; (2) every other net together, by negotiated
+congestion (sig_router.c: PathFinder, McMurchie & Ebeling 1995, A* inside; compiled here with clang into build/);
+(3) GND pieces still apart after the fill; a via in any fill island that hangs on one pad.
+Every GND pad is wired in (2), so the fill does not have to carry it.  Widths follow IPC-2221 (the W table of check_board.py) with margin.
+Safe to rerun: the power board is kept in build/power.kicad_pcb and always the starting point.  make_power.py's copper is
+never touched: it, the H rule areas and the board edge are walls."""
+import collections
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+
+import pcbnew
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+BUILD = os.path.join(HERE, 'build')
+OUT = os.path.join(HERE, 'magicmillipod_b6.kicad_pcb')
+BASE = os.path.join(BUILD, 'power.kicad_pcb')
+MARK = 'signals by make_signals.py'
+PRO = [os.path.join(HERE, 'magicmillipod_b6.' + e) for e in ('kicad_pro', 'kicad_prl')]
+KEEP = {p: open(p, 'rb').read() for p in PRO if os.path.exists(p)}
+PLC = json.load(open(os.path.join(ROOT, 'design', 'placement.json')))
+mm, tomm, FCU, BCU = pcbnew.FromMM, pcbnew.ToMM, pcbnew.F_Cu, pcbnew.B_Cu
+CU = (FCU, BCU)
+
+b = pcbnew.LoadBoard(OUT)
+if b.GetTitleBlock().GetComment(8) == MARK:
+    b = pcbnew.LoadBoard(BASE)
+else:
+    shutil.copy2(OUT, BASE)
+    shutil.copy2(PRO[0], BASE[:-len('pcb')] + 'pro')
+    b = pcbnew.LoadBoard(BASE)
+
+
+# ------------------------------------------------------------------ geometry
+def contour(ps, i=0):
+    o = ps.COutline(i)
+    return [(tomm(o.CPoint(j).x), tomm(o.CPoint(j).y)) for j in range(o.PointCount())]
+
+
+def item_poly(t, layer):
+    s = pcbnew.SHAPE_POLY_SET()
+    t.TransformShapeToPolygon(s, layer, 0, mm(0.005), pcbnew.ERROR_OUTSIDE)
+    return s
+
+
+class Item:
+    def __init__(self, net, kind, layers, polys, ref='', num='', pos=(0, 0)):
+        self.net, self.kind, self.layers, self.polys, self.ref, self.num, self.pos = net, kind, layers, polys, ref, num, pos
+
+
+def items():
+    out = []
+    for f in b.GetFootprints():
+        for p in f.Pads():
+            npth = p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH
+            polys = {l: item_poly(p, l) for l in CU if p.IsOnLayer(l) or npth}
+            out.append(Item('' if npth else p.GetNetname(), 'npth' if npth else 'pad', tuple(polys), polys,
+                            f.GetReference(), p.GetNumber(), (tomm(p.GetPosition().x), tomm(p.GetPosition().y))))
+    for t in b.GetTracks():
+        ls = CU if t.GetClass() == 'PCB_VIA' else (t.GetLayer(),)
+        out.append(Item(t.GetNetname(), 'via' if t.GetClass() == 'PCB_VIA' else 'track', tuple(ls), {l: item_poly(t, l) for l in ls},
+                        pos=(tomm(t.GetPosition().x), tomm(t.GetPosition().y))))
+    return out
+
+
+def zone_items():
+    """(walls, fills): the outlines of every non-GND copper area, and the filled pieces of every area."""
+    walls, fills = [], []
+    for z in b.Zones():
+        if z.GetIsRuleArea():
+            continue
+        l = FCU if z.IsOnLayer(FCU) else BCU
+        if z.GetNetname() != 'GND':
+            s = pcbnew.SHAPE_POLY_SET(z.Outline())
+            s.Fracture()
+            for i in range(s.OutlineCount()):
+                p = pcbnew.SHAPE_POLY_SET()
+                p.AddOutline(s.COutline(i))
+                walls.append(Item(z.GetNetname(), 'zone', (l,), {l: p}))
+        s = z.GetFilledPolysList(l)
+        for i in range(s.OutlineCount()):
+            p = pcbnew.SHAPE_POLY_SET()
+            p.AddOutline(s.COutline(i))
+            fills.append(Item(z.GetNetname(), 'fill', (l,), {l: p}))
+    return walls, fills
+
+
+def touch(a, c):
+    for l in a.layers:
+        if l in c.polys:
+            if not a.polys[l].BBox().Intersects(c.polys[l].BBox()):
+                continue
+            s = pcbnew.SHAPE_POLY_SET(a.polys[l])
+            s.BooleanIntersection(c.polys[l])
+            if s.OutlineCount():
+                return True
+    return False
+
+
+def clusters(its, hold=('pad',)):
+    """its: one net's items.  Returns lists of items joined by copper, only those holding a pad."""
+    par = list(range(len(its)))
+
+    def find(i):
+        while par[i] != i:
+            par[i] = par[par[i]]
+            i = par[i]
+        return i
+    boxes = [{l: i.polys[l].BBox() for l in i.layers} for i in its]
+    for i in range(len(its)):
+        for j in range(i + 1, len(its)):
+            if find(i) != find(j) and any(l in boxes[j] and boxes[i][l].Intersects(boxes[j][l]) for l in boxes[i]) and touch(its[i], its[j]):
+                par[find(i)] = find(j)
+    g = collections.defaultdict(list)
+    for i, it in enumerate(its):
+        g[find(i)].append(it)
+    return [c for c in g.values() if any(i.kind in hold for i in c)]
+
+
+def by_net(all_items):
+    d = collections.defaultdict(list)
+    for i in all_items:
+        d[i.net].append(i)
+    return d
+
+
+# GND pads that KiCad's rule check found starved of thermal spokes: other nets stay this much further off them
+STARVED = {('U6', '10'), ('U6', '1'), ('JP1', '2'), ('R27', '2'), ('SW3', '2'), ('SW4', '2'), ('C28', '2'), ('C29', '2')}
+STARVED_EXTRA = 0.6
+SOUND = (0.8, 24.5, 51.8, 54.2)        # make_power.py's sound ground pour (gate G7); its neck to U5 is x 23.9 to 26.6
+# where a GND wire may not go, so the sound ground stays joined to the rest at U5's pad only: (layers, no vias, box)
+GND_BAN = [(1, 0, (SOUND[0] - 0.6, SOUND[1] - 0.6, SOUND[2] + 0.6, SOUND[1])),
+           (1, 0, (SOUND[0] - 0.6, SOUND[1], SOUND[0], SOUND[3])), (1, 0, (SOUND[2], SOUND[1], SOUND[2] + 0.6, SOUND[3])),
+           (1, 0, (SOUND[0] - 0.6, SOUND[3], 23.9, SOUND[3] + 0.6)), (1, 0, (26.6, SOUND[3], SOUND[2] + 0.6, SOUND[3] + 0.6)),
+           (0, 1, (SOUND[0] - 0.9, SOUND[1] - 0.9, SOUND[2] + 0.9, SOUND[3] + 0.9))]
+
+
+# ------------------------------------------------------------------ the router job
+def box(x0, y0, x1, y1):
+    return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+
+BODY = {p['ref']: p['body'] for p in PLC['parts'] if p.get('body')}
+# hard keep-outs for new wires (BOARD_NOTES.md section 3): (layer mask 1 top / 2 bottom, rectangle)
+KEEPOUT = [(1, BODY[r]) for r in ('J2', 'J7', 'Q3', 'Q4', 'Q5')] + [
+    (1, (80.0, 72.5, 92.0, 80.0)),       # where the strip's GND wire enters the fill (gate W.GND)
+    (1, (23.9, 53.6, 26.6, 57.0))]       # the sound ground's neck to U5 (gate G7)
+SOFT = [(1, 1.5, 0.8, 24.5, 51.8, 54.2),     # top, over the sound board's own ground pour
+        (1, 1.0, 68.0, 58.0, 95.0, 90.0),    # top, round the W.GND path
+    (1, 8.0, 24.0, 64.0, 58.0, 96.0)]   # top, round U11's tab: its GND area is the heatsink (gate G3, 600 mm2)
+
+
+WHERE = []
+def run(nets, w, clear, sclear, via=0.6, viacost=15, iters=60, extra_keep=(), log=False):
+    """nets: {net name: [cluster, ...]}.  Returns (segments, vias, failed {net: n}, conflicting nets)."""
+    walls, _ = zone_items()
+    its = items() + walls
+    codes = {}
+    code = lambda n: codes.setdefault(n, len(codes))
+    lines = ['G %g %g %g %g %g %d' % (w, clear, via, sclear, viacost, iters)]
+    ids = {}
+
+    def poly(pid, mask, netc, vb, extra, pts):
+        lines.append('P %d %d %d %d %g %d %s' % (pid, mask, netc, vb, extra, len(pts), ' '.join('%.3f %.3f' % p for p in pts)))
+
+    def emit(it):
+        if id(it) in ids:
+            return ids[id(it)]
+        pid = ids[id(it)] = len(ids)
+        netc = code(it.net) if it.net else -2
+        same = len(it.layers) == 2 and it.kind in ('pad', 'via', 'npth')
+        groups = [(3, it.layers[0])] if same else [(1 if l == FCU else 2, l) for l in it.layers]
+        for mask, l in groups:
+            for i in range(it.polys[l].OutlineCount()):
+                poly(pid, mask, netc, 1 if it.kind in ('pad', 'via', 'npth') else 0,
+                     0.05 if it.kind == 'npth' else STARVED_EXTRA if w < 1 and it.kind == 'pad' and (it.ref, it.num) in STARVED else 0.0,
+                     contour(it.polys[l], i))
+        return pid
+    for it in its:
+        emit(it)
+    for z in b.Zones():
+        if z.GetIsRuleArea() and z.GetDoNotAllowTracks():
+            mask = (1 if z.IsOnLayer(FCU) else 0) + (2 if z.IsOnLayer(BCU) else 0)
+            poly(-1, mask, -2, 1, -clear, contour(z.Outline()))
+    for mask, r in KEEPOUT + list(extra_keep):
+        if list(nets) == ['GND'] and r[:2] == (23.9, 53.6):      # the neck is the sound return's own way to U5
+            continue
+        poly(-1, mask, -2, 0, -clear, box(*r))
+    for f in b.GetFootprints():      # stay off through-hole GND pads, so their thermal spokes keep their copper
+        for p in f.Pads():
+            if p.GetNetname() == 'GND' and p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH and w < 1:
+                bb = p.GetBoundingBox()
+                lines.append('K 3 4 %g %g %g %g' % (tomm(bb.GetX()) - 0.9, tomm(bb.GetY()) - 0.9, tomm(bb.GetRight()) + 0.9, tomm(bb.GetBottom()) + 0.9))
+    for s in SOFT:
+        lines.append('K %d %g %g %g %g %g' % s)
+    for mask, novia, r in GND_BAN:
+        lines.append('B %d %d %d %g %g %g %g' % ((code('GND'), mask, novia) + r))
+    for f in b.GetFootprints():      # the sound board's own ground pins: no bottom wire from outside reaches them
+        for p in f.Pads():
+            if f.GetReference() == 'U2' and p.GetNetname() == 'GND':
+                x_, y_ = tomm(p.GetPosition().x), tomm(p.GetPosition().y)
+                lines.append('B %d 2 0 %g %g %g %g' % (code('GND'), x_ - 1.6, y_ - 1.6, x_ + 1.6, y_ + 1.6))
+    for n, cls in nets.items():
+        parts = []
+        for c in cls:
+            k = [emit(i) for i in c]
+            parts.append('%d %s' % (len(k), ' '.join(map(str, k))))
+        lines.append('N %d %d %s' % (code(n), len(cls), ' '.join(parts)))
+    job, res = os.path.join(BUILD, 'sig_job.txt'), os.path.join(BUILD, 'sig_routes.txt')
+    open(job, 'w').write('\n'.join(lines) + '\n')
+    p = subprocess.run([ROUTER, job, res], stderr=None if log else subprocess.DEVNULL)
+    if p.returncode:
+        raise SystemExit('router failed %d' % p.returncode)
+    name = {v: k for k, v in codes.items()}
+    segs, vias, failed, bad = [], [], {}, []
+    for ln in open(res):
+        f = ln.split()
+        if f[0] == 'S':
+            segs.append((name[int(f[1])], FCU if f[2] == '0' else BCU, tuple(map(float, f[3:]))))
+        elif f[0] == 'V':
+            vias.append((name[int(f[1])], float(f[2]), float(f[3])))
+        elif f[0] == 'F':
+            failed[name[int(f[1])]] = int(f[2])
+        elif f[0] == 'X':
+            WHERE.append((name[int(f[1])], 'TB'[int(f[2])], float(f[3]), float(f[4])))
+        elif f[0] == 'C':
+            bad.append(name[int(f[1])])
+    return segs, vias, failed, bad
+
+
+def add_track(netname, layer, width, x0, y0, x1, y1):
+    t = pcbnew.PCB_TRACK(b)
+    t.SetStart(pcbnew.VECTOR2I(mm(x0), mm(y0)))
+    t.SetEnd(pcbnew.VECTOR2I(mm(x1), mm(y1)))
+    t.SetWidth(mm(width))
+    t.SetLayer(layer)
+    t.SetNet(b.FindNet(netname))
+    b.Add(t)
+
+
+def add_via(netname, x, y, dia=0.6, drill=0.3):
+    v = pcbnew.PCB_VIA(b)
+    v.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
+    v.SetViaType(pcbnew.VIATYPE_THROUGH)
+    v.SetLayerPair(FCU, BCU)
+    v.SetWidth(mm(dia))
+    v.SetDrill(mm(drill))
+    v.SetNet(b.FindNet(netname))
+    b.Add(v)
+
+
+def via_fits(netname, x, y, dia, its):
+    s = pcbnew.SHAPE_POLY_SET()
+    s.NewOutline()
+    for k in range(16):
+        s.Append(mm(x + (dia / 2 + 0.21) * math.cos(k * math.pi / 8)), mm(y + (dia / 2 + 0.21) * math.sin(k * math.pi / 8)))
+    me = Item(netname, 'via', CU, {l: s for l in CU})
+    if any(z.GetIsRuleArea() and z.GetDoNotAllowVias() and touch(me, Item('', 'area', CU, {l: z.Outline() for l in CU})) for z in b.Zones()):
+        return False
+    return not any(i.net != netname and touch(me, i) for i in its)
+
+
+def draw(segs, vias, width):
+    for n, l, p in segs:
+        add_track(n, l, width, *p)
+    for n, x, y in vias:
+        add_via(n, x, y)
+
+
+def stitch_islands():
+    """A piece of GND fill that holds through-hole GND pads but no via hangs on those pads alone (KiCad then reports their
+    thermal spokes as going to an isolated island): give it one via into the fill on the other layer."""
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    all_ = items()
+    fills = [i for i in zone_items()[1] if i.net == 'GND']
+    gvias = [i for i in all_ if i.net == 'GND' and i.kind == 'via']
+    pads = [i for i in all_ if i.net == 'GND' and i.kind == 'pad' and len(i.layers) == 2]
+    for f in fills:
+        l = f.layers[0]
+        if any(touch(f, v) for v in gvias) or sum(touch(f, p) for p in pads) != 1:
+            continue
+        other = [o for o in fills if o.layers[0] != l]
+        box_ = f.polys[l].BBox()
+        x0, y0, x1, y1 = (tomm(v) for v in (box_.GetX(), box_.GetY(), box_.GetRight(), box_.GetBottom()))
+        spots = [(x0 + 0.25 * i, y0 + 0.25 * j) for i in range(int((x1 - x0) * 4) + 1) for j in range(int((y1 - y0) * 4) + 1)]
+        for x, y in spots:
+            pt = pcbnew.VECTOR2I(mm(x), mm(y))
+            around = [pcbnew.VECTOR2I(mm(x + dx), mm(y + dy)) for dx, dy in ((0, 0), (0.32, 0), (-0.32, 0), (0, 0.32), (0, -0.32))]
+            if not all(f.polys[l].Collide(q) for q in around):
+                continue
+            if any(all(o.polys[o.layers[0]].Collide(q) for q in around) for o in other) and via_fits('GND', x, y, 0.6, all_) \
+                    and all(math.dist((x, y), p.pos) > 1.6 for p in pads):
+                add_via('GND', x, y)
+                print('  stitched a GND island at', round(x, 2), round(y, 2))
+                break
+
+
+def save():
+    b.GetTitleBlock().SetComment(8, MARK)
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    pcbnew.SaveBoard(OUT, b)
+    for p, data in KEEP.items():
+        open(p, 'wb').write(data)
+
+
+ROUTER = os.path.join(BUILD, 'sig_router')
+subprocess.run(['clang', '-O3', '-ffast-math', '-o', ROUTER, os.path.join(HERE, 'sig_router.c')], check=True)
+
+# ------------------------------------------------------------------ stage 1: the nets that carry current
+# (net, from ref.pad, to ref.pad, width mm); widths tried in turn if the first does not fit
+STAGE1 = [
+    ('GND', 'U5.2', 'U2.2', (1.0, 0.8, 0.6)),       # the sound board's return (W.GND 1 A), inside its own pour
+    ('SRC_S', 'Q1.1', 'Q2.1', (2.0, 1.5)),
+    ('VIN_SETUP', 'J1.1', 'F1.1', (2.5, 2.0, 1.5)),
+    ('VIN_SETUP_F', 'F1.2', 'Q1.5', (2.5, 2.0, 1.5)),
+    ('VIN_PROT', 'Q2.5', 'U5.1', (1.5, 1.0, 0.8)),
+    ('VIN_PROT', 'Q2.5', 'U3.1', (1.5, 1.0, 0.8)),
+    ('VIN_PROT', 'Q2.5', 'U11.1', (1.0, 0.6)),
+    ('+5V', 'U3.3', 'J6.1', (1.5, 1.2, 0.8)),
+    ('+5V', 'U3.3', 'J5.1', (1.5, 1.2, 0.8)),
+    ('+5V', 'U3.3', 'J4.1', (1.5, 1.2, 0.8)),
+    ('GND', 'U3.2', 'J6.3', (1.5, 1.0, 0.6)),
+    ('GND', 'U3.2', 'J5.3', (1.5, 1.0, 0.6)),
+    ('GND', 'U3.2', 'J4.3', (1.5, 1.0, 0.6)),
+    ('+5V_SFX', 'U5.3', 'U2.1', (1.2, 0.8, 0.5)),
+    ('V8_REG', 'U11.3', 'D7.2', (0.8, 0.5)),
+    ('V8_REG', 'D7.2', 'R42.1', (0.5,)),
+    ('VIN_MEGA', 'D7.1', 'J16.8', (0.8, 0.5)),
+    ('SPK_P', 'J10.1', 'J11.1', (0.6, 0.4)),
+    ('SPK_N', 'J10.2', 'J11.2', (0.6, 0.4)),
+]
+# the three source pads side by side of Q1 and Q2, joined by one bar each
+for x, ys in ((13.04, (89.44, 91.98)), (31.05, (91.68, 94.2))):
+    add_track('SRC_S', FCU, 1.0, x, ys[0], x, ys[1])
+report = []
+for n, a, z, widths in STAGE1:
+    cl = clusters(by_net(items() + (zone_items()[1] if n != 'GND' else []))[n])    # GND: draw the return even where the fill joins
+    has = lambda c, pin: any(i.kind == 'pad' and '%s.%s' % (i.ref, i.num) == pin for i in c)
+    ca, cz = next(c for c in cl if has(c, a)), next(c for c in cl if has(c, z))
+    if ca is cz:
+        report.append((n, a, z, 'already joined'))
+        continue
+    for w in widths:
+        segs, vias, failed, bad = run({n: [ca, cz]}, w, 0.25, 0.25, via=0.8, viacost=3000 if w >= 2 else 250, iters=1)
+        if not failed:
+            break
+    if failed:
+        report.append((n, a, z, 'NOT ROUTED'))
+        continue
+    draw(segs, [], w)
+    for _, x, y in vias:
+        if w >= 1:       # 1.78 A and 3 A needs more plating than one barrel: up to four vias inside the track's own width
+            others = items() + zone_items()[0]
+            done_ = [(x + dx, y + dy) for dx, dy in ((-0.55, -0.55), (-0.55, 0.55), (0.55, -0.55), (0.55, 0.55), (-0.95, 0), (0.95, 0), (0, -0.95), (0, 0.95))
+                     if via_fits(n, x + dx, y + dy, 0.8, others)]
+            keep_ = []
+            for q in done_:
+                if len(keep_) < (4 if w >= 2 else 2) and all(math.dist(q, k) >= 0.95 for k in keep_):
+                    keep_.append(q)
+                    add_via(n, q[0], q[1], 0.8, 0.4)
+            print('  via group at', (x, y), len(keep_))
+        else:
+            add_via(n, x, y, 0.8, 0.4)
+    report.append((n, a, z, '%.2f mm, %d vias %s' % (w, len(vias), [(x, y) for _, x, y in vias])))
+for r in report:
+    print('stage1', *r)
+save()
+if '--stage1' in sys.argv:
+    raise SystemExit
+
+# ------------------------------------------------------------------ stages 2 and 3: every other net, together
+netmap = {}
+grouped = by_net(items() + zone_items()[1])
+for n, its in grouped.items():
+    if n and n != 'GND' and not n.startswith('unconnected-'):
+        cl = clusters(its)
+        if len(cl) > 1:
+            netmap[n] = cl
+# Two pins at U9 cannot be joined while make_power.py's GATE_UV wire runs north and east of U9.7 / U9.8 and PGND_UV covers the
+# whole bottom layer there: the only way out of that pocket is the 0.96 mm slot under U9, room for one wire.  They are left
+# out (and reported) so that the rest can settle.  See BOARD_NOTES.md section 5 for the change that frees them.
+LEFT = [('SRC_UV', 'U9', '8'), ('UV_IN_F', 'U9', '5')]
+for n, ref, num in LEFT:
+    netmap[n] = [c for c in netmap[n] if not any(i.kind == 'pad' and i.ref == ref and i.num == num for i in c)]
+netmap = {n: c for n, c in netmap.items() if len(c) > 1}
+# short wires first
+span = lambda n: (lambda xs, ys: max(xs) - min(xs) + max(ys) - min(ys))([i.pos[0] for c in netmap[n] for i in c if i.kind == 'pad'],
+                                                                         [i.pos[1] for c in netmap[n] for i in c if i.kind == 'pad'])
+netmap = {n: netmap[n] for n in sorted(netmap, key=span)}
+# GND does not rely on the fill, which the signal wires chop into pieces: every GND pad is wired (0.25 mm) as part of the same
+# negotiation, to the tree that starts at J1's sleeve (main ground) or at U5's pad (sound ground).  The fill comes on top.
+gnd = [i for i in items() if i.net == 'GND']
+groups = clusters(gnd, hold=('pad', 'via'))
+root_pads = {('J1', '2'), ('J1', '3'), ('U5', '2')}
+root = [i for c in groups if any(k.kind == 'pad' and (k.ref, k.num) in root_pads for k in c) for i in c]
+netmap['GND'] = [root] + [c for c in groups if c[0] not in root and any(k.kind == 'pad' for k in c)]
+print('signal nets to route:', len(netmap), 'connections:', sum(len(c) - 1 for c in netmap.values()))
+segs, vias, failed, bad = run(netmap, 0.25, 0.2, 0.25, iters=160, log=True)
+print('failed', failed, 'still overlapping', bad)
+for w_ in WHERE:
+    print('  at', *w_)
+if bad:
+    segs = [s for s in segs if s[0] not in bad]
+    vias = [v for v in vias if v[0] not in bad]
+print('left out on purpose', LEFT)
+draw(segs, vias, 0.25)
+
+# ------------------------------------------------------------------ GND: join what the new wires cut off the fill
+for turn in range(4):
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    cl = clusters(by_net(items() + zone_items()[1])['GND'], hold=('pad', 'via'))
+    cl.sort(key=lambda c: -sum(i.kind == 'pad' for i in c))
+    print('GND pieces', len(cl))
+    if len(cl) == 1:
+        break
+    for w in (0.5, 0.25):
+        segs, vias, failed, bad = run({'GND': cl}, w, 0.2, 0.2, iters=1)
+        draw(segs, vias, w)
+        print('  GND wires at', w, 'not reached', failed, 'drew', len(segs), len(vias))
+        for c in cl[1:]:
+            print('    piece', [('%s.%s' % (i.ref, i.num)) if i.kind == 'pad' else i.kind for i in c if i.kind in ('pad', 'via')][:6])
+        if not failed:
+            break
+        pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+        cl = clusters(by_net(items() + zone_items()[1])['GND'], hold=('pad', 'via'))
+        cl.sort(key=lambda c: -sum(i.kind == 'pad' for i in c))
+        if len(cl) == 1:
+            break
+save()
+stitch_islands()
+save()
+left_ = {}
+for n_, g_ in by_net(items() + zone_items()[1]).items():
+    if n_ and not n_.startswith('unconnected-'):
+        k_ = len(clusters(g_))
+        if k_ > 1:
+            left_[n_] = k_
+print('done: nets still in pieces', left_)

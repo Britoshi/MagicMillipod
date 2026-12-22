@@ -43,3 +43,14 @@ drc_check: 0 unexplained, parity 0, unconnected 209 -> 198. All env switches in 
 Open, older than brief J: UV_GATE wire stops 0.12 mm short of R9 pad 2.
 ## Brief J CHECKED by the main agent (2026-12-21): four U7 wires drawn by default; UV_GATE gap closed.
 Rerun from scratch, no env switches: --power PASS 1129 checks 0 FAIL (G1 36/36, G5 9/9, W 34 pass, 14 not confirmed = signal-stage power nets); --unrouted PASS 983; drc_check PASSED (48, all explained; the 11 new ones are the rerouted PGND_FR link's segments under the existing track_width reason); parity 0; unconnected 209 -> 197; reach 0 cut off. UV_GATE's wire to R9 pad 2 ended 0.12 short: now ends on the pad (only R10.1 to TP8 left, signal stage). Left for the signal stage: V8_REG D7.2 to R42.1 and U11 to D7.
+Brief K (make_signals.py + sig_router.c): stage 1 (current nets) draws all 15; attempts 1-3 of signal routing did not converge (U9 corner pocket).
+Attempt 4 running: better negotiation + hard legalize pass; PLATE= switch (off by default) tests signal vias through bottom PGND_UV.
+Stages 1-3 drawn and saved: all nets except SRC_UV U9.8 and UV_IN_F U9.5 (pocket shut by make_power's GATE_UV wire). Grid 0.05 mm (0.1 missed header pad gaps).
+Next: GND stage (pads cut off the fill), checks, pictures, BOARD_NOTES section 5.
+Signals converge (0 overlaps). GND stage added: restart with GND_FIRST when signals wall off a GND pad. Now checking G3 (U11 tab area), thermals, DRC.
+First full result: 2 left (U9.8, U9.5), GND one piece; open: G7 (a GND wire bridges sound ground), 2 VIN_PROT via groups, 5 starved thermals. Fixing.
+GND restart-with-cut-pads oscillated; now every GND pad is a connection in the negotiation (fill is extra).
+Now 4 left (U9.8, U9.5 pocket; VOL_UP, RING1_DATA not converged at 60 its), --power 0 FAIL. Raising ITERS.
+Cleaned make_signals.py; now the clean end-to-end run from build/power.kicad_pcb.
+Pictures + BOARD_NOTES section 5 next.
+## Brief K ENDED (2026-12-21): signals drawn by make_signals.py; NOT complete: U9.8 and U9.5 left (walled by make_power's GATE_UV wire). --power 0 FAIL, drc_check PASSED, --routed 4 FAIL. See BOARD_NOTES.md section 5.

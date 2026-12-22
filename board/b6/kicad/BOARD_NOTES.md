@@ -6,6 +6,8 @@
 3. `drv_router.py`: 0.05 mm grid A* router. No longer called by `make_power.py`; the four U7 wires are explicit polylines.
 4. Checks: `../tests/kicad/check_board.py magicmillipod_b6.kicad_pcb --power`, `drc_check.py build/drc_final.json` (after `kicad-cli pcb drc ... --refill-zones --schematic-parity`), `../tests/placement/reach.py ../design/placement.json` (runs on placement.json, so it cannot see copper or wires).
 
+5. `make_signals.py` (after 1 and 2): draws the signal wires on `magicmillipod_b6.kicad_pcb` (section 5). Full order: `sh build.sh`, then `$KPY make_power.py`, then `$KPY make_signals.py`.
+
 ## 2. Measured gate figures (board as built, 2026-12-21)
 - G1 (UV loop, per net, F.Cu / B.Cu): UV_IN 5.94, UV_IN_F 5.19 / 4.49 (was 5.99; its bottom stripe is now 1.5 mm narrower), SRC_UV 4.56 / 5.50, UV_12V 4.24, UV_SW 4.49, PGND_UV 4.21 / 4.24 mm narrowest way (needs 4.2 split over both layers; all pass). Stitching vias 11 to 34 per pad.
 - G2 (drain pads): outline joined 77 % Q3, 66 % Q4, 77 % Q5; copper round the pad 954 / 1195 / 746 mm2 on F.Cu, 940 / 1013 / 734 mm2 on B.Cu, 127 / 147 / 105 vias.
@@ -47,3 +49,30 @@ Differences from the brief:
 - The GND zone edge was not pulled west (PGND_FR has 0.25 mm without it).
 - FR_DRV_OUT leaves the top channel at (87.6, 86.8) by a via, so no top copper crosses the GND fill there.
 - V8_REG's bridge to pin 6 runs at x 98.7, and pin 1 joins pin 8 straight across on top.
+
+
+## 5. Signal wiring (brief K, `make_signals.py`, 2026-12-21)
+**Result: 2 connections are NOT drawn: U9.8 (SRC_UV) and U9.5 (UV_IN_F).** The board must not be ordered like this: U9 is the UV-side gate driver.
+
+Why: the GATE_UV wire from `make_power.py` (`stage_wires`) runs north and east of U9.7 / U9.8, and PGND_UV covers the whole bottom layer there. The only way out of that corner is the 0.96 mm slot under U9, room for one wire, and no 0.6 mm via fits.
+Smallest fix found (two changes, neither made, both need the owner's yes):
+1. In `stage_wires`, let GATE_UV go (106.265, 9.74) to (109.0, 9.74), down the slot to y 11.6 and enter U9.6 from the west, instead of running east to x 111.2.
+2. Let signal vias pass through the bottom PGND_UV plate in the U9 corner (about x 103 to 130, y 6.5 to 26, away from the G1 loop).
+Tried only on the U9 signal nets alone, in a scratch copy: all joined. With the PGND_UV pads' own vias routed in the same trial, one UV_IN_F pin was still left, and it was not tried on the whole board. With change 1 alone, one pin is left.
+
+**Method.** `sig_router.c` (compiled into `build/` with clang on each run): 0.05 mm grid, A*, negotiated congestion (PathFinder, McMurchie and Ebeling 1995). It starts from `build/power.kicad_pcb` (a copy of make_power's board), so it can be rerun. One run takes about 6 minutes.
+
+**Widths** (stage 1, mm; needed by IPC-2221 in brackets): VIN_SETUP and VIN_SETUP_F 2.5 (1.37); SRC_S 2.0 (1.37); VIN_PROT to U3 and U5 1.5 (0.67), to U11 1.0; V8_REG 0.8 and 0.5; VIN_MEGA 0.8; +5V 1.5 (0.41); +5V_SFX 1.2 (0.30); SPK_P and SPK_N 0.6 (0.14); GND U3 to J4/J6 1.5 / 1.0 (0.41); sound return U2.2 to U5.2 0.6 (0.30).
+Stage-1 vias are 0.8 / 0.4 mm, in groups of 2 to 4 where one barrel is not enough. Everything else: 0.25 mm tracks, 0.6 / 0.3 vias.
+
+**Totals:** 273 vias added (869 on the board); 3.75 m of track added (4.37 m in all).
+
+**Unusual, to know:**
+- Signal-to-signal clearance ended at 0.20 mm (the board rule), not the brief's 0.25.
+- Every GND pad has its own 0.25 mm wire as well as the fill, because the signal wires cut the fill into pieces. 8 extra vias tie fill islands.
+- No wire or via of GND crosses the edge of the sound ground pour (gate G7).
+- Pads U6.1, U6.10, JP1.2, R27.2, SW3.2, SW4.2, C28.2, C29.2 keep 0.6 mm extra room round them (thermal spokes).
+- DRC `track_width` warnings went from 15 to 137. All are on UV_POWER / FR_POWER nets or PGND (thin sense and supply taps). `drc_check.py` passes them only because its PGND_FR entry names no part, so read them as not individually reviewed. G1, G4 and the W rows still pass.
+- `--routed` keeps one FAIL that wiring cannot clear: `D.drc:clearance 18`, the 0.15 mm pad gaps of U8, U9 and U10 (explained in `drc_explained.json`, identical on the unwired board).
+
+**Checks:** `--power` PASS, 0 FAIL. `--routed` 4 FAIL: the two U9 pins (R.net twice, D.unconnected once) and the clearance item above. `drc_check.py`: PASSED, 2 unconnected, parity 0. Pictures: `build/routed_top.png`, `build/routed_bottom.png`.
