@@ -33,6 +33,14 @@ EDGE_MIN = 0.5        # copper to board outline, mm
 MIN_RING_COPPER = 0.15  # copper ring around every plated hole, mm
 MIN_RING_MASK = 0.10    # mask opening past every component hole, mm
 GND_MIN_FRACTION = 0.10  # GND fill area on each copper layer, fraction of the board
+VIA_PAD_GAP = 0.10    # via copper to the copper of any pad of a factory-soldered (SMD) part, whatever the nets
+# The three tooling holes for JLCPCB Economic assembly: written here, not read from the board or placement.json (brief O,
+# moved along the edge so KiCad does not find them inside a mounting hole's courtyard).  1.152 mm non-plated holes, 0.148
+# solder-mask expansion: https://jlcpcb.com/help/article/How-to-add-tooling-holes-for-PCB-assembly-order
+TOOLING_HOLES = (("TH1", 2.1, 7.75), ("TH2", 142.25, 2.1), ("TH3", 147.9, 92.25))
+TOOLING_DRILL = 1.152
+TOOLING_MASK = 0.148    # opening past the hole, each side
+TOOLING_CLEAR = 2.5     # copper-free disc across, both layers
 
 # extension -> (layer, X2 file function, file polarity)
 LAYERS = {
@@ -1147,6 +1155,9 @@ def run_checks(zip_path, facts, placement, svg_dir=None):
             m_ = re.search(r"Clear([\d.]+)mm", h.get("footprint", ""))
             exp.append({"ref": h["ref"], "pin": "", "x": h["x"], "y": h["y"], "slot": None,
                         "placement_plated": None, "clear_d": float(m_.group(1)) if m_ else None})
+    for ref, x, y in TOOLING_HOLES:
+        exp.append({"ref": ref, "pin": "tooling", "x": x, "y": y, "slot": None, "placement_plated": False,
+                    "clear_d": TOOLING_CLEAR})
     # non-plated locating pegs of the jacks are not in placement.json: taken from the board (NOT an independent check)
     have = [(p["x"], p["y"]) for part in placement["parts"] for p in part["pins"]] + [(e["x"], e["y"]) for e in exp]
     n_pegs = 0
@@ -1283,7 +1294,7 @@ def run_checks(zip_path, facts, placement, svg_dir=None):
                 det.append("NOTE: placement.json and the board disagree on plating for %s; the board is followed" % disagree)
             sizes = sorted(set("%.1f" % h["dia"] for h in holes if h["kind"] == "pad" and not h["plated"]))
             summary = ("%d non-plated holes (%s; board: %d NPTH pads; %s mm), NON-PLATED as the board says%s; at "
-                       "placement.json positions within %.2f mm" % (n_comp, ", ".join(refs), c["pads_NPTH"], "/".join(sizes),
+                       "placement.json positions (tooling holes: this check's own list) within %.2f mm" % (n_comp, ", ".join(refs), c["pads_NPTH"], "/".join(sizes),
                                                                    "", POS_TOL))
         rep.add("holes_" + key.lower(), ok, summary, det)
 
@@ -1564,6 +1575,100 @@ def run_checks(zip_path, facts, placement, svg_dir=None):
             summ.append(dmin)
     rep.add("npth_clear", ok, "no copper on either layer within each non-plated hole's clear diameter from placement.json; "
             "nearest copper to a hole centre %.2f mm" % (min(summ) if summ else -1), det)
+
+    # ---- tooling holes -----------------------------------------------------------------------------------------
+    det, mine = [], []
+    npth = dparsed.get("NPTH")
+    if npth is None:
+        det.append("no NPTH drill file")
+    else:
+        for ref, x, y in TOOLING_HOLES:
+            at = [npth["tools"][n]["dia"] for (n, hx, hy) in npth["hits"] if math.hypot(hx - x, hy - y) <= POS_TOL]
+            if len(at) != 1:
+                det.append("%s: %d non-plated holes at %s (expected 1)" % (ref, len(at), fmt(x, y)))
+            elif abs(at[0] - TOOLING_DRILL) > SIZE_TOL:
+                det.append("%s: drilled %.3f mm, expected %.3f" % (ref, at[0], TOOLING_DRILL))
+            else:
+                mine.append(ref)
+        n_size = sum(1 for (n, hx, hy) in npth["hits"] if abs(npth["tools"][n]["dia"] - TOOLING_DRILL) <= SIZE_TOL)
+        if n_size != len(TOOLING_HOLES):
+            det.append("%d non-plated holes of %.3f mm (expected %d)" % (n_size, TOOLING_DRILL, len(TOOLING_HOLES)))
+    pth = dparsed.get("PTH")
+    near_cu = []
+    for ref, x, y in TOOLING_HOLES:
+        if pth and any(math.hypot(hx - x, hy - y) <= TOOLING_CLEAR / 2 for (n, hx, hy) in pth["hits"]):
+            det.append("%s: a plated hole inside its %.1f mm disc" % (ref, TOOLING_CLEAR))
+        for layer in ("F.Cu", "B.Cu"):
+            if layer not in parsed:
+                det.append("%s missing" % layer)
+                continue
+            d = 99.0
+            for o in parsed[layer]["objs"]:
+                if o.pol != "D":
+                    continue
+                if obj_contains(o, x, y):
+                    d = 0.0
+                    break
+                d = min(d, min((pt_seg_dist(x, y, *sg) - r for sg, r in obj_cores(o)), default=99.0))
+            near_cu.append(d)
+            if d < TOOLING_CLEAR / 2 - 0.001:
+                det.append("%s: %s copper %.3f mm from its centre (the disc is %.2f mm in radius)" % (layer, ref, d, TOOLING_CLEAR / 2))
+        for layer in ("F.Mask", "B.Mask"):
+            fl = [o for o in fidx[layer].near(x, y, POS_TOL) if o.pol == "D"] if layer in fidx else []
+            ring = ring_width(fl, ("round", x, y, TOOLING_DRILL)) if fl else -1.0
+            if abs(ring - TOOLING_MASK) > 0.002:
+                det.append("%s: %s opening is %s, expected %.3f mm past the hole" % (
+                    layer, ref, "%.3f mm past the hole" % ring if ring >= 0 else "missing or smaller than the hole", TOOLING_MASK))
+    rep.add("tooling_holes", not det and len(mine) == 3, "%d of 3 tooling holes: non-plated, %.3f mm, mask opening %.3f mm; "
+            "nearest copper to a centre %.3f mm (needs %.2f)" % (len(mine), TOOLING_DRILL, TOOLING_DRILL + 2 * TOOLING_MASK,
+                                                             min(near_cu) if near_cu else -1, TOOLING_CLEAR / 2), det)
+
+    # ---- no via near a factory-soldered pad --------------------------------------------------------------------
+    # measured in the exported files: via copper = the ViaPad flashes, pads = the flashes that name a pad of an SMD part
+    det = []
+    smd_refs = {f["ref"] for f in facts["footprints"] if f["smd"]}
+    drl = dparsed.get("PTH")
+    via_hits = [(x, y) for (n, x, y) in drl["hits"] if "ViaDrill" in (drl["tools"][n]["attr"] or "")] if drl else []
+    if not via_hits:
+        det.append("no via holes in the PTH file")
+    n_pads, least, n_flash = 0, 99.0, []
+    want_pads = sum(1 for p in facts["pads"] if p["ref"] in smd_refs and "F.Cu" in p["layers"])
+    for layer in ("F.Cu", "B.Cu"):
+        if layer not in parsed:
+            det.append("%s missing" % layer)
+            continue
+        flashes = [o for o in parsed[layer]["objs"] if o.kind == "F" and o.pol == "D"]
+        vias = [o for o in flashes if o.ta.get(".AperFunction") == "ViaPad"]
+        n_flash.append(len(vias))
+        vix = PointIndex(0.5)
+        for o in vias:
+            vix.add(o.x, o.y, o)
+        for x, y in via_hits:
+            if not vix.near(x, y, POS_TOL):
+                det.append("%s: via hole at %s has no via pad flash, so it cannot be measured" % (layer, fmt(x, y)))
+        pads = [o for o in flashes if o.to.get(".P", "").split(",")[0] in smd_refs]
+        if layer == "F.Cu":
+            n_pads = len(pads)
+            if len(pads) < want_pads or {o.to[".P"].split(",")[0] for o in pads} != smd_refs:
+                det.append("F.Cu: %d pad flashes of %d parts found; the board has %d pads of %d SMD parts" % (
+                    len(pads), len({o.to[".P"].split(",")[0] for o in pads}), want_pads, len(smd_refs)))
+        for pad in pads:
+            cores = obj_cores(pad)
+            reach = max(math.hypot(sg[k] - pad.x, sg[k + 1] - pad.y) + r for sg, r in cores for k in (0, 2))
+            for v in vias:
+                rv = v.ap.circle_d / 2
+                if math.hypot(v.x - pad.x, v.y - pad.y) > reach + rv + 0.5:
+                    continue
+                d = 0.0 if obj_contains(pad, v.x, v.y) else min(pt_seg_dist(v.x, v.y, *sg) - r for sg, r in cores)
+                gap = d - rv
+                least = min(least, gap)
+                if gap < VIA_PAD_GAP - 0.0005:
+                    det.append("%s: via at %s (%s) is %.3f mm from pad %s (%s)" % (
+                        layer, fmt(v.x, v.y), v.to.get(".N", ""), gap, pad.to[".P"], "centre on the pad" if d <= 0 else
+                        "overlaps" if gap < 0 else "too close"))
+    rep.add("via_pad_gap", not det, "%d vias checked (%s via pads on F.Cu/B.Cu) against %d pad copper flashes of %d "
+            "factory-soldered parts: nearest %.3f mm (needs %.2f)" % (len(via_hits), "/".join(map(str, n_flash)), n_pads,
+                                                                len(smd_refs), least, VIA_PAD_GAP), det)
 
     # ---- one coordinate origin --------------------------------------------------------------------------------
     # Measured per file, not borrowed from the other checks: each file's features are paired with the nearest

@@ -52,14 +52,14 @@ Differences from the brief:
 
 
 ## 5. Signal wiring (brief K, finished by brief L, `make_signals.py`, 2026-12-21)
-**Result: every connection is drawn.** DRC on the finished board: 0 unconnected, parity 0; left are warnings only (141 `track_width`, 10 `silk_overlap`, 4 `silk_over_copper`). `--routed` PASS 1257 checks, 0 FAIL; `--power` PASS 1150 checks, 0 FAIL, 0 not confirmed; `drc_check.py` PASSED.
+**Result: every connection is drawn.** DRC on the finished board: 0 unconnected, parity 0; left are warnings only (141 `track_width`, 10 `silk_overlap`, 4 `silk_over_copper`). `--routed` PASS 1260 checks, 0 FAIL; `--power` PASS 1153 checks, 0 FAIL, 0 not confirmed; `drc_check.py` PASSED.
 
-**Method.** `sig_router.c` (compiled into `build/` with clang on each run): 0.05 mm grid, A*, negotiated congestion (PathFinder, McMurchie and Ebeling 1995). It starts from `build/power.kicad_pcb` (a copy of make_power's board), so it can be rerun. A full run (build.sh, make_power, make_signals) takes about 6 minutes on this Mac.
+**Method.** `sig_router.c` (compiled into `build/` with clang on each run): 0.05 mm grid, A*, negotiated congestion (PathFinder, McMurchie and Ebeling 1995). It starts from `build/power.kicad_pcb` (a copy of make_power's board), so it can be rerun. A full run (build.sh, make_power, make_signals) took 14 minutes on this Mac with two running side by side (brief O).
 
 **Widths** (stage 1, mm; needed by IPC-2221 in brackets): VIN_SETUP and VIN_SETUP_F 2.5 (1.37); SRC_S 2.0 (1.37); VIN_PROT to U3 and U5 1.5 (0.67), to U11 1.0; V8_REG 0.8 and 0.5; VIN_MEGA 0.8; +5V 1.5 (0.41); +5V_SFX 1.2 (0.30); SPK_P and SPK_N 0.6 (0.14); GND U3 to J4/J6 1.5 / 1.0 (0.41); sound return U2.2 to U5.2 0.6 (0.30).
 Stage-1 vias are 0.8 / 0.4 mm, in groups of 2 to 4 where one barrel is not enough. Everything else: 0.25 mm tracks, 0.6 / 0.3 vias. Signal-to-signal clearance ends at 0.20 mm (the board rule), not 0.25.
 
-**Totals:** 884 vias on the board (597 from make_power); 4.46 m of track (0.65 m from make_power).
+**Totals:** 885 vias on the board (596 from make_power); 4.46 m of track (0.65 m from make_power).
 
 **What brief L changed.**
 - *Same board every run.* KiCad saves items in UUID order and breaks ties between zones of equal priority by UUID, and make_power's UUIDs are new every run. `make_signals.py` now gives every item a UUID made from its content (`fixed_uuids`), refills from the re-read file (`save`), and sorts what it hands the router. Three runs from build.sh and two more from make_power gave a byte-identical `magicmillipod_b6.kicad_pcb`. The router's input is still not always the same: in two dumped runs the first 22 router jobs matched and job 23 (a late GND join) differed in filled-outline points (for example 192 against 191); the cause is not found and the board came out the same. make_power's own output still differs from run to run in its filled areas (for example FR_IN top 13.36 or 14.29 mm2, bottom PGND_UV 1215.3 or 1217.8 mm2): use the board only after make_signals.
@@ -74,3 +74,23 @@ Stage-1 vias are 0.8 / 0.4 mm, in groups of 2 to 4 where one barrel is not enoug
 - The `track_width` warnings are all on UV_POWER / FR_POWER nets or PGND (thin sense and supply taps). `drc_check.py` passes them by net name, so read them as not individually reviewed. G1, G4 and the W rows pass.
 
 Pictures: `build/routed_top.png`, `build/routed_bottom.png`.
+
+### Brief O (2026-12-21): tooling holes, and no via within 0.1 mm of a factory-soldered pad
+**Tooling holes** (JLCPCB Economic assembly, [page](https://jlcpcb.com/help/article/How-to-add-tooling-holes-for-PCB-assembly-order)): TH1 (2.1, 7.75), TH2 (142.25, 2.1), TH3 (147.9, 92.25): 1.152 mm non-plated, mask opening 1.448, a 2.5 mm copper-free disc on both layers; board only, out of the BOM and position file (`make_board.py`). The brief's spots (2.1, 7.2), (142.8, 2.1), (147.9, 92.8) made KiCad report `npth_inside_courtyard` with H1, H2 and H4 (centres 3.72 mm from H, 4.12 needed); moved along the board edge to 4.20 (the main agent's approval). One GND stitching via, at (3, 9), is no longer placed (it would reach into TH1's disc).
+**The via rule:** via copper at least 0.1 mm from the copper of every pad of every SMD-attribute footprint, whatever the nets. The brief's list of five counted only holes reaching a pad; copper to copper there were 19 (11 from make_power, 8 from make_signals).
+
+| make_power via | From | To | mm |
+|---|---|---|---|
+| FR_SW, Q8 pad 5 | (137.05, 83.30) | (136.85, 83.00) | 0.36 |
+| FR_SW, Q8 pad 5 | (137.95, 83.30) | (136.85, 83.82) | 1.22 |
+| FR_SW, Q8 (did not break the rule; moved to make room, drills 0.5 apart) | (137.05, 84.20) | (137.15, 84.57) | 0.38 |
+| FR_SW, Q8 pad 5 | (137.95, 84.20) | (137.95, 84.27) | 0.07 |
+| FR_IN_F, Q6 pad 5 | (129.30, 66.10) | (128.89, 66.10) | 0.41 |
+| SRC_FR x3, Q6 pads 1-3 | (130.4 / 131.4 / 132.4, 69.10) | y 69.20 | 0.10 |
+| SRC_FR x3, Q7 pads 1-3 | (135.55, 65.4 / 66.4 / 67.4) | x 135.38 | 0.17 |
+| UV_DRV_OUT, U7 pad 7 (its two tracks follow) | (101.35, 34.25) | (101.46, 34.25) | 0.11 |
+
+A first try with one Q8 via east of the FR_SW square narrowed FR_OUT_P (G4) from 1.89 to 1.77 mm, so all four stay in the square.
+**Stage-1 vias by net, before to after:** SRC_S 7 to 8, +5V_SFX 1 to 2, VIN_PROT 4 to 4, VIN_SETUP 4 to 4, VIN_SETUP_F 4 to 4.
+**Results:** two from-scratch runs byte-identical (sha1 `9ff09e8f6608cdddcd478a7c870336401f9421a1`). `--power` 1153 checks 0 FAIL, `--routed` 1260 checks 0 FAIL; G1, G2 and G4 figures are the same as on the finished board before this change (PGND_UV 4.21 F / 4.24 B, UV_12V 4.24 / 4.24). DRC 0 unconnected, parity 0, the same 155 warnings. Nearest via to a factory pad: 0.108 mm. Copper nearest each tooling hole edge: TH1 0.67 (GND), TH2 0.92 (SRC_UV), TH3 3.08 (FR_SW).
+**make_signals.py:** vias keep 0.15 mm from factory pads (router walls for vias only, and `via_fits`); footprint rule areas are walls too. A stage-1 via group that loses spots to the rule searches further out (no more than half the track width) and takes the fullest of a few sweep orders.

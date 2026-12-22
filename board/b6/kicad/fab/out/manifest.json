@@ -1,19 +1,19 @@
 {
  "board": "magicmillipod_b6.kicad_pcb",
- "board_sha1": "ef60ae059abd261ab5ab6187542cc142e8fccb3b",
+ "board_sha1": "9ff09e8f6608cdddcd478a7c870336401f9421a1",
  "zip": "magicmillipod_b6-fab.zip",
- "zip_sha1": "a71ff2b24b6e3ace562c41482c1d9fe6c77a6228",
+ "zip_sha1": "e2577acc78225bf094448a1d84d069b29c2fc757",
  "members": {
-  "magicmillipod_b6-F_Cu.gtl": "c95ee4fbe7fa45f7a7d457eebd086ebb9af20bba",
-  "magicmillipod_b6-B_Cu.gbl": "44862ca6b2bce9b52169939a9aaa0941dfe416cc",
-  "magicmillipod_b6-F_Mask.gts": "02dbbf76e3db93b29e3fde9dc25f8387473280d3",
-  "magicmillipod_b6-B_Mask.gbs": "2b05cc2dc62118e59cd86cea3a554d25a00b35cb",
-  "magicmillipod_b6-F_Silkscreen.gto": "390fee26d7e918756c608688dfcea4c618a43b2f",
-  "magicmillipod_b6-B_Silkscreen.gbo": "c83186e451fc31b27bb141da566a9d23e68464d7",
-  "magicmillipod_b6-F_Paste.gtp": "b4d3edda69d5971766a7867787b7bd1842ad78cf",
-  "magicmillipod_b6-Edge_Cuts.gm1": "60dea3ee8487c06429c1b4d5c574aeba8ec01f57",
-  "magicmillipod_b6-PTH.drl": "f00a6e82f9ee7bc011a08ef1a9d8df9b6b7cb22c",
-  "magicmillipod_b6-NPTH.drl": "271ccb727315d3dde8b5d4784e4fcf48fabf5bb3"
+  "magicmillipod_b6-F_Cu.gtl": "f554a8a8e2b0390717d20084f6a4bb0c01777b8a",
+  "magicmillipod_b6-B_Cu.gbl": "9714c85ce44d1d259b806d16fc6dbb2c9cd5b02f",
+  "magicmillipod_b6-F_Mask.gts": "feb86bd60e310c2933a2be3e3ac6674b9451f8ba",
+  "magicmillipod_b6-B_Mask.gbs": "098cab8fd7c55ae40222b3fe6ba713c9414b4ff5",
+  "magicmillipod_b6-F_Silkscreen.gto": "a2fb7b9a7ddf7e99f15e3dabc7bd2f163e54108a",
+  "magicmillipod_b6-B_Silkscreen.gbo": "7593a60583f791d4eb20b1cfc47b958e46c8561e",
+  "magicmillipod_b6-F_Paste.gtp": "843501103a02e0c7ee10cab5bd4d4d70a41a4a06",
+  "magicmillipod_b6-Edge_Cuts.gm1": "d5133242e8b4d8e40b712d907f5b8780bf71df2c",
+  "magicmillipod_b6-PTH.drl": "7638d561bc8154ae8d8e1b2bf09f83c1bc44502c",
+  "magicmillipod_b6-NPTH.drl": "e3689a48a83c0325ecb7f6990c82bd878a6a69e4"
  },
  "assembly": {
   "magicmillipod_b6-bom.csv": "ccdc71a303086b62d8a7d289fbb76fe8f91961dd",

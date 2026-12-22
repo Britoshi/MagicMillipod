@@ -331,6 +331,54 @@ for h in PLC['holes']:
     b.Add(z)
 
 
+# ---- tooling holes for JLCPCB Economic PCBA ("tooling holes are a must"): 1.152 mm round non-plated holes with 0.148 mm
+# solder-mask expansion, two or three in opposite corners, away from traces
+# (https://jlcpcb.com/help/article/How-to-add-tooling-holes-for-PCB-assembly-order).  Board only: not in the schematic,
+# the BOM or the position file.  Each carries a keep-out on both layers, 2.5 mm across, so no copper comes near.
+# Spots: brief O gave (2.1, 7.2), (142.8, 2.1), (147.9, 92.8); there KiCad reports each hole inside its mounting hole's
+# courtyard (npth_inside_courtyard with H1, H2, H4; centres 3.72 from H, 4.12 needed).  Moved along the board edge, so
+# each hole edge stays about 1.5 mm from the board edge and the centre is 4.20 from its H (approved 2026-12-21).
+TOOLING_HOLES = (('TH1', 2.1, 7.75), ('TH2', 142.25, 2.1), ('TH3', 147.9, 92.25))
+TH_DRILL, TH_MASK, TH_CLEAR, TH_SEG = 1.152, 0.148, 2.5, 32
+for ref, x, y in TOOLING_HOLES:
+    fp = pcbnew.FOOTPRINT(b)
+    fp.SetReference(ref)
+    fp.SetValue('tooling hole %g mm' % TH_DRILL)
+    fp.Reference().SetVisible(False)
+    fp.Value().SetVisible(False)
+    fp.SetPosition(V(x, y))
+    fp.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
+    pad = pcbnew.PAD(fp)
+    pad.SetAttribute(pcbnew.PAD_ATTRIB_NPTH)
+    pad.SetShape(pcbnew.F_Cu, pcbnew.PAD_SHAPE_CIRCLE)
+    pad.SetSize(pcbnew.F_Cu, pcbnew.VECTOR2I(mm(TH_DRILL), mm(TH_DRILL)))     # pad = hole: no copper
+    pad.SetDrillSize(pcbnew.VECTOR2I(mm(TH_DRILL), mm(TH_DRILL)))
+    pad.SetLayerSet(pcbnew.PAD.UnplatedHoleMask())
+    pad.SetLocalSolderMaskMargin(mm(TH_MASK))
+    pad.SetPosition(V(x, y))
+    fp.Add(pad)
+    z = pcbnew.ZONE(fp)
+    z.SetIsRuleArea(True)
+    ls = pcbnew.LSET()
+    ls.AddLayer(pcbnew.F_Cu)
+    ls.AddLayer(pcbnew.B_Cu)
+    z.SetLayerSet(ls)
+    z.SetDoNotAllowTracks(True)
+    z.SetDoNotAllowVias(True)
+    z.SetDoNotAllowZoneFills(True)
+    z.SetDoNotAllowPads(False)          # its own hole
+    z.SetDoNotAllowFootprints(False)
+    z.SetZoneName('%s no copper %g' % (ref, TH_CLEAR))
+    ol = z.Outline()
+    ol.NewOutline()
+    r = TH_CLEAR / 2 / math.cos(math.pi / TH_SEG)          # the polygon goes round the circle, not inside it
+    for k in range(TH_SEG):
+        a = 2 * math.pi * (k + 0.5) / TH_SEG
+        ol.Append(mm(x + r * math.cos(a)), mm(y + r * math.sin(a)))
+    fp.Add(z)
+    b.Add(fp)
+
+
 # ---- Mega ICSP keep-outs: bottom side, no footprint (rule area), from placement.json keepouts marked to_check
 for k in PLC['keepouts']:
     if not k['owner'].startswith('ICSP'):

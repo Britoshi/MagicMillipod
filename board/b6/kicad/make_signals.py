@@ -181,6 +181,28 @@ def by_net(all_items):
     return d
 
 
+# No via copper within 0.1 mm (fab/check_fab.py) of the copper of any pad of a factory-soldered part (SMD attribute), whatever
+# the nets: solder runs into a via in or at a pad.  Vias are placed with VIA_PAD_GAP, a little more than the limit.
+VIA_PAD_GAP = 0.15
+
+
+SMD_PADS = []
+
+
+def smd_pads():
+    """The copper outlines of every pad of every factory-soldered part, in an order made of geometry only (parts never move)."""
+    if not SMD_PADS:
+        SMD_PADS.extend(item_poly(p, l) for f in footprints() if f.GetAttributes() & pcbnew.FP_SMD
+                        for p in sorted(f.Pads(), key=lambda p: (p.GetNumber(), p.GetPosition().x, p.GetPosition().y))
+                        for l in CU if p.IsOnLayer(l))
+    return SMD_PADS
+
+
+def rule_areas():
+    """The board's rule areas and those inside footprints (the tooling holes' copper-free discs)."""
+    return [z for z in list(b.Zones()) + [z for f in footprints() for z in f.Zones()] if z.GetIsRuleArea()]
+
+
 # GND pads that KiCad's rule check found starved of thermal spokes: other nets stay this much further off them
 STARVED = {('U6', '10'), ('U6', '1'), ('JP1', '2'), ('R27', '2'), ('SW3', '2'), ('SW4', '2'), ('C28', '2'), ('C29', '2')}
 STARVED_EXTRA = 0.6
@@ -235,8 +257,11 @@ def run(nets, w, clear, sclear, via=0.6, viacost=15, iters=60, extra_keep=(), lo
         return pid
     for it in its:
         emit(it)
-    for z in b.Zones():
-        if z.GetIsRuleArea() and z.GetDoNotAllowTracks():
+    for s in smd_pads():        # layer mask 0: walls for vias only, for every net (a one-net job skips its own large pads)
+        for i in range(s.OutlineCount()):
+            poly(-1, 0, -2, 1, VIA_PAD_GAP - clear, contour(s, i))
+    for z in rule_areas():
+        if z.GetDoNotAllowTracks():
             mask = (1 if z.IsOnLayer(FCU) else 0) + (2 if z.IsOnLayer(BCU) else 0)
             poly(-1, mask, -2, 1, -clear, contour(z.Outline()))
     for mask, r in KEEPOUT + list(extra_keep):
@@ -312,7 +337,10 @@ def via_fits(netname, x, y, dia, its):
     for k in range(16):
         s.Append(mm(x + (dia / 2 + 0.21) * math.cos(k * math.pi / 8)), mm(y + (dia / 2 + 0.21) * math.sin(k * math.pi / 8)))
     me = Item(netname, 'via', CU, {l: s for l in CU})
-    if any(z.GetIsRuleArea() and z.GetDoNotAllowVias() and touch(me, Item('', 'area', CU, {l: z.Outline() for l in CU})) for z in b.Zones()):
+    if any(z.GetDoNotAllowVias() and touch(me, Item('', 'area', CU, {l: z.Outline() for l in CU})) for z in rule_areas()):
+        return False
+    pt = pcbnew.VECTOR2I(mm(x), mm(y))
+    if any(p.Collide(pt, mm(dia / 2 + VIA_PAD_GAP)) for p in smd_pads()):
         return False
     return not any(i.net != netname and touch(me, i) for i in its)
 
@@ -439,14 +467,29 @@ for n, a, z, widths in STAGE1:
     for _, x, y in vias:
         if w >= 1:       # 1.78 A and 3 A needs more plating than one barrel: up to four vias inside the track's own width
             others = items() + zone_items()[0]
-            done_ = [(x + dx, y + dy) for dx, dy in ((-0.55, -0.55), (-0.55, 0.55), (0.55, -0.55), (0.55, 0.55), (-0.95, 0), (0.95, 0), (0, -0.95), (0, 0.95))
-                     if via_fits(n, x + dx, y + dy, 0.8, others)]
-            keep_ = []
-            for q in done_:
-                if len(keep_) < (4 if w >= 2 else 2) and all(math.dist(q, k) >= 0.95 for k in keep_):
-                    keep_.append(q)
-                    add_via(n, q[0], q[1], 0.8, 0.4)
+            # the usual offsets first; where factory pads rule some out, further spots on a 0.05 mm grid, nearest first,
+            # no further than half the track's width (the track's rounded end on both layers covers them)
+            offs = [(-0.55, -0.55), (-0.55, 0.55), (0.55, -0.55), (0.55, 0.55), (-0.95, 0), (0.95, 0), (0, -0.95), (0, 0.95)]
+            half = int(w / 2 / 0.05 + 1e-9)
+            offs += sorted(((i * 0.05, j * 0.05) for i in range(-half, half + 1) for j in range(-half, half + 1)
+                            if math.hypot(i, j) * 0.05 <= w / 2 + 1e-9), key=lambda o: (round(math.hypot(*o), 6), o))
+            old_ = [(tomm(t.GetPosition().x), tomm(t.GetPosition().y)) for t in b.GetTracks() if t.GetClass() == 'PCB_VIA']
+            spots = [(x + dx, y + dy) for dx, dy in offs]
+            spots = [q for q in spots if all(math.dist(q, k) >= 0.95 for k in old_) and via_fits(n, q[0], q[1], 0.8, others)]
+            cap, keep_ = 4 if w >= 2 else 2, []
+            # greedy, nearest first; if that leaves a place empty, sweeps across the free spots; the fullest group wins
+            for key in (None, lambda q: (q[0], q[1]), lambda q: (q[1], q[0]), lambda q: (-q[0], q[1]), lambda q: (-q[1], q[0])):
+                got = []
+                for q in spots if key is None else sorted(spots, key=key):
+                    if len(got) < cap and all(math.dist(q, k) >= 0.95 for k in got):
+                        got.append(q)
+                if len(got) > len(keep_):
+                    keep_ = got
+            for q in keep_:
+                add_via(n, q[0], q[1], 0.8, 0.4)
             print('  via group at', (x, y), len(keep_))
+            if not keep_:
+                raise SystemExit('make_signals: no via of the group at %s fits (%s)' % ((x, y), n))
         else:
             add_via(n, x, y, 0.8, 0.4)
     report.append((n, a, z, '%.2f mm, %d vias %s' % (w, len(vias), [(x, y) for _, x, y in vias])))

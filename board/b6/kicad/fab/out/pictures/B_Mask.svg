@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1264" height="896" viewBox="-4 -8 158.0 112.0">
 <rect x="-4" y="-8" width="158.0" height="112.0" fill="#161616"/>
 <text x="-3" y="-5.2" font-family="Helvetica,Arial" font-size="2.2" fill="#bbbbbb">B.Mask as exported, openings in the solder mask (negative layer), seen from the top: drawn by check_fab.py from the Gerber</text>
+<circle cx="147.9" cy="92.25" r="0.724" fill="#3cbf6e"/>
 <circle cx="3.159" cy="33.189" r="1.35" fill="#3cbf6e"/>
 <polygon points="116.295,7.855 118.095,7.855 118.095,9.655 116.295,9.655" fill="#3cbf6e"/>
 <circle cx="119.735" cy="8.755" r="0.9" fill="#3cbf6e"/>
@@ -81,6 +82,7 @@
 <polygon points="42.915,46.845 44.015,46.845 44.015,47.345 42.915,47.345" fill="#3cbf6e"/>
 <polygon points="43.765,47.095 43.765,45.995 44.265,45.995 44.265,47.095" fill="#3cbf6e"/>
 <circle cx="35.845" cy="46.545" r="0.8" fill="#3cbf6e"/>
+<circle cx="142.25" cy="2.1" r="0.724" fill="#3cbf6e"/>
 <polygon points="124.35,39.9 121.65,39.9 121.65,42.6 124.35,42.6" fill="#3cbf6e"/>
 <circle cx="124.35" cy="39.9" r="0.25" fill="#3cbf6e"/>
 <circle cx="121.65" cy="39.9" r="0.25" fill="#3cbf6e"/>
@@ -231,6 +233,7 @@
 <polygon points="142.2925,56.045 142.2925,57.545 141.7925,57.545 141.7925,56.045" fill="#3cbf6e"/>
 <polygon points="142.0425,57.295 143.5425,57.295 143.5425,57.795 142.0425,57.795" fill="#3cbf6e"/>
 <circle cx="142.7925" cy="51.795" r="1" fill="#3cbf6e"/>
+<circle cx="2.1" cy="7.75" r="0.724" fill="#3cbf6e"/>
 <polygon points="63.515,31.995 62.415,31.995 62.415,33.095 63.515,33.095" fill="#3cbf6e"/>
 <circle cx="63.515" cy="31.995" r="0.25" fill="#3cbf6e"/>
 <circle cx="62.415" cy="31.995" r="0.25" fill="#3cbf6e"/>

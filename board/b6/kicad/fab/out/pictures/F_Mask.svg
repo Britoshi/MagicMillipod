@@ -2,6 +2,7 @@
 <rect x="-4" y="-8" width="158.0" height="112.0" fill="#161616"/>
 <text x="-3" y="-5.2" font-family="Helvetica,Arial" font-size="2.2" fill="#bbbbbb">F.Mask as exported, openings in the solder mask (negative layer): drawn by check_fab.py from the Gerber</text>
 <path d="M49.045,27.295 L49.345,27.295 L49.345,28.795 L49.045,28.795 L49.045,27.295 Z" fill="#3cbf6e" fill-rule="nonzero"/>
+<circle cx="147.9" cy="92.25" r="0.724" fill="#3cbf6e"/>
 <polygon points="126.795,66.045 126.795,66.695 128.095,66.695 128.095,66.045" fill="#3cbf6e"/>
 <circle cx="126.795" cy="66.045" r="0.25" fill="#3cbf6e"/>
 <circle cx="126.795" cy="66.695" r="0.25" fill="#3cbf6e"/>
@@ -536,6 +537,7 @@
 <polygon points="42.695,69.25 42.695,68.3 43.195,68.3 43.195,69.25" fill="#3cbf6e"/>
 <polygon points="42.945,68.55 42.445,68.55 42.445,68.05 42.945,68.05" fill="#3cbf6e"/>
 <polygon points="42.695,68.3 42.695,69.25 42.195,69.25 42.195,68.3" fill="#3cbf6e"/>
+<circle cx="142.25" cy="2.1" r="0.724" fill="#3cbf6e"/>
 <polygon points="134.445,88.65 134.445,88.125 133.545,88.125 133.545,88.65" fill="#3cbf6e"/>
 <circle cx="134.445" cy="88.65" r="0.25" fill="#3cbf6e"/>
 <circle cx="134.445" cy="88.125" r="0.25" fill="#3cbf6e"/>
@@ -1137,6 +1139,7 @@
 <polygon points="45.945,26.25 45.945,25.3 46.445,25.3 46.445,26.25" fill="#3cbf6e"/>
 <polygon points="46.195,25.55 45.695,25.55 45.695,25.05 46.195,25.05" fill="#3cbf6e"/>
 <polygon points="45.945,25.3 45.945,26.25 45.445,26.25 45.445,25.3" fill="#3cbf6e"/>
+<circle cx="2.1" cy="7.75" r="0.724" fill="#3cbf6e"/>
 <polygon points="63.515,31.995 62.415,31.995 62.415,33.095 63.515,33.095" fill="#3cbf6e"/>
 <circle cx="63.515" cy="31.995" r="0.25" fill="#3cbf6e"/>
 <circle cx="62.415" cy="31.995" r="0.25" fill="#3cbf6e"/>

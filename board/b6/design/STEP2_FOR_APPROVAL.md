@@ -50,3 +50,11 @@ The lid labels run sideways and read from the right-hand end (the fridge end) of
 - **The factory checker** compares holes and pads with the board file itself, not with an independent source.
 - From the real parts: J10's drawing, J4's 4-pin sheet, the jacks' case lugs, which LED lead is the short one.
 - 141 rule-check warnings about thin wires, all on the small sense and control pins of the power circuits, pass by net name; not each one looked at.
+
+## After your approval (2026-12-21)
+
+You approved the board and the case with the two fixes. Both are done and checked again from scratch:
+- **Tooling holes:** three 1.152 mm holes, TH1 (2.1, 7.75), TH2 (142.25, 2.1), TH3 (147.9, 92.25), each in a small copper-free ring. They sit 0.55 mm further along the edge than first planned, because at the first spots KiCad found them inside the mounting holes' screw-head areas.
+- **Vias off the soldered pads:** 12 vias moved, not 5. My first count missed the ones that only touch a pad's edge. Q8's moved furthest, 1.2 mm, because the nearest legal spot was that far. The fridge copper widths are unchanged. No via on the board is now closer than 0.1 mm to any pad the board maker solders (885 checked).
+- **Checks:** two clean rebuilds identical; power, wiring and KiCad's rule checks pass, as before; factory files 19 of 19 with 32 of 32 planted faults caught; case 19 of 19. The parts list and the price ($786 for 6) are unchanged.
+- Your three case questions and the "Not confirmed yet" list above still stand.

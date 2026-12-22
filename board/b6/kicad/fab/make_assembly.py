@@ -94,6 +94,8 @@ def main():
             continue
         if re.match(r"H\d", ref):
             c = "mounting holes"
+        elif re.match(r"TH\d", ref):
+            c = "tooling holes for assembly (no part)"
         elif re.match(r"TP\d", ref):
             c = "test points"
         elif ref.startswith("JP"):

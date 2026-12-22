@@ -264,20 +264,29 @@ def stage_fridge(widen=0.2):
         if a['layers'] == ['top', 'bottom']:
             sq.append((a['net'], (x0 + x1) / 2, (y0 + y1) / 2))
         copper(a['net'], a['layers'], [r], prio=2)
+    # brief O: no via copper within 0.1 mm of a factory-soldered pad.  Three of the four FR_SW vias at Q8 pad 5 had to move
+    # off it.  All four stay in the FR_SW square on both layers with drills 0.5 apart, which takes the fourth along too; none
+    # goes east of the square, where it would narrow FR_OUT_P (gate G4).  (net, x, y) of the square's corner -> new spot
+    moved = {('FR_SW', 137.05, 83.3): (136.85, 83.0), ('FR_SW', 137.95, 83.3): (136.85, 83.82),
+             ('FR_SW', 137.05, 84.2): (137.15, 84.57), ('FR_SW', 137.95, 84.2): (137.95, 84.27)}
     for n, cx, cy in sq:
         for dx, dy in ((-0.45, -0.45), (0.45, 0.45), (-0.45, 0.45), (0.45, -0.45)):
-            via(n, cx + dx, cy + dy)
-            VIAS.append((n, cx + dx, cy + dy))
+            x, y = moved.pop((n, round(cx + dx, 3), round(cy + dy, 3)), (cx + dx, cy + dy))
+            via(n, x, y)
+            VIAS.append((n, x, y))
+    if moved:
+        raise SystemExit('make_power: fridge vias to move not found: %s' % sorted(moved))
     copper('FR_IN', ['top'], [(125.2, 82.5, 127.8, 88.0)], prio=2)
     # FR_IN_F: F3 pin 2 up the bottom layer, up to Q6's drain pad through vias beside it
     copper('FR_IN_F', ['bottom'], [(126.6, 62.9, 128.6, 77.6), (126.6, 62.9, 130.3, 67.2)], prio=2)
     copper('FR_IN_F', ['top'], [(128.2, 62.9, 130.3, 67.1)], prio=2)
-    vrow('FR_IN_F', 129.3, 63.7, 3, 0, 1.2)
+    vrow('FR_IN_F', 129.3, 63.7, 2, 0, 1.2)
+    vrow('FR_IN_F', 128.89, 66.1, 1, 0, 0)          # third of the row: off the tip of Q6 pad 5's lead (brief O)
     # SRC_FR: bar over Q6's three source pads, down through vias, along the bottom, up to Q7's source column
     copper('SRC_FR', ['top'], [(129.6, 67.85, 133.25, 69.6), (134.9, 64.7, 137.3, 67.95)], prio=2)
     copper('SRC_FR', ['bottom'], [(129.6, 68.4, 136.4, 70.4), (134.4, 64.4, 136.4, 70.4)], prio=2)
-    vrow('SRC_FR', 130.4, 69.1, 3, 1.0, 0)
-    vrow('SRC_FR', 135.55, 65.4, 3, 0, 1.0)
+    vrow('SRC_FR', 130.4, 69.2, 3, 1.0, 0)          # 0.1 mm clear of Q6 pads 1-3 and Q7 pads 1-3 (brief O)
+    vrow('SRC_FR', 135.38, 65.4, 3, 0, 1.0)
     # FR_24V: Q7's drain pad to F4 pin 1, TP7 and D8's cathode
     copper('FR_24V', ['top'], [(141.0, 60.9, 145.6, 69.0), (143.5, 66.5, 146.2, 71.5)], prio=2)
     # PGND_FR: J3's sleeve to Q8's source pads (through D3 pin 2 and R15 pin 2)
@@ -355,9 +364,9 @@ def stage_wires():
     vrow('PGND_FR', 94.55, 44.7, 2, 0, 0.8)
     vrow('PGND_FR', 134.4, 79.7, 2, 0, 0.8)          # Q8 end: lands in the top PGND_FR copper beside source pads 1-3
     # --- U7 pin 7 (UV_DRV_OUT) to R9: on the bottom past C24/C25 pin 1, so those can join V8_REG on top
-    track('UV_DRV_OUT', 'top', 0.3, [(100.07, 34.36), (101.35, 34.25)])
-    sig_via('UV_DRV_OUT', 101.35, 34.25)
-    track('UV_DRV_OUT', 'bottom', 0.3, [(101.35, 34.25), (103.0, 36.9)])
+    track('UV_DRV_OUT', 'top', 0.3, [(100.07, 34.36), (101.46, 34.25)])
+    sig_via('UV_DRV_OUT', 101.46, 34.25)          # 0.1 mm clear of U7 pad 7 (brief O)
+    track('UV_DRV_OUT', 'bottom', 0.3, [(101.46, 34.25), (103.0, 36.9)])
     sig_via('UV_DRV_OUT', 103.0, 36.9)
     track('UV_DRV_OUT', 'top', 0.3, [(103.0, 36.9), (103.85, 37.99)])
     # --- R9 to R10 and on to Q5's gate through the 0.97 gap under the chip

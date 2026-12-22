@@ -191,6 +191,53 @@ def mut_h1_moved(m):
     return "H1 moved 0.05 mm in x in the NPTH file"
 
 
+def _tooling_hit(L, ref):
+    want = {"TH1": "X2.1Y-7.75", "TH2": "X142.25Y-2.1", "TH3": "X147.9Y-92.25"}[ref]
+    hits = [i for i, ln in enumerate(L) if ln.strip() == want]
+    if len(hits) != 1:
+        raise RuntimeError("tooling hole %s: %d hits %s" % (ref, len(hits), want))
+    return hits[0]
+
+
+def mut_tooling_missing(m):
+    k, s = text(m, "-NPTH.drl")
+    L = lines_of(s)
+    gone = L.pop(_tooling_hit(L, "TH2"))
+    m[k] = "\n".join(L).encode()
+    return "tooling hole TH2 (%s) deleted from the NPTH file" % gone.strip()
+
+
+def mut_tooling_1mm(m):
+    k, s = text(m, "-NPTH.drl")
+    tools = drill_tools(s)
+    L = lines_of(s)
+    hit = L.pop(_tooling_hit(L, "TH1"))
+    new = max(tools) + 1
+    pct = L.index("%")
+    L[pct:pct] = ["; #@! TA.AperFunction,NonPlated,NPTH,ComponentDrill", "T%dC1.000" % new]
+    j = L.index("M30")
+    L[j:j] = ["T%d" % new, hit]
+    m[k] = "\n".join(L).encode()
+    return "tooling hole TH1 drilled 1.000 mm"
+
+
+def mut_via_in_q8_pad(m):
+    k, s = text(m, "-PTH.drl")
+    tools = drill_tools(s)
+    small = min((d, n) for n, (d, a) in tools.items() if "ViaDrill" in a)[1]
+    L = lines_of(s)
+    j = L.index("M30")
+    L[j:j] = ["T%d" % small, "X139.0Y-81.0"]            # inside Q8 pad 5 (FR_SW)
+    m[k] = "\n".join(L).encode()
+    for suffix in ("-F_Cu.gtl", "-B_Cu.gbl"):
+        kk, g = text(m, suffix)
+        ap = re.search(r"%TA\.AperFunction,ViaPad\*%\n%ADD(\d+)C,0\.600000\*%", g).group(1)
+        add = "%%TA.AperFunction,ViaPad*%%\n%%TO.N,FR_SW*%%\nD%s*\nX139000000Y-81000000D03*\n%%TD*%%\n" % ap
+        g = g.replace("M02*", add + "M02*", 1)
+        m[kk] = g.encode()
+    return "a 0.6/0.3 via added inside Q8 pad 5 at (139.0, 81.0), hole and copper on both layers"
+
+
 def mut_npth_into_pth(m):
     kn, sn = text(m, "-NPTH.drl")
     kp, sp = text(m, "-PTH.drl")
@@ -447,6 +494,9 @@ MUTANTS = [
     ("F.Cu_B.Cu_swapped", mut_layers_swapped, "formats"),
     ("zip_without_F.Paste", mut_drop_paste, "zip"),
     ("F.Paste_opening_deleted", mut_paste_flash_deleted, "paste"),
+    ("via_in_Q8_pad", mut_via_in_q8_pad, "via_pad_gap"),
+    ("tooling_hole_missing", mut_tooling_missing, "tooling_holes"),
+    ("tooling_hole_1.0mm", mut_tooling_1mm, "tooling_holes"),
 ]
 
 
