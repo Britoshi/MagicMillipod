@@ -152,6 +152,14 @@ def via_ok(netname, x, y, r=0.3, own_rects=None):
     for hx, hy, cb in HOLES:
         if cb and cb[0] - 0.5 < x < cb[2] + 0.5 and cb[1] - 0.5 < y < cb[3] + 0.5:
             return False
+    for t in b.GetTracks():
+        if t.GetClass() != 'PCB_VIA' and t.GetNetname() != netname:
+            p0, p1 = t.GetStart(), t.GetEnd()
+            ax, ay, bx, by = tomm(p0.x), tomm(p0.y), tomm(p1.x), tomm(p1.y)
+            dx, dy = bx - ax, by - ay
+            u = max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / ((dx * dx + dy * dy) or 1.0)))
+            if math.hypot(x - ax - u * dx, y - ay - u * dy) < r + tomm(t.GetWidth()) / 2 + 0.25:
+                return False
     for n, vx, vy in VIAS:
         if math.hypot(x - vx, y - vy) < 1.0:
             return False
@@ -194,12 +202,10 @@ def uv_rects(a, i):
     return [(min(xs), min(ys), max(xs), max(ys))]
 
 
-BOTTOM_EDGE_Y = 95.35
-TRIM_LOCAL = os.environ.get('TRIM_LOCAL', '0') == '1'      # brief I: cut the bottom copper only where FR_DRV_OUT passes the peg holes
+# Room for the four wires at U7 (design/briefs/J_U7_lane_plan.md)
+BOTTOM_EDGE_Y = 95.35                 # bottom copper stops here (not 96.1) where FR_DRV_OUT passes J2's and J7's peg holes
 TRIM_X = {'PGND_UV': (90.2, 95.8), 'UV_SW': (109.8, 115.3)}
-DRV_TRIM = os.environ.get('DRV_TRIM', '0') == '1'       # experiment: trim the bottom copper above J2's and J7's peg holes (BOARD_NOTES.md)
-UV_INF_SHAVE = float(os.environ.get('UV_INF_SHAVE', '0'))
-UV_IN_SHAVE = float(os.environ.get('UV_IN_SHAVE', '0'))
+UV_INF_SHAVE = 92.0                   # UV_IN_F stripe, BOTTOM layer only: east edge 93.5 -> 92.0 (the signal lanes)
 PITCH = {'SRC_UV': 2.0, 'PGND_UV': 2.0}
 DROP = {}     # PGND_UV plate beside D2 and C11 (x 95-97.25, y 44.5-53.5): D2.2's pad already touches the PGND_UV strip; the wire strip needs the room
 
@@ -213,8 +219,8 @@ def stage_uv():
         rects = uv_rects(a, i)
         # brief H: FR_DRV_OUT runs along the bottom edge above J2's and J7's peg holes, so the bottom copper of PGND_UV (J2) and
         # UV_SW (J7) stops at BOTTOM_EDGE_Y instead of 96.1 (0.75 mm less, between the sleeve lugs' own pads)
-        if a['net'] in ('PGND_UV', 'UV_SW') and DRV_TRIM:
-            lo, hi = TRIM_X[a['net']] if TRIM_LOCAL else (-1e9, 1e9)
+        if a['net'] in ('PGND_UV', 'UV_SW'):
+            lo, hi = TRIM_X[a['net']]
             nr = []
             for r in rects:
                 if abs(r[3] - 96.1) < 0.05 and r[0] < hi and r[2] > lo:
@@ -226,11 +232,9 @@ def stage_uv():
                 else:
                     nr.append(r)
             rects = nr
-        if a['net'] == 'UV_IN' and UV_IN_SHAVE:
-            # brief I: the signal wires pass west of the UV_IN plate (x 89.55 to 95.5, y 77.75 to 89.5); its west edge moves east
-            rects = [(max(r[0], UV_IN_SHAVE), r[1], r[2], r[3]) if abs(r[0] - 89.55) < 0.06 else r for r in rects]
-        if a['net'] == 'UV_IN_F' and UV_INF_SHAVE:
-            # brief I: signal lanes west of the strip: the east edge of the UV_IN_F stripe (x 87.5 to 93.5, y 31.5 to 66) moves west
+        if a['net'] == 'UV_IN_F' and any(abs(r[2] - 93.5) < 0.06 for r in rects):
+            # the top keeps its width (C11 pad 1 needs it); the stitching vias go on the narrower, common part
+            copper(a['net'], ['top'], rects, prio=2)
             rects = [(r[0], r[1], min(r[2], UV_INF_SHAVE), r[3]) if abs(r[2] - 93.5) < 0.06 else r for r in rects]
         copper(a['net'], a['layers'], rects, prio=2)
         todo.append((a, rects))
@@ -321,56 +325,44 @@ def stage_gnd():
         y += 6.0
 
 
-GND_Y = float(os.environ.get('GND_Y', '75.0'))      # where the strip's GND wire turns west into the fill
-PLAN_S = os.environ.get('PLAN_S', '0') == '1'
-REROUTE = os.environ.get('DRV_REROUTE', '0') == '1'     # experiment: draw FR_DRV_OUT first and redraw the walling hand wires (see BOARD_NOTES.md)
+def sig_via(netname, x, y):
+    via(netname, x, y)
+    VIAS.append((netname, x, y))
 
 
 def stage_wires():
     """The short critical wires (brief item 3).  What is drawn here and what is left to the signal router is in BOARD_NOTES.md."""
     # --- NT1: PGND_UV copper from Q5's strip to NT1 pin 1 (1.0 wide landing), GND from U7 pin 3 to NT1 pin 2
     copper('PGND_UV', ['top'], [(99.6, 39.9, 101.6, 41.0)], prio=2)
-    # --- GND: U7 pin 3 and NT1.2/NT2.2, then down the strip beside XF2's upper clip to the GND fill (top layer, 1.0 wide)
-    if PLAN_S:
-        # brief I: U7 pin 3 to NT1 pin 2 round the WEST of pin 4, so the slot under U7's pins 4 and 5 (y 37.2 to 38.15) stays free
-        track('GND', 'top', 1.0, [(95.12, 35.64), (93.4, 35.64), (93.4, 39.15), (97.4, 39.15)])
-    elif not REROUTE:
-        track('GND', 'top', 1.0, [(97.4, 39.0), (97.4, 35.5), (95.3, 35.5)])
-    else:
-        copper('GND', ['top'], [(96.4, 38.2, 98.4, 40.1)], prio=2)
+    # --- GND: U7 pin 3 to NT1.2 round the WEST of pin 4, so the slot under U7's pins 4 and 5 stays free for FR_DRV_OUT
+    track('GND', 'top', 1.0, [(95.12, 35.64), (93.4, 35.64), (93.4, 39.15), (97.4, 39.15)])
+    # --- then down the strip to the GND fill (gate W.GND, 2 A): 1.0 wide, 0.8 in lane 2 through the gap at XF2 pin 2
     track('GND', 'top', 1.0, [(96.4, 44.9), (96.4, 39.5)])
     track('GND', 'top', 1.0, [(95.4, 46.4), (96.4, 44.9)])
-    track('GND', 'top', 1.0, [(86.0, GND_Y), (95.4, GND_Y), (95.4, 46.4)])
+    track('GND', 'top', 1.0, [(95.4, 58.0), (95.4, 46.4)])
+    track('GND', 'top', 0.8, [(95.4, 58.0), (95.4, 59.85), (95.85, 60.3), (95.85, 75.0), (95.45, 75.4), (86.0, 75.4)])
     copper('GND', ['top'], [(95.4, 38.4, 96.6, 40.0)], prio=2)          # NT2 pin 2 to the GND wire
-    # --- C24, C25 ground pads to the same GND wire
-    if not REROUTE and not PLAN_S:
-        track('GND', 'top', 0.25, [(105.0, 32.9), (102.5, 32.9)])
-        track('GND', 'top', 0.25, [(102.5, 33.2), (102.5, 32.3), (98.0, 32.3), (98.0, 35.5)])
-    # --- PGND_FR: Q8's own source pins to NT2 pin 1 (brief G item 3), 1.0 wide, bottom layer, along the bottom edge.
-    # 2026-12-19 (drafted without KiCad, NOT YET RUN): the link used to end on J3's sleeve (124.5, 94.5), so the fridge
-    # current's drop between Q8 and J3 sat inside the gate driver's ground loop. It now passes J3 at y 98.95, goes up
-    # x 132.8 between J3's right lugs (x <= 131.75) and FR_SW's bottom copper (x >= 133.8), and lands on two vias at
-    # x 134.4 inside the top PGND_FR copper that touches Q8's source pads 1-3 (x 135.3). Hand-measured gaps: 0.50 to
-    # FR_SW, 0.55 to J3's lugs, 0.55 to the board edge, 0.6 from the vias to Q8's pads. Rerun make_power.py and
-    # check_board.py --power (G5.link) before trusting it.
-    track('PGND_FR', 'bottom', 1.0, [(94.55, 44.6), (94.55, 60.6), (95.4, 63.0), (95.4, 75.9), (85.6, 75.9), (85.6, 98.95),
+    # --- C24, C25 ground pads back to U7 pin 3, north of pin 1
+    track('GND', 'top', 0.25, [(105.0, 32.9), (102.5, 32.9)])
+    track('GND', 'top', 0.25, [(102.5, 32.9), (102.5, 32.2), (93.4, 32.2), (93.4, 35.64)])
+    # --- PGND_FR: Q8's own source pins to NT2 pin 1 (brief G item 3), 1.0 wide, bottom layer. From NT2 down the strip
+    # (lane 3 through the gap at XF2 pin 2), west under the signal wires south of XF2 pin 2, down the channel west of
+    # XF2 pin 1, then x 85.6 to the bottom edge, past J3 at y 98.95, up x 132.8 and onto two vias by Q8's source pads.
+    track('PGND_FR', 'bottom', 1.0, [(94.55, 44.6), (94.55, 56.0), (95.65, 57.1), (95.65, 60.8), (96.45, 61.6), (96.45, 76.3),
+                                      (95.75, 77.0), (87.9, 77.0), (87.55, 77.35), (87.55, 81.5), (85.6, 83.45), (85.6, 98.95),
                                       (132.8, 98.95), (132.8, 82.6), (134.4, 81.0), (134.4, 79.5)])
     copper('PGND_FR', ['top'], [(94.0, 43.8, 95.1, 45.6)], prio=2)
     vrow('PGND_FR', 94.55, 44.7, 2, 0, 0.8)
     vrow('PGND_FR', 134.4, 79.7, 2, 0, 0.8)          # Q8 end: lands in the top PGND_FR copper beside source pads 1-3
-    # --- U7 pin 7 (UV_DRV_OUT) to R9, R9 to R10 and on to Q5's gate through the 0.97 gap under the chip
-    if not REROUTE or PLAN_S:
-        track('UV_DRV_OUT', 'top', 0.3, [(100.4, 34.37), (101.4, 34.37), (101.4, 37.7), (103.6, 37.7)])
-    if PLAN_S:
-        # brief I: both wires leave U7 through the slot under pins 4 and 5 (y 37.2 to 38.15) on a via each, onto the bottom lane x 94 to 97
-        track('FR_DRV_OUT', 'top', 0.4, [(100.0, 36.9), (99.5, 37.75), (96.0, 37.75)])
-        via('FR_DRV_OUT', 96.0, 37.75, dia=0.6, drill=0.3); VIAS.append(('FR_DRV_OUT', 96.0, 37.75))
-        if os.environ.get('PLAN_LANE', '0') == '1':
-            track('FR_DRV_OUT', 'bottom', 0.3, [(96.0, 37.75), (96.9, 39.1), (96.9, 86.0)])      # hugs the east edge of the lane, x 96.75 to 97.05
-        track('FR_DRV', 'top', 0.25, [(95.12, 36.9), (94.55, 37.8)])
-        via('FR_DRV', 94.55, 37.8, dia=0.6, drill=0.3); VIAS.append(('FR_DRV', 94.55, 37.8))
+    # --- U7 pin 7 (UV_DRV_OUT) to R9: on the bottom past C24/C25 pin 1, so those can join V8_REG on top
+    track('UV_DRV_OUT', 'top', 0.3, [(100.07, 34.36), (101.35, 34.25)])
+    sig_via('UV_DRV_OUT', 101.35, 34.25)
+    track('UV_DRV_OUT', 'bottom', 0.3, [(101.35, 34.25), (103.0, 36.9)])
+    sig_via('UV_DRV_OUT', 103.0, 36.9)
+    track('UV_DRV_OUT', 'top', 0.3, [(103.0, 36.9), (103.85, 37.99)])
+    # --- R9 to R10 and on to Q5's gate through the 0.97 gap under the chip
     track('UV_GATE', 'top', 0.3, [(104.36, 39.81), (104.9, 39.81), (104.9, 38.3), (107.08, 38.3), (107.08, 37.4)])
-    track('UV_GATE', 'top', 0.3, [(101.0, 49.16), (102.0, 49.16), (102.0, 40.6), (103.6, 40.6)])
+    track('UV_GATE', 'top', 0.3, [(101.0, 49.16), (102.0, 49.16), (102.0, 40.6), (103.6, 40.6), (103.6, 40.0)])   # last step onto R9 pad 2 (it ended 0.12 short)
     # --- Q3's gate through the 0.97 gap under the chip to U9 pin 6; Q4's gate pad out to the left
     track('GATE_UV', 'top', 0.3, [(107.25, 1.7), (106.265, 1.7), (106.265, 9.74), (111.2, 9.74), (111.2, 11.82), (110.5, 11.82)])
     track('GATE_UV', 'top', 0.3, [(135.69, 5.75), (134.0, 5.75), (134.0, 7.2)])
@@ -381,6 +373,60 @@ def stage_wires():
             if via_ok('UV_12V', x, y):
                 via('UV_12V', x, y)
                 VIAS.append(('UV_12V', x, y))
+
+
+# The four wires at U7, by the lane plan of design/briefs/J_U7_lane_plan.md. Lanes through the gap at XF2 pin 2
+# (x 94.95 to 97.0): top FR_DRV | GND | FR_DRV_OUT, bottom V8_REG | UV_DRV | PGND_FR. West of XF2, bottom layer,
+# north to south under H12's rule area: FR_DRV (y 75.1), V8_REG (y 75.6), UV_DRV (y 76.1).
+def wire_uv_drv():
+    track('UV_DRV', 'top', 0.25, [(95.12, 34.36), (96.7, 34.36)])
+    sig_via('UV_DRV', 96.7, 34.36)
+    track('UV_DRV', 'bottom', 0.25, [(96.7, 34.36), (93.15, 34.36), (93.15, 61.0), (95.575, 63.425), (95.575, 75.4),
+                                      (94.875, 76.1), (75.6, 76.1), (74.95, 76.75)])
+    sig_via('UV_DRV', 74.95, 76.75)
+    track('UV_DRV', 'top', 0.25, [(74.95, 76.75), (73.89, 76.5)])          # R17 pin 2
+    track('UV_DRV', 'top', 0.25, [(74.95, 76.75), (76.07, 76.99)])         # R18 pin 1
+
+
+def wire_fr_drv():
+    track('FR_DRV', 'top', 0.25, [(95.12, 36.9), (96.4, 36.9), (96.65, 36.65)])
+    sig_via('FR_DRV', 96.65, 36.65)
+    track('FR_DRV', 'bottom', 0.25, [(96.65, 36.65), (93.7, 36.65), (93.7, 59.6), (94.6, 60.5)])
+    sig_via('FR_DRV', 94.6, 60.5)
+    track('FR_DRV', 'top', 0.25, [(94.6, 60.5), (94.6, 61.5), (95.075, 61.975), (95.075, 68.4), (94.475, 69.0), (90.0, 69.0),
+                                   (89.5, 69.5), (89.5, 70.0)])
+    sig_via('FR_DRV', 89.5, 70.0)
+    track('FR_DRV', 'bottom', 0.25, [(89.5, 70.0), (89.5, 74.625), (89.0, 75.125), (74.1, 75.125), (72.97, 74.0)])
+    sig_via('FR_DRV', 72.97, 74.0)
+    track('FR_DRV', 'top', 0.25, [(72.97, 74.0), (71.89, 74.0)])           # R19 pin 2
+    track('FR_DRV', 'top', 0.25, [(72.97, 74.0), (74.07, 74.0)])           # R20 pin 1
+
+
+def wire_fr_drv_out():
+    track('FR_DRV_OUT', 'top', 0.3, [(100.07, 36.9), (99.6, 36.9), (98.85, 37.65), (96.9, 37.65)])
+    sig_via('FR_DRV_OUT', 96.9, 37.6)
+    track('FR_DRV_OUT', 'bottom', 0.3, [(96.9, 37.6), (96.85, 38.0), (96.85, 59.0), (96.65, 59.5)])
+    sig_via('FR_DRV_OUT', 96.65, 59.5)
+    track('FR_DRV_OUT', 'top', 0.3, [(96.65, 59.5), (96.65, 76.6), (95.9, 77.35), (87.9, 77.35), (87.6, 77.65),
+                                      (87.6, 86.8)])
+    sig_via('FR_DRV_OUT', 87.6, 86.8)
+    # along the bottom edge: at J2's and J7's peg holes it runs at y 95.9, above them (the UV copper is trimmed to 95.35 there)
+    track('FR_DRV_OUT', 'bottom', 0.3, [(87.6, 86.8), (86.8, 87.75), (86.8, 96.55), (90.65, 96.55), (91.3, 95.9), (94.7, 95.9), (95.35, 96.55),
+                                         (110.25, 96.55), (110.65, 95.9), (114.65, 95.9), (115.3, 96.55), (122.7, 96.55),
+                                         (124.65, 95.9), (128.65, 95.9), (129.15, 96.4)])
+    sig_via('FR_DRV_OUT', 129.15, 96.4)
+    track('FR_DRV_OUT', 'top', 0.3, [(129.15, 96.4), (129.3, 96.55), (132.2, 96.55), (133.8, 88.9), (133.995, 88.39)])   # R14 pin 1
+
+
+def wire_v8_reg():
+    # pins 1, 8 and 6 on top (the bridge passes west of pin 7); C25 and C24 pin 1 from pin 6
+    track('V8_REG', 'top', 0.25, [(95.12, 33.1), (100.07, 33.1)])
+    track('V8_REG', 'top', 0.25, [(98.7, 33.1), (98.7, 35.64), (100.07, 35.64)])
+    track('V8_REG', 'top', 0.25, [(100.07, 35.64), (101.3, 35.64), (101.8, 35.15), (102.5, 35.15), (104.75, 35.62)])
+    sig_via('V8_REG', 96.7, 33.1)
+    track('V8_REG', 'bottom', 0.25, [(96.7, 33.1), (92.6, 33.1), (92.6, 61.35), (95.075, 63.825), (95.075, 74.9), (94.375, 75.6),
+                                      (58.5, 75.6), (57.8, 74.9), (54.7, 74.9), (54.04, 75.56), (54.04, 76.54)])
+    track('V8_REG', 'top', 0.25, [(54.04, 76.54), (49.15, 76.46)])         # C34 pin 1 to U11 pin 3
 
 
 SILK = SET['silk']
@@ -696,181 +742,7 @@ def stage_silk():
             PLACED.append((l['ref'],) + res)
 
 
-# Order matters: the wire with the fewest ways out first.  The hand-drawn UV_DRV_OUT wire, the GND wire from U7 pin 3 and the C24/C25
-# grounds wall in pins 5, 6 and 8, so they are drawn here after FR_DRV_OUT and V8_REG (REROUTE); if the router cannot place one, the hand
-# version is drawn instead (HAND_FALLBACK).
-TODO = [
-    ('FR_DRV_OUT', (0.4, 0.3), [(('pad', 'U7', '5'), ('pad', 'R14', '1'))]),
-    ('UV_DRV_OUT', (0.3,), [(('pad', 'U7', '7'), ('pad', 'R9', '1'))]),
-    ('V8_REG', (0.3, 0.25), [(('pad', 'U7', '6'), ('pad', 'U7', '8')), (('tree',), ('pad', 'U7', '1')),
-                             (('tree',), ('pad', 'C25', '1')), (('tree',), ('pad', 'C24', '1')),
-                             (('tree',), ('pad', 'U11', '3')), (('tree',), ('pad', 'C34', '1'))]),
-    ('UV_DRV', (0.25, 0.2), [(('pad', 'U7', '2'), ('pad', 'R17', '2')), (('tree',), ('pad', 'R18', '1'))]),
-    ('FR_DRV', (0.25, 0.2), [(('pad', 'U7', '4'), ('pad', 'R19', '2')), (('tree',), ('pad', 'R20', '1'))]),
-    ('GND', (1.0,), [(('pad', 'NT1', '2'), ('pad', 'U7', '3'))]),
-    ('GND', (0.25,), [(('pad', 'C25', '2'), ('tree',)), (('pad', 'C24', '2'), ('tree',))]),
-]
-REROUTE_TODO = TODO
-LANE_X = {'FR_DRV_OUT': 96.9, 'FR_DRV': 96.4, 'UV_DRV': 95.9, 'V8_REG': 95.4}      # where each wire likes to run in the strip lane (x, mm)
-PLAN_TODO = [
-    ('UV_DRV', (0.25, 0.2), [(('pad', 'U7', '2'), ('pad', 'R17', '2')), (('tree',), ('pad', 'R18', '1'))]),
-    ('V8_REG', (0.3, 0.25), [(('pad', 'U7', '6'), ('pad', 'U7', '8')), (('tree',), ('pad', 'U7', '1')),
-                             (('tree',), ('pad', 'C25', '1')), (('tree',), ('pad', 'C24', '1')),
-                             (('tree',), ('pad', 'U11', '3')), (('tree',), ('pad', 'C34', '1'))]),
-    ('FR_DRV', (0.25, 0.2), [(('xy', 94.55, 37.8), ('pad', 'R19', '2')), (('tree',), ('pad', 'R20', '1'))]),
-    ('FR_DRV_OUT', (0.3,), [(('xy', 96.0, 37.75) if os.environ.get('PLAN_LANE', '0') != '1' else ('xy', 96.9, 86.0), ('pad', 'R14', '1'))]),
-    ('GND', (0.25,), [(('pad', 'C25', '2'), ('pad', 'U7', '3')), (('pad', 'C24', '2'), ('pad', 'U7', '3'))]),
-]
-# What is drawn by default: nothing.  Every one of the four wires is stuck (BOARD_NOTES.md section 4 gives the pinch point and the
-# smallest change for each).  DRV_WIRES=UV_DRV,FR_DRV,... draws the named wires anyway (experiments; UV_DRV and FR_DRV route but lower gate
-# W.GND:U7.GND-J1.sleeve to 0.61 and 0.53 mm, below 0.78); DRV_REROUTE=1 DRV_TRIM=1 also redraws the walling hand wires and trims the bottom copper.
-DEFAULT_TODO = [t for t in TODO if t[0] in (os.environ.get('DRV_WIRES') or '-').split(',')]
-HAND_FALLBACK = {
-    ('UV_DRV_OUT', 'U7.7-R9.1'): [('UV_DRV_OUT', 'top', 0.3, [(100.4, 34.37), (101.4, 34.37), (101.4, 37.7), (103.6, 37.7)])],
-    ('GND', 'NT1.2-U7.3'): [('GND', 'top', 1.0, [(97.4, 39.0), (97.4, 35.5), (95.3, 35.5)])],
-    ('GND', 'C25.2-tree'): [('GND', 'top', 0.25, [(102.5, 33.2), (102.5, 32.3), (98.0, 32.3), (98.0, 35.5)])],
-    ('GND', 'C24.2-tree'): [('GND', 'top', 0.25, [(105.0, 32.9), (102.5, 32.9)])],
-}
-DRV_FAILED = []
-
-
-DRV_REPORT = []
-GND_NECK = tuple(float(v) for v in os.environ['GND_NECK'].split(',')) if os.environ.get('GND_NECK') else (83.0, 72.5, 90.0, 77.5)
-DRV_ONLY = os.environ.get('DRV_ONLY')        # debugging: comma list of nets to route
-
-
-def stage_drv():
-    """Brief H item 2: the four wires at U7 (V8_REG, UV_DRV, FR_DRV, FR_DRV_OUT), found by drv_router.py (grid A*, every other net's
-    copper a wall) and drawn as ordinary tracks.  A wire that finds no way is listed in DRV_REPORT (never drawn half way)."""
-    import time
-    if not (REROUTE or PLAN_S or os.environ.get('DRV_WIRES') or os.environ.get('DRV_MAP')):
-        print('drv: no wire drawn (see BOARD_NOTES.md section 4)')
-        return
-    sys.path.insert(0, HERE)
-    import drv_router as dr
-    G = dr.G
-    parts = {p['ref']: p for p in PLC['parts']}
-    keep = [tuple(parts[r]['body']) for r in ('J2', 'J7', 'Q3', 'Q4', 'Q5') if parts[r].get('body')]
-    t0 = time.time()
-    # the GND wire from the strip ends at (86, 75) in the GND fill: gate check W.GND (U7.GND to J1's sleeve, 0.78 mm for 2 A) measures
-    # the fill's neck there, so no other wire may cut the fill round that end
-    neck = [GND_NECK] if GND_NECK else []
-    R = dr.Router(pcbnew, b, SPECS, HOLES, keep, neck)
-    padinfo = {}
-    for ref, fp in FPS.items():
-        for p in fp.Pads():
-            bb = p.GetBoundingBox()
-            padinfo[(ref, p.GetNumber())] = (tomm(bb.GetX()), tomm(bb.GetY()), tomm(bb.GetX() + bb.GetWidth()), tomm(bb.GetY() + bb.GetHeight()),
-                                             tomm(p.GetPosition().x), tomm(p.GetPosition().y), p.IsOnLayer(BCU))
-
-    def nodes_of(ref, num):
-        x0, y0, x1, y1, cx, cy, both = padinfo[(ref, num)]
-        out = set()
-        for l in ((0, 1) if both else (0,)):
-            for i in range(int(math.ceil(x0 / G - 1e-9)), int(math.floor(x1 / G + 1e-9)) + 1):
-                for j in range(int(math.ceil(y0 / G - 1e-9)), int(math.floor(y1 / G + 1e-9)) + 1):
-                    out.add((l, i, j))
-        return out
-
-    def center(ref, num):
-        return padinfo[(ref, num)][4:6]
-
-    def length_of(netname):
-        return sum(tomm(t.GetLength()) for t in b.GetTracks() if t.GetNetname() == netname and t.GetClass() != 'PCB_VIA')
-
-    trees = {}          # net -> set of nodes already drawn
-
-    def connect(netname, widths, src, dst, via_cost=60, window=None, via_ok=True):
-        """src, dst: ('pad', ref, num) or ('tree',).  Draws the wire, True if it was found."""
-        for w in widths:
-            if src[0] == 'tree':
-                s = set(trees[netname])
-            elif src[0] == 'xy':
-                s = {(l, i, j) for l in (0, 1) for i in range(int(round(src[1] / G)) - 2, int(round(src[1] / G)) + 3)
-                     for j in range(int(round(src[2] / G)) - 2, int(round(src[2] / G)) + 3)}
-            else:
-                s = nodes_of(src[1], src[2])
-            tg = set(trees[netname]) if dst[0] == 'tree' else nodes_of(dst[1], dst[2])
-            t1 = time.time()
-            pf = None
-            if PLAN_S and netname in LANE_X:
-                xt = LANE_X[netname]
-                pf = lambda l, i, j, xt=xt: 12.0 * abs(i * G - xt) if (95.0 <= i * G <= 97.3 and 40.0 <= j * G <= 90.0) else 0.0
-            path = R.route(netname, w, s, tg, via_ok=via_ok, window=window, via_cost=via_cost, prefer=pf)
-            dt = time.time() - t1
-            if path is None:
-                DRV_REPORT.append('%s %s -> %s w=%.2f: no way (%d nodes, %.0f s)' % (netname, src[1:], dst[1:], w, R.last_nodes, dt))
-                print(DRV_REPORT[-1], flush=True)
-                if os.environ.get('DRV_FLOOD'):
-                    cells = {}
-                    for k in R.last_done:
-                        l, rem = divmod(k, dr.NX * dr.NY)
-                        j, i = divmod(rem, dr.NX)
-                        cells.setdefault((int(j * G // 2), int(i * G // 2)), set()).add(l)
-                    for cj in range(0, 50):
-                        print('%3d ' % (cj * 2) + ''.join(('B' if cells[(cj, ci)] == {1} else 'T' if cells[(cj, ci)] == {0} else '*') if (cj, ci) in cells else '.' for ci in range(0, 75)))
-                continue
-            fm = R._fm
-            lines, vias = R.polyline(path)
-            # stubs from the pad centres, then pull straight where the corridor allows
-            first = path[0]
-            lastn = path[-1]
-            drawn = []
-            for k, (layer, pts) in enumerate(lines):
-                pts = R.pull(layer, pts, fm)
-                if k == 0 and src[0] == 'pad':
-                    cx, cy = center(src[1], src[2])
-                    if (cx, cy) != pts[0]:
-                        pts = [(cx, cy)] + pts
-                if k == len(lines) - 1 and dst[0] == 'pad':
-                    cx, cy = center(dst[1], dst[2])
-                    if (cx, cy) != pts[-1]:
-                        pts = pts + [(cx, cy)]
-                drawn.append((layer, pts))
-            for layer, pts in drawn:
-                lname = 'top' if layer == 0 else 'bottom'
-                track(netname, lname, w, pts)
-                for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-                    R.add_seg(layer, netname, x0, y0, x1, y1, w)
-            for (vx, vy) in vias:
-                via(netname, vx, vy)
-                VIAS.append((netname, vx, vy))
-                for l in (0, 1):
-                    R.add(l, netname, vx - 0.3, vy - 0.3, vx + 0.3, vy + 0.3)
-            trees.setdefault(netname, set()).update(path)
-            DRV_REPORT.append('%s %s -> %s: drawn %.2f wide, %d via(s), %d nodes, %.0f s' % (netname, src[1:], dst[1:], w, len(vias), R.last_nodes, dt))
-            print(DRV_REPORT[-1], flush=True)
-            return True
-        return False
-
-    todo = PLAN_TODO if PLAN_S else (REROUTE_TODO if REROUTE else DEFAULT_TODO)
-    if REROUTE and os.environ.get('DRV_WIRES'):
-        todo = [t for t in todo if t[0] in os.environ['DRV_WIRES'].split(',')]
-    if os.environ.get('DRV_MAP'):
-        nm, w, x0, y0, x1, y1, lay = os.environ['DRV_MAP'].split(',')
-        fm = R.free_map(nm, float(w))[int(lay)]
-        for y in range(int(float(y0) / 0.05), int(float(y1) / 0.05), 2):
-            print('%6.2f ' % (y * 0.05) + ''.join('.' if fm[y * dr.NX + x] else '#' for x in range(int(float(x0) / 0.05), int(float(x1) / 0.05), 2)))
-        return
-    for netname, widths, conns in todo:
-        if DRV_ONLY and netname not in DRV_ONLY.split(','):
-            continue
-        for src, dst in conns:
-            if (src[0] == 'tree' or dst[0] == 'tree') and netname not in trees:
-                continue
-            ok = connect(netname, widths, src, dst)
-            key = (netname, '%s.%s-%s' % (src[1], src[2], 'tree' if dst[0] == 'tree' else '%s.%s' % (dst[1], dst[2])) if src[0] == 'pad' else '')
-            if not ok:
-                DRV_FAILED.append(key)
-                for nn, ln, w, pts in HAND_FALLBACK.get(key, ()):
-                    track(nn, ln, w, pts)
-                    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-                        R.add_seg(0, nn, x0, y0, x1, y1, w)
-                    print('  hand-drawn instead:', key, flush=True)
-    print('drv: %d s, FR_DRV_OUT length %.1f mm' % (time.time() - t0, length_of('FR_DRV_OUT')), flush=True)
-
-
-STAGES = [stage_uv, stage_fridge, stage_wires, stage_drv, stage_gnd, stage_silk]
+STAGES = [stage_uv, stage_fridge, stage_wires, wire_uv_drv, wire_fr_drv, wire_fr_drv_out, wire_v8_reg, stage_gnd, stage_silk]
 
 
 def main():
