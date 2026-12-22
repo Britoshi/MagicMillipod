@@ -528,7 +528,135 @@ def check_vents(c, R):
     R.check("6.2", "400 mm2 or more of slots in all", total >= 400, "%.0f mm2" % total)
 
 
-CHECKS = {"1": check_mesh, "2": check_seating, "3": check_fit, "4": check_openings, "5": check_labels, "6": check_vents}
+# ----------------------------------------------------------------- VOL+ / VOL- poke holes
+VOL = {"SW3": "VOL+", "SW4": "VOL-"}
+VOL_BORE, TUBE_OUT = 4.8, 2.5 + 1.2          # least clear diameter; tube's outer radius
+
+
+def button(c, ref):
+    """(x, board y, top) of the button's body."""
+    p = c.parts[ref]
+    x0, y0, x1, y1 = p["body"]
+    return (x0 + x1) / 2, (y0 + y1) / 2, p["height"]
+
+
+def tube_ring(c, x, by):
+    """Lowest lid material straight above each of 72 points on the middle of the tube wall."""
+    out = []
+    for k in range(72):
+        a = 2 * math.pi * k / 72
+        d = c.lid.hits(x + 3.1 * math.cos(a), by + 3.1 * math.sin(a), -5.0, (0, 0, 1))
+        out.append(d[0] - 5.0 if d else float("inf"))
+    return out
+
+
+def bore(c, x, by, z):
+    """(centre x, centre board y, least diameter) of the round wall about (x, by) at height z, or None if open."""
+    n, ds = 72, []
+    if ml.inside(c.lid.tree, (x, -by, z)):
+        return None
+    ang = [2 * math.pi * k / n + 0.0137 for k in range(n)]     # off the facet corners: a ray there can slip through
+    for a in ang:
+        d = c.lid.hits(x, by, z, (math.cos(a), -math.sin(a), 0))     # angle measured in BOARD x, y
+        if not d or d[0] > 5.0:
+            return None
+        ds.append(d[0])
+    ex = 2.0 / n * sum(d * math.cos(a) for a, d in zip(ang, ds))
+    ey = 2.0 / n * sum(d * math.sin(a) for a, d in zip(ang, ds))
+    return x + ex, by + ey, min(ds[k] + ds[k + n // 2] for k in range(n // 2))
+
+
+def check_poke_holes(c, R):
+    bad, got = [], []
+    for ref in VOL:
+        x, by, top = button(c, ref)
+        end = min(tube_ring(c, x, by))
+        worst, narrow, centres = 0.0, 1e9, []
+        for z in (c.lid_top - 0.9, c.lid_top - 2.0, (end + c.lid_top) / 2, end + 0.3):
+            b = bore(c, x, by, z)
+            if b is None:
+                bad.append("%s: no round hole over the button at z %.1f" % (ref, z))
+                break
+            centres.append(b)
+            worst = max(worst, math.hypot(b[0] - x, b[1] - by))
+            narrow = min(narrow, b[2])
+        else:
+            if worst > 0.3:
+                bad.append("%s: hole %.2f mm off its button" % (ref, worst))
+            cx, cy = centres[0][0], centres[0][1]
+            rod = ml.cyl_tris(cx, -cy, VOL_BORE / 2, top + 0.01, c.lid_top + 1.0, 64)
+            v = vol(rod, c.lid) + vol(rod, c.tray)
+            inway = [n for n, t in mock(c) if n != ref and ml.intersection_volume(rod, t)[0] > 0.01]
+            if narrow < VOL_BORE or v > 0.01 or inway:
+                bad.append("%s: %.2f clear, %.2f mm3 of case and %s in the way" % (ref, narrow, v, inway or "no part"))
+            got.append("%s %.2f off, %.2f clear" % (ref, worst, narrow))
+    R.check("7.1", "poke holes over SW3 and SW4, a straight drop reaches the button", not bad, "; ".join(bad or got))
+    bad, got = [], []
+    for ref in VOL:
+        x, by, top = button(c, ref)
+        ring = tube_ring(c, x, by)
+        low, high = min(ring), max(ring)
+        under = []
+        for p in c.pl["parts"]:
+            q = p.get("body")
+            if p["ref"] != ref and q and p["height"] > 0 and \
+                    math.hypot(max(q[0] - x, x - q[2], 0), max(q[1] - by, by - q[3], 0)) <= TUBE_OUT + 1.0:
+                under.append((p["height"], p["ref"]))
+        for n, t in mock(c):
+            if n.endswith(("standoff", "head")):
+                a = t.reshape(-1, 3)
+                if math.hypot(max(a[:, 0].min() - x, x - a[:, 0].max(), 0),
+                              max(-a[:, 1].max() - by, by + a[:, 1].min(), 0)) <= TUBE_OUT + 1.0:
+                    under.append((float(a[:, 2].max()), n))
+        near = max(under, default=(0.0, "nothing"))
+        want = max(top + 3.0, near[0] + 1.0)
+        got.append("%s ends %.2f, %.2f above the button" % (ref, low, low - top))
+        if low < near[0] + 1.0 - 0.02:
+            bad.append("%s: tube end %.2f, under 1.0 above %s (%.2f)" % (ref, low, near[1], near[0]))
+        if low < top + 3.0 - 0.02:
+            bad.append("%s: tube end %.2f, lower than 3.0 above the button top %.2f" % (ref, low, top))
+        if high > want + 0.1:
+            bad.append("%s: no tube all round down to %.2f (found %.2f)" % (ref, want, high))
+    R.check("7.2", "guide tubes end clear of the button and its neighbours", not bad, "; ".join(bad or got))
+    t = c.lid.V[c.lid.F]
+    n, _ = ml.tri_normals_areas(t)
+    flat = (np.abs(t[:, :, 2] - (c.lid_top - DEPTH)).max(axis=1) < 0.01) & (n[:, 2] > 0.9)
+    found = letters([tri[:, :2].tolist() for tri in t[flat]])
+    templates = {name: raster(at_origin(text_tris(name))) for name in set(NAMES.values()) | set(VOL.values())}
+    W, H = c.pl["board"]["width"], c.pl["board"]["height"]
+    bad, got = [], []
+    for ref, name in VOL.items():
+        near = []
+        for b, g in found:                        # b is in MODEL x, y
+            u, v = (b[0] + b[1]) / 2, -(b[2] + b[3]) / 2
+            d = {r: abs(u - button(c, r)[0]) for r in VOL if abs(v - button(c, r)[1]) <= 2.5}
+            if d and min(d, key=d.get) == ref and 2.5 < d[ref] < 18:
+                near.append((b, g))
+        tris = [tri for _b, g in near for tri in g]
+        cells = raster(at_origin(tris)) if tris else set()
+        if not cells:
+            bad.append("%s: no lettering beside its hole" % ref)
+            continue
+        score = {k: likeness(cells, v) for k, v in templates.items()}
+        best = max(score, key=score.get)
+        if best != name or score[name] < 0.9:
+            bad.append("%s should read %r, reads like %r (%.2f, expected text %.2f)" % (ref, name, best, score[best], score[name]))
+        a = np.array(tris).reshape(-1, 2)
+        x0, x1, y0, y1 = a[:, 0].min(), a[:, 0].max(), -a[:, 1].max(), -a[:, 1].min()
+        gap = min(math.hypot(max(b[0] - x1, x0 - b[1], 0), max(-b[3] - y1, y0 + b[2], 0))
+                  for b, g in found if id(g[0]) not in {id(gg[0]) for _bb, gg in near})
+        if gap < 1.0:
+            bad.append("%s: %.2f mm from another label" % (ref, gap))
+        hit = [(x, y) for x in np.arange(x0 - 1.9, x1 + 1.91, 0.3) for y in np.arange(y0 - 1.9, y1 + 1.91, 0.3)
+               if math.hypot(max(x0 - x, x - x1, 0), max(y0 - y, y - y1, 0)) < 1.95
+               and -19.9 < x < W + 0.4 and -0.4 < y < H + 0.4 and not c.lid.hits(x, y, 24.0, (0, 0, 1))]
+        if hit:
+            bad.append("%s: within 2 mm of a slot or hole at (%.1f, %.1f)" % (ref, *hit[0]))
+        got.append("%s %s %.2f, other labels %.2f" % (ref, name, score[name], gap))
+    R.check("7.3", "VOL+ and VOL- beside their holes, reading right and clear", not bad, "; ".join(bad or got))
+
+
+CHECKS = {"1": check_mesh, "2": check_seating, "3": check_fit, "4": check_openings, "5": check_labels, "6": check_vents, "7": check_poke_holes}
 
 
 def main():

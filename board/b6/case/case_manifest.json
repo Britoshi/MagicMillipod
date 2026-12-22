@@ -49,13 +49,21 @@
   "sw_hole_d": 7.0,
   "led_hole_d": 5.0,
   "seg": 64,
+  "vol_hole_d": 5.0,
+  "tube_wall": 1.2,
+  "tube_above": 3.0,
+  "tube_keep": 1.0,
   "opening_shift": {},
   "opening_skip": [],
   "label_x": {},
   "label_text": {},
   "vent_skip": [],
   "dc_hole": false,
-  "post_shift": {}
+  "post_shift": {},
+  "top_hole_skip": [],
+  "top_hole_shift": {},
+  "tube_extra": 0.0,
+  "label_skip": []
  },
  "board": {
   "w": 150.0,
@@ -412,6 +420,24 @@
    "x": 33.915,
    "y": 67.255,
    "d": 5.0
+  },
+  {
+   "ref": "SW3",
+   "x": 76.145,
+   "y": 29.645,
+   "d": 5.0,
+   "tube_r": 3.7,
+   "tube_end": 7.5,
+   "tube_limit": null
+  },
+  {
+   "ref": "SW4",
+   "x": 68.145,
+   "y": 29.645,
+   "d": 5.0,
+   "tube_r": 3.7,
+   "tube_end": 7.5,
+   "tube_limit": null
   }
  ],
  "labels": [
@@ -543,6 +569,26 @@
     38.722905346155166,
     71.955,
     75.18219576209783
+   ]
+  },
+  {
+   "ref": "SW3",
+   "text": "VOL+",
+   "box": [
+    80.845,
+    92.06404685348272,
+    28.00379723727703,
+    31.28620276272297
+   ]
+  },
+  {
+   "ref": "SW4",
+   "text": "VOL-",
+   "box": [
+    53.33643536239862,
+    63.44499999999999,
+    28.00379723727703,
+    31.28620276272297
    ]
   }
  ],

@@ -6,8 +6,8 @@ Holds the ELEGOO Mega 2560 R3 with our 150 x 100 mm board on top of it. Two prin
 | What | Command (from the project folder) |
 |---|---|
 | Build `tray.stl`, `lid.stl`, `case_manifest.json`, `renders/` | `sh b6/case/build.sh` (15 s) |
-| Check the case (19 checks) | `python3 -I b6/tests/case/run_checks.py` (12 s) |
-| Planted faults (12 of 12 caught) | `python3 -I b6/tests/case/mutants.py` (1 min) |
+| Check the case (22 checks) | `python3 -I b6/tests/case/run_checks.py` (12 s) |
+| Planted faults (16 of 16 caught) | `python3 -I b6/tests/case/mutants.py` (1 min) |
 
 All three run Blender in the background. `kernel.py` and `meshlib.py` hold code copied from B.5.
 
@@ -37,8 +37,12 @@ Lettering is pressed 0.6 mm in: on the lid's top beside each opening, except MEG
 
 Lid holes: STAFF (7 mm, over SW1) and PWR (5 mm, over LED1), as in B.5. The button is 23 mm under the lid: use a rod.
 
-No openings for: the Mega's own DC jack (covered, owner's decision), VOL+ and VOL- (under the lid, decisions.md 8),
-the DIP switch, LED2 and LED3.
+Poke holes VOL+ (over SW3) and VOL- (over SW4), 5 mm, labelled on the outer side of each. Centres in board x, y: VOL+
+76.15, 29.65; VOL- 68.15, 29.65. Under each a guide tube (5 mm inside, 1.2 mm wall, 20 mm long) ends 3 mm above the
+button top, so a pen refill, small screwdriver or straightened paper clip lands on the button. The two tubes are
+0.6 mm apart. No part near them limits their length. Whether pressing this way works has not been tried on a print.
+
+No openings for: the Mega's own DC jack (covered, owner's decision), the DIP switch, LED2 and LED3.
 
 Vent slots (2.2 mm) sit over the UV section, all five power jacks, the other FETs and the regulators. Heat in the closed
 case has not been measured.

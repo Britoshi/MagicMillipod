@@ -1083,7 +1083,7 @@ D50–D53 (SPI) and the sound board lines are kept apart, as PINS.md requires.
   - The UV section (J2, XF2, Q3, Q4, Q5, D4, C15–C18, J7) sits together at the right-hand overhang, away from the sound board. **Rev 3:** Q3, Q4 and Q5 are DFNs, each on at least 645 mm² of its drain net (UV_IN_F, UV_12V, UV_SW) on the top layer, mirrored on the bottom and stitched with thermal vias (section 4.5): about 1,935 mm² of top copper in all. The areas are spread out so the three FETs heat each other as little as possible, and UV_SW's area is kept away from the sound board and audio wiring. The case has vents above them. (Rev 2's 5 mm of clearance for clip-ons on TO-220s is dropped.)
   - The fridge section sits beside the UV section. The SETUP section (J1, U8, U3, U5, and U11 with its 600 mm² of tab copper) is near the Mega's power header.
   - The sound board is over the Mega's left half. J10 and J11 are next to it. J4, J5, J6 and J8 are on the opposite long edge from the power jacks.
-  - SW3, SW4 (VOL±) and SW2 (DIP) sit under the lid, reachable.
+  - SW3, SW4 (VOL±) and SW2 (DIP) sit under the lid, reachable. **Rev 3.8, 2026-12-21 (owner's yes, case only):** the lid has a 5 mm poke hole over SW3 and over SW4, each with a guide tube ending 3 mm above the button, labelled VOL+ and VOL- (`b6/case/`).
 - **Tall parts:** C15–C17 are 20 mm tall (rev 3: the TO-220s are gone; the GlobTek jacks are about 10 mm tall (GlobTek drawing, read), and the fuse standing in XF2 is not stated here). The case height must allow at least 25 mm above our board.
 
 ---

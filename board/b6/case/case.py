@@ -38,8 +38,11 @@ DESIGN = {
     "vent_wall_keep": 3.0, "vent_label_keep": 2.0, "vent_hole_keep": 3.0, "vent_grow": 3.0,
     "label_cap_h": 3.2, "label_depth": 0.6, "label_bold": 0.012,
     "sw_hole_d": 7.0, "led_hole_d": 5.0, "seg": 64,
+    # VOL+ / VOL- poke holes, each with a guide tube down toward its button
+    "vol_hole_d": 5.0, "tube_wall": 1.2, "tube_above": 3.0, "tube_keep": 1.0,
     # ---- mutant hooks (all off)
     "opening_shift": {}, "opening_skip": [], "label_x": {}, "label_text": {}, "vent_skip": [], "dc_hole": False, "post_shift": {},
+    "top_hole_skip": [], "top_hole_shift": {}, "tube_extra": 0.0, "label_skip": [],
 }
 
 # What gets an air slot: the UV section and the power jacks (decisions.md 4.5), the other FETs and regulators.
@@ -49,7 +52,8 @@ VENT_REFS = ["Q3", "Q4", "Q5", "D4", "XF2", "C15", "C16", "C17", "C18", "J1", "J
 # label text: decisions.md 2.1, 4.3, 5.1, 5.4 (the voltages); the words are the board's silkscreen names
 LABEL = {"J1": "SETUP 9V", "J2": "UV 12V IN", "J7": "UV OUT 12V", "J3": "FRIDGE 24V IN", "J12": "FRIDGE OUT 24V",
          "J4": "BUTTON + RING 3", "J5": "RING 1", "J6": "RING 2", "J8": "STAFF BTN CABLE", "J11": "SPEAKER",
-         "U2-USB": "SOUND USB", "MEGA-USB": "MEGA USB", "SW1": "STAFF", "LED1": "PWR"}
+         "U2-USB": "SOUND USB", "MEGA-USB": "MEGA USB", "SW1": "STAFF", "LED1": "PWR",
+         "SW3": "VOL+", "SW4": "VOL-"}
 LABEL_X = {"J8": 8.9, "SW1": 18.8, "J4": 29.0}   # moved sideways so the STAFF hole, its label and J8's label keep apart
 
 
@@ -141,8 +145,28 @@ def derive(pl, overrides=None):
     for ref, d in (("SW1", D["sw_hole_d"]), ("LED1", D["led_hole_d"])):
         bb = parts[ref]["body"]
         holes.append({"ref": ref, "x": (bb[0] + bb[2]) / 2.0, "y": (bb[1] + bb[3]) / 2.0, "d": d})
+    holes += [button_hole(pl, D, ref) for ref in ("SW3", "SW4")]
     P["top_holes"] = holes
     return P
+
+
+def button_hole(pl, D, ref):
+    """Poke hole over a button, with the height its guide tube ends at."""
+    parts = {p["ref"]: p for p in pl["parts"]}
+    bb = parts[ref]["body"]
+    x, y = (bb[0] + bb[2]) / 2.0, (bb[1] + bb[3]) / 2.0
+    r_out = D["vol_hole_d"] / 2.0 + D["tube_wall"]
+    z_end, limit = parts[ref]["height"] + D["tube_above"], None
+    for p in pl["parts"]:
+        q = p.get("body")
+        if p["ref"] == ref or not q:
+            continue
+        near = math.hypot(max(q[0] - x, x - q[2], 0.0), max(q[1] - y, y - q[3], 0.0)) <= r_out + D["tube_keep"]
+        if near and p["height"] > 0 and p["height"] + D["tube_keep"] > z_end:
+            z_end, limit = p["height"] + D["tube_keep"], p["ref"]
+    dx, dy = D["top_hole_shift"].get(ref, [0, 0])
+    return {"ref": ref, "x": x + dx, "y": y + dy, "d": D["vol_hole_d"], "tube_r": r_out,
+            "tube_end": z_end - D["tube_extra"], "tube_limit": limit}
 
 
 def label_plan(P):
@@ -160,9 +184,17 @@ def label_plan(P):
         elif ref == "U2-USB":
             plan.append((ref, q["label"], 0, "left", i["x0"] + 1.5, q["c"]))
     for h in P["top_holes"]:
-        plan.append((h["ref"], P["design"]["label_text"].get(h["ref"], LABEL[h["ref"]]), 0, "below", lx.get(h["ref"], h["x"]),
-                     h["y"] + h["d"] / 2.0 + 2.2))
-    return plan
+        ref = h["ref"]
+        text = P["design"]["label_text"].get(ref, LABEL[ref])
+        off = h["d"] / 2.0 + 2.2
+        # the two VOL holes are only 8 mm apart: each name goes beside its own hole, on the outer side
+        if ref == "SW3":
+            plan.append((ref, text, 0, "left", lx.get(ref, h["x"] + off), h["y"]))
+        elif ref == "SW4":
+            plan.append((ref, text, 0, "right", lx.get(ref, h["x"] - off), h["y"]))
+        else:
+            plan.append((ref, text, 0, "below", lx.get(ref, h["x"]), h["y"] + off))
+    return [q for q in plan if q[0] not in P["design"]["label_skip"]]
 
 
 def placed_text(P, text, rot, anchor, x, y, z0, z1):
@@ -170,7 +202,7 @@ def placed_text(P, text, rot, anchor, x, y, z0, z1):
     D = P["design"]
     ob, w, h = text_solid(text, D["label_cap_h"], D["label_bold"], z0, z1)
     if rot == 0:
-        bx0 = x if anchor == "left" else x - w / 2.0
+        bx0 = x if anchor == "left" else x - w if anchor == "right" else x - w / 2.0
         by0 = y if anchor == "below" else y - h / 2.0
         for v in ob.data.vertices:
             v.co.x, v.co.y = v.co.x + bx0, v.co.y - (by0 + h)
@@ -313,6 +345,9 @@ def build_lid(pl, P):
     lid = boolean(lid, [cyl_b(c["x"], c["y"], D["col_d"] / 2.0, 0.0, zt, seg + 32) for c in P["columns"]], "UNION")
     lid = boolean(lid, [box_b(i["x0"], i["x1"], i["y0"], i["y1"], -1.0, zi)], "DIFFERENCE")
     lid = boolean(lid, [notch_solid(P, dict(n, z0=-1.0)) for n in P["lid_notches"]], "DIFFERENCE")
+    holes = [h for h in P["top_holes"] if h["ref"] not in D["top_hole_skip"]]
+    tubes = [cyl_b(h["x"], h["y"], h["tube_r"], h["tube_end"], zi + 0.5, seg) for h in holes if "tube_end" in h]
+    lid = boolean(lid, tubes, "UNION")
     labels, objs = [], []
     for ref, text, rot, anchor, x, y in label_plan(P):
         ob, box = placed_text(P, text, rot, anchor, x, y, zt - D["label_depth"], zt + 1.0)
@@ -321,7 +356,7 @@ def build_lid(pl, P):
     P["labels"] = labels
     P["vents"] = vent_plan(pl, P, [L["box"] for L in labels])
     cuts = [box_b(a, b, c, d, zi - 1.0, zt + 1.0) for a, b, c, d in P["vents"]]
-    cuts += [cyl_b(h["x"], h["y"], h["d"] / 2.0, zi - 1.0, zt + 1.0, seg) for h in P["top_holes"]]
+    cuts += [cyl_b(h["x"], h["y"], h["d"] / 2.0, h.get("tube_end", zi) - 1.0, zt + 1.0, seg) for h in holes]
     lid = boolean(lid, cuts, "DIFFERENCE")
     lid = boolean(lid, objs, "DIFFERENCE")
     # screw columns: counterbore from the top, two staged bridge layers, then a square clearance hole

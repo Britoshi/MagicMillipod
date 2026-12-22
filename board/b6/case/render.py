@@ -199,6 +199,8 @@ VIEWS = [
     ("05_lid_off_from_above", dict(lid=False), (0, 0, -1), (0, 1, 0)),
     ("06_lid_off_three_quarter", dict(lid=False), (0.62, 0.55, -0.56), (0, 0, 1)),
     ("07_closed_three_quarter", dict(), (0.62, 0.55, -0.56), (0, 0, 1)),
+    ("08_lid_top", dict(tray=False, mock=False), (0, 0, -1), (0, 1, 0)),
+    ("09_lid_from_below", dict(tray=False, mock=False), (0.35, 0.45, 0.82), (0, 1, 0)),
 ]
 
 

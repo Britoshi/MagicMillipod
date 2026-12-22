@@ -27,6 +27,10 @@ MUTANTS = [
     ("post at H1 moved 5 mm", "2.1", {"post_shift": {"H1": [5.0, 0.0]}}),
     ("lid 4 mm too low", "3.3", {"lid_headroom": -1.5}),
     ("stack 3 mm too short", "3.1", {"mega_gap": 8.0}),
+    ("VOL- poke hole left out", "7.1", {"top_hole_skip": ["SW4"]}),
+    ("VOL+ poke hole moved 2 mm", "7.1", {"top_hole_shift": {"SW3": [0.0, 2.0]}}),
+    ("guide tubes 4 mm too long", "7.2", {"tube_extra": 4.0}),
+    ("VOL- label left out", "7.3", {"label_skip": ["SW4"]}),
 ]
 
 
