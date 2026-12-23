@@ -96,3 +96,17 @@ Source tiers: [F] = vendor page fetched and read; [S] = search-result summary on
   - **LM2937ES-8.0 (U11): 0 results** (only 3.3 V and 5.0 V LM2937 versions listed).
   - The passives were not searched.
 - So under Rev0 the 8 power transistors and U11 would be left off unless replaced by parts HQ Online stocks. Board price at NextPCB: not published; needs the files uploaded to their quote page.
+
+## PCBWay, read by the main agent on its public calculators (2026-12-23, no sign-in, no files uploaded)
+- Boards (pcbway.com/orderonline.aspx): 150 x 100 mm, 2 layers, 1.6 mm, 6/6 mil, 0.3 mm holes (ours: 0.2 mm track and gap,
+  0.3 mm holes), green, white, lead-free HASL, 1 oz, 5 pcs, 24 h build: **$42.84** (JLCPCB: $12.70).
+- Assembly (pcbway.com/quotesmt.aspx): turnkey, top side, 5 pcs, 25 unique parts, 77 SMD parts, 0 BGA, 0 through-hole:
+  **$29.00** (list $204.13). Shipping DHL to the US $28.95, "order discount" -$28.95, so shipping 0.
+  "Final price is subject to our review." "Customs duties and VAT are not included." Parts are not in this price.
+- Offer limits from the earlier notes: 200 parts per board, 600 per order, 100 types. This job: 77, 385, 25. Fits.
+- Parts: PCBWay's own price needs a BOM upload. **Estimate** at LCSC prices with PCBWay's buy-extra rule (at least 50 of each
+  resistor, capacitor and diode type; spare chips): $73.50 to $88.12 for 5 boards (JLCPCB charges $57.62 for the same 5).
+- **5 assembled boards, shipping in:** PCBWay $71.84 + parts = about **$145 to $160**. JLCPCB after the 5 swaps:
+  $122.54 + $25.68 shipping = **$148.22** (without the swaps $163.57). Even: PCBWay is cheaper only if its parts bill is
+  under $76.38. JLCPCB with only 2 assembled (3 bare): $81.27 + $25.68 = about $107.
+- Script: scratchpad pw/cmp.py (same data as price_test.py).
