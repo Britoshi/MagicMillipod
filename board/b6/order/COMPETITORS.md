@@ -116,7 +116,7 @@ Source tiers: [F] = vendor page fetched and read; [S] = search-result summary on
 The owner: "You see, the entire point was I wanted to test it on one board." Worked out with price_test.py's own functions (same prices, fees and pack rules); nothing new read from the web.
 
 - **JLCPCB will not assemble fewer than 2** (Economic minimum, PRICE_TEST.md). The second assembled board adds only $14.17 (joints $3.59 + its parts $10.58), because setup, stencil and special-part fees are per order.
-- **PCBWay assembles no fewer than 5** ("as low as 5 pieces", above). Even if it took 1, the estimate is $109-127 (board $42.84 + assembly $29.00 + parts $37-55), not below JLCPCB.
+- **PCBWay assembles no fewer than 5** ("as low as 5 pieces", above). Even if it took 1, the estimate is $109-127 (board $42.84 + assembly $29.00 + parts $37-55): about the same as JLCPCB ($106.95 with the swaps, $122.30 without).
 
 | One working board in hand | USD |
 |---|---|
@@ -126,6 +126,6 @@ The owner: "You see, the entire point was I wanted to test it on one board." Wor
 | **Total, with the swaps** | **$201.80** |
 | Total, without the swaps | $217.15 |
 
-- The $285.43 test order had the owner's parts for 2 boards ($188.81) and no shipping. Buying them for one saves $93.96.
+- The $285.43 test order had the owner's parts for 2 boards ($188.81), no shipping and no swaps. On that same basis one board comes to $191.47 (96.62 + 94.85): buying the owner's parts for one saves $93.96. With factory shipping, as the files stand today: $217.15; with the swaps: $201.80.
 - Not included: shipping from the sellers of the owner's parts, import duty, sales tax; the Mega, speaker, supplies, case. The owner's parts are priced at the unit prices read for the 6-board order; single pieces can cost a little more. The second assembled board gets no hand parts.
 - If the owner already has a sound board, take $29.95 off.
