@@ -153,7 +153,7 @@ Cuts that keep the board as laid out (part changes only):
 
 | Cut | Saves | What changes |
 |---|---|---|
-| U3, U5: OKI-78SR → RLT K7805-2000R3, LCSC C48888165, $2.19 (backup YLPTEC C18212380, $3.11, 507 in stock) | $17.38 | Same pin order and 2.54 mm pitch, 6.5-36 V in, 2 A. Small-brand copy. The board's 22 µF in and 470/220 µF out meet its capacitor rule. Body 11.5 x 9 x 17.5 mm: clearance to neighbours and hole size NOT CHECKED |
+| U3, U5: OKI-78SR → RLT K7805-2000R3, LCSC C48888165, $2.19 (backup YLPTEC C18212380, $3.11, 507 in stock) | $17.38 | Same pin order and 2.54 mm pitch, 6.5-36 V in, 2 A. Small-brand copy. The board's 22 µF in and 470/220 µF out meet its minimum capacitors; its MAXIMUM load capacitance against C6 470 µF NOT CHECKED. Body 11.5 x 9 x 17.5 mm: clearance to neighbours and hole size NOT CHECKED. RLT has 43 in stock; the YLPTEC backup needs 8 V in against VIN_PROT's 8.27 V worst case (tight) |
 | Speaker → GRS 10S-8, $9.99 | $7.80 | Smaller frame |
 | The 5 part swaps (PART_SWAPS.md) | $2.56 | Factory files remade |
 | 9 V adapter → Triad WSU090-2000, $11.43 (not the -R, which is centre negative) | $1.37 | Plug size from a snippet only |
@@ -163,10 +163,19 @@ Cuts that change the board (re-layout and re-check):
 
 | Cut | Saves | What changes |
 |---|---|---|
-| J4, J5, J6, J11 + plugs: Würth → Cixi Kefa KF2EDGR/KF2EDGK 3.81 mm | $7.13 | Footprints NOT compared |
-| Drop the SETUP and FRIDGE input guards (U8, U10 and their 20 parts; factory maths re-run) | $5.08 beyond the swaps | A reversed supply on those inputs is no longer blocked; 24 V in SETUP then rests on U11 (26 V rated) |
+| J4, J5, J6, J11 + plugs: Würth → Cixi Kefa KF2EDGR/KF2EDGK 3.81 mm | $7.13 | Same 3.81 mm pitch; footprints (pin offset, hole size) NOT compared. If they match, this needs no re-layout and the part-only total is $138.27 |
 | Sound board: Adafruit 2217 → DFRobot DFPlayer Mini $5.70 + SanDisk 16 GB card $13.95 | $10.30 | New footprint and new sound code |
-| **After all of these** | **$122.89** | Still before the other shops' shipping and duty |
+| **After all of these** | **$127.97** | Still before the other shops' shipping and duty |
+
+Possible, NOT counted (not checked against the mis-plug matrix, decisions.md section 11):
+
+| Cut | Saves | Why not counted |
+|---|---|---|
+| Drop the SETUP and FRIDGE input guards (U8, U10 and their 20 parts; factory maths re-run) | $5.08 beyond the swaps | Row 5: a 24 V plug in SETUP would then be stopped by nothing. U11 would see up to the assumed 26.4 V against its 26 V rating and burn about 3.9 W. Reversed supplies on those inputs would no longer be blocked |
+| U2: Adafruit 2217 → 2210 (2 MB, with amp), $24.95 | $5.00 | Same pinout NOT CHECKED; the show's sounds must fit in 2 MB |
+| H5-H8: a cheaper M2.5 x 11 nylon standoff than Würth's $1.854 | up to about $7 | Not looked for |
+
+Caveats: the rings line rests on one shop whose shipping is unknown (the estimate on file was about $8.40 for 3). Assembling only 6 of 10 boards is NOT CONFIRMED with JLCPCB.
 
 Not a cut: the UV input guard stays (a 24 V plug in UV IN would reach the 12 V strip). The steel M2.5 x 8 standoff named
 earlier as a cut is the wrong length (decisions.md 15b, rev 3.5): withdrawn. A cheaper M2.5 x 11 nylon standoff was not looked for.
