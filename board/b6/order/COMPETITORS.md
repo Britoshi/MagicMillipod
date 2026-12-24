@@ -129,3 +129,44 @@ The owner: "You see, the entire point was I wanted to test it on one board." Wor
 - The $285.43 test order had the owner's parts for 2 boards ($188.81), no shipping and no swaps. On that same basis one board comes to $191.47 (96.62 + 94.85): buying the owner's parts for one saves $93.96. With factory shipping, as the files stand today: $217.15; with the swaps: $201.80.
 - Not included: shipping from the sellers of the owner's parts, import duty, sales tax; the Mega, speaker, supplies, case. The owner's parts are priced at the unit prices read for the 6-board order; single pieces can cost a little more. The second assembled board gets no hand parts.
 - If the owner already has a sound board, take $29.95 off.
+
+## Whole unit against the budget (2026-12-23, main agent)
+
+The owner's budget: ideally under $120 a unit, $140 at most, everything included. Figures are per unit when 6 are made
+together (6 of 10 boards assembled), not including the Mega (owned), the UV supply and the fridge supply. Shipping and duty
+from Digi-Key, LCSC, Adafruit and Parts Express are NOT counted. Prices read 2026-12-23 unless marked; the price notes from the
+helper were checked by the main agent for C48888165, C18212380, C440859, C441183 (LCSC JSON) and DFR0299 (dfrobot.com).
+
+| Line | Per unit | Source |
+|---|---|---|
+| Board (factory work $26.67, sound board $29.95, two 5 V regulators $21.76, the rest of the owner's parts) | $120.99 | PRICE_6 basis |
+| Speaker, Dayton PC105-8 | $17.79 | read 2026-12-16 |
+| 9 V adapter, Mean Well GST18A09-P1J | $12.80 | read 2026-12-17 |
+| UV and fridge leads (option O7) | $9.88 | decisions.md 15b; cable and labels not checked |
+| 3 LED rings, ElectroPeak ELC-02-015 at $0.62 | $1.86 | read; its shipping from abroad and ring size not checked |
+| Visitor button | $3.00 | ALLOWANCE, not chosen |
+| Case plastic, at most 206 g PETG (solid volume of tray.stl + lid.stl) at Polymaker $18.99/kg | $3.91 | read |
+| JLCPCB shipping, $25.68 / 6 | $4.28 | calculator default address |
+| **Total** | **$174.51** | |
+
+Cuts that keep the board as laid out (part changes only):
+
+| Cut | Saves | What changes |
+|---|---|---|
+| U3, U5: OKI-78SR → RLT K7805-2000R3, LCSC C48888165, $2.19 (backup YLPTEC C18212380, $3.11, 507 in stock) | $17.38 | Same pin order and 2.54 mm pitch, 6.5-36 V in, 2 A. Small-brand copy. The board's 22 µF in and 470/220 µF out meet its capacitor rule. Body 11.5 x 9 x 17.5 mm: clearance to neighbours and hole size NOT CHECKED |
+| Speaker → GRS 10S-8, $9.99 | $7.80 | Smaller frame |
+| The 5 part swaps (PART_SWAPS.md) | $2.56 | Factory files remade |
+| 9 V adapter → Triad WSU090-2000, $11.43 (not the -R, which is centre negative) | $1.37 | Plug size from a snippet only |
+| **After these** | **$145.40** | |
+
+Cuts that change the board (re-layout and re-check):
+
+| Cut | Saves | What changes |
+|---|---|---|
+| J4, J5, J6, J11 + plugs: Würth → Cixi Kefa KF2EDGR/KF2EDGK 3.81 mm | $7.13 | Footprints NOT compared |
+| Drop the SETUP and FRIDGE input guards (U8, U10 and their 20 parts; factory maths re-run) | $5.08 beyond the swaps | A reversed supply on those inputs is no longer blocked; 24 V in SETUP then rests on U11 (26 V rated) |
+| Sound board: Adafruit 2217 → DFRobot DFPlayer Mini $5.70 + SanDisk 16 GB card $13.95 | $10.30 | New footprint and new sound code |
+| **After all of these** | **$122.89** | Still before the other shops' shipping and duty |
+
+Not a cut: the UV input guard stays (a 24 V plug in UV IN would reach the 12 V strip). The steel M2.5 x 8 standoff named
+earlier as a cut is the wrong length (decisions.md 15b, rev 3.5): withdrawn. A cheaper M2.5 x 11 nylon standoff was not looked for.
